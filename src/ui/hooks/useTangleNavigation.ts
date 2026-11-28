@@ -76,7 +76,7 @@ export function useTangleNavigation(graph: Graph) {
         : null;
       setJourneyNotice(
         expected
-          ? `No percurso guiado, o próximo conceito é ${expected.name} de ${clusterName}.`
+          ? `No percurso guiado, o próximo conceito é «${expected.name}», em ${clusterName}.`
           : "Este conceito não está disponível no percurso atual.",
       );
       refresh();

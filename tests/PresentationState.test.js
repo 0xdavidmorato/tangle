@@ -205,7 +205,8 @@ test("node labels never cover another node of the same pillar", () => {
   const orbRadius = 26; // node orb (15) plus its aura (11)
   const labelBox = (node) => {
     const width = node.name.length * 5.6;
-    return { left: node.x - width / 2, right: node.x + width / 2, top: node.y + 30, bottom: node.y + 42 };
+    const top = node.labelPlacement === "above" ? node.y - 38 : node.y + 30;
+    return { left: node.x - width / 2, right: node.x + width / 2, top, bottom: top + 12 };
   };
 
   for (const node of layout) {
@@ -220,6 +221,45 @@ test("node labels never cover another node of the same pillar", () => {
       );
     }
   }
+
+  const hubs = createRadialClusterLayout(state.clusters);
+  for (const node of layout) {
+    const hub = hubs.find((candidate) => candidate.id === node.clusterId);
+    const box = labelBox(node);
+    const nearestX = Math.max(box.left, Math.min(hub.x, box.right));
+    const nearestY = Math.max(box.top, Math.min(hub.y, box.bottom));
+    assert.ok(
+      node.clusterId === "interligacoes" || Math.hypot(hub.x - nearestX, hub.y - nearestY) >= 44,
+      `label of ${node.id} covers its pillar hub`,
+    );
+  }
+
+  const problems = [];
+  const drawn = layout.filter((node) => node.clusterId !== "interligacoes");
+  for (const node of drawn) {
+    const box = labelBox(node);
+    for (const other of drawn) {
+      if (other === node || other.clusterId === node.clusterId) continue;
+      const nearestX = Math.max(box.left, Math.min(other.x, box.right));
+      const nearestY = Math.max(box.top, Math.min(other.y, box.bottom));
+      if (Math.hypot(other.x - nearestX, other.y - nearestY) < orbRadius) {
+        problems.push(`label of ${node.id} covers ${other.id}`);
+      }
+    }
+  }
+  for (const node of drawn) {
+    for (const other of drawn) {
+      if (other.id <= node.id) continue;
+      const first = labelBox(node);
+      const second = labelBox(other);
+      const gap = 6;
+      if (first.left < second.right + gap && second.left < first.right + gap
+        && first.top < second.bottom + 2 && second.top < first.bottom + 2) {
+        problems.push(`${node.id} / ${other.id}`);
+      }
+    }
+  }
+  assert.deepEqual(problems, [], "labels must not touch other labels or Nodes");
 });
 
 const {

@@ -79,9 +79,16 @@ O painel apresenta o Markdown pertencente ao Node. O utilizador pode percorrer
 o texto sem abandonar o universo visual. Marcar o conceito como explorado envia
 complete à Engine.
 
-O cabeçalho do painel identifica o conteúdo pelo seu título contextual, como
-`Definição de Boas Pessoas`. O título curto de origem no Markdown não é
-repetido visualmente; os seus subtítulos continuam a estruturar a leitura.
+Cada conceito tem um nome curto e expressivo, mostrado na rede (por exemplo
+`Lucro com propósito`), e uma pergunta-gancho que convida à leitura (por
+exemplo `Porque é que o lucro, sozinho, não faz uma boa empresa?`). Ao abrir o
+conceito, o painel mostra o pilar e o nome por cima (`Boa Empresa · Lucro com
+propósito`) e a pergunta como título. O título curto de origem no Markdown não
+é repetido visualmente; os seus subtítulos continuam a estruturar a leitura.
+
+Na rede, os rótulos ficam do lado de fora de cada pilar: por baixo dos nós e,
+no pilar que abre para cima, por cima deles. Nenhum rótulo toca outro rótulo
+ou outro nó.
 
 Tabelas Markdown são apresentadas com cabeçalhos e colunas legíveis. Quando o
 painel não tem largura suficiente, a tabela mantém a sua estrutura e pode ser

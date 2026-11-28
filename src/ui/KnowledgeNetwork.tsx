@@ -597,7 +597,7 @@ export function KnowledgeNetwork({
                   size={radius * 0.92}
                 />
                 <text
-                  y={radius + 24}
+                  y={node.labelPlacement === "above" ? -(radius + 14) : radius + 24}
                   textAnchor="middle"
                   className="node-label"
                 >

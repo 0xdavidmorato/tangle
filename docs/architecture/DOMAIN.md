@@ -45,6 +45,11 @@ Representa uma unidade individual de conhecimento.
 
 Normalmente corresponde a um ficheiro Markdown.
 
+O `name` de um Node é curto e expressivo, para ser lido na rede. A
+`description` é a pergunta-gancho que abre o seu conteúdo. Ambos são
+apresentação do conhecimento: as relações, os quizzes e o progresso
+referenciam sempre o identificador do Node, nunca o seu nome.
+
 Exemplos:
 
 - definicao.md
