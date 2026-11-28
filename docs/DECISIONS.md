@@ -1353,3 +1353,34 @@ Isso contrariava a intenção do autor de manter todos os direitos reservados.
 Os avisos tornam a autoria e as condições explícitas, mas não impedem
 tecnicamente a cópia: o código de uma aplicação web é sempre visível no
 browser. A proteção é jurídica, não técnica.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Vários conceitos tinham o mesmo nome em pilares diferentes (cinco
+"Definição", cinco "Características", dois "Impacto"). Os nomes descreviam o
+tipo de texto, não a ideia, e não convidavam à exploração.
+
+## Decisão
+
+- Cada Node passa a ter um nome curto e expressivo (`name`) e uma
+  pergunta-gancho (`description`), aprovados pelo autor. Os identificadores,
+  os ficheiros Markdown, as Connections, os quizzes e o progresso guardado não
+  mudam.
+- O painel mostra "Pilar · Nome" por cima e a pergunta como título; a lista
+  de Ligações mostra o nome e o pilar de cada conceito relacionado.
+- Os ajustes de leque por pilar passam a estar numa tabela (`fanOverrides`).
+  Boa Empresa, Bom Negócio, Bom Ordenado e Boas Pessoas são reajustados para
+  os nomes mais longos.
+- No pilar que abre para cima (Boas Pessoas), os rótulos ficam por cima dos
+  Nodes, do lado de fora do pilar.
+- Os testes de layout passam a impedir rótulos sobre o centro do pilar, sobre
+  Nodes de qualquer pilar e sobre outros rótulos.
+
+## Consequência
+
+Os nomes podem voltar a mudar sem afetar a mecânica. Um nome mais longo pode
+exigir um novo ajuste do leque do seu pilar, que os testes assinalam.

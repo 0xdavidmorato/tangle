@@ -14,7 +14,15 @@ export interface RadialNode extends PresentationNode, LayoutPoint {
   readonly clusterIndex: number;
   readonly nodeIndex: number;
   readonly colorIndex: number;
+  /** Labels sit on the outer side of the Node, away from its pillar hub. */
+  readonly labelPlacement: "above" | "below";
 }
+
+/**
+ * Pillars that open upwards (their outward direction points mostly up) show
+ * labels above their Nodes, so labels never fall back onto the hub.
+ */
+const UPWARD_PILLAR = -0.7;
 
 export interface RadialCluster extends LayoutPoint {
   readonly id: string;
@@ -44,6 +52,33 @@ const fallbackClusterVisual: ClusterVisual = {
   x: networkCenter.x,
   y: networkCenter.y,
   colorIndex: 6,
+};
+
+interface FanOverride {
+  /** Angle, in radians, that the pillar's content Nodes fan across. */
+  readonly spread?: number;
+  /** Distance from the hub, plus a stagger (it can be negative) for every second Node. */
+  readonly radius: number;
+  readonly stagger: number;
+}
+
+/**
+ * Pillars whose position or label lengths need a custom fan. Each value keeps
+ * Nodes outside the hub, inside the frame and with no label touching another
+ * Node or label of the same pillar (see the layout tests).
+ */
+const fanOverrides: Readonly<Record<string, FanOverride>> = {
+  // Close to Bom Negócio and Bom Ordenado, with long labels.
+  "bom-funcionario": { spread: 2.7, radius: 116, stagger: 34 },
+  // Opens downwards at the bottom edge, so it spreads sideways.
+  "bom-ordenado": { spread: 3.05, radius: 88, stagger: 18 },
+  // Opens upwards at the top edge: the middle Node stays close (label above)
+  // and the others spread wide to each side.
+  "boas-pessoas": { spread: 3, radius: 130, stagger: -50 },
+  // Fine-tuned so their labels clear the neighbouring pillars' Nodes.
+  "boa-empresa": { spread: 1.95, radius: 154, stagger: 14 },
+  "bom-negocio": { spread: 2, radius: 160, stagger: 10 },
+  "interligacoes": { radius: 72, stagger: 0 },
 };
 
 export function getClusterVisual(clusterId: string): ClusterVisual {
@@ -83,35 +118,25 @@ export function createRadialLayout(
       satelliteCount === 1
         ? 0
         : nodeIndex / (satelliteCount - 1) - 0.5;
-    // Bom Funcionário sits close to Bom Negócio and Bom Ordenado and has a
-    // long label ("Benefícios para a Empresa"), so its fan opens wider.
-    const fanSpread = cluster?.id === "bom-funcionario"
-      ? 2.7
-      : satelliteCount >= 5 ? 2 : satelliteCount === 4 ? 1.8 : 1.6;
+    const fan = fanOverrides[cluster?.id ?? ""];
+    const fanSpread = fan?.spread
+      ?? (satelliteCount >= 5 ? 2 : satelliteCount === 4 ? 1.8 : 1.6);
     const satelliteAngle = clusterAngle + fanPosition * fanSpread;
-    const standardSatelliteRadius =
-      128 + Math.max(0, satelliteCount - 2) * 10 + (nodeIndex % 2) * 11;
-    const satelliteRadius =
-      cluster?.id === "bom-funcionario"
-        ? 116 + (nodeIndex % 2) * 34
-        : cluster?.id === "interligacoes"
-          ? 72
-          : standardSatelliteRadius;
+    const satelliteRadius = fan
+      ? fan.radius + (nodeIndex % 2) * fan.stagger
+      : 128 + Math.max(0, satelliteCount - 2) * 10 + (nodeIndex % 2) * 11;
 
+    const x = canonical(
+      Math.min(960, Math.max(40, hub.x + Math.cos(satelliteAngle) * satelliteRadius)),
+    );
+    const y = canonical(
+      Math.min(650, Math.max(40, hub.y + Math.sin(satelliteAngle) * satelliteRadius)),
+    );
     return {
       ...base,
-      x: canonical(
-        Math.min(
-          960,
-          Math.max(40, hub.x + Math.cos(satelliteAngle) * satelliteRadius),
-        ),
-      ),
-      y: canonical(
-        Math.min(
-          650,
-          Math.max(40, hub.y + Math.sin(satelliteAngle) * satelliteRadius),
-        ),
-      ),
+      x,
+      y,
+      labelPlacement: Math.sin(clusterAngle) < UPWARD_PILLAR && y < hub.y ? "above" : "below",
     };
   });
 }

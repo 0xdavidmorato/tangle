@@ -8,14 +8,14 @@ async function openCaseStudy(page: Page) {
   const businessNavigation = page.getByRole("button", { name: /Bom Negócio 0\/5 aprovados/ });
   await businessNavigation.focus();
   await page.keyboard.press("Enter");
-  await page.getByRole("button", { name: /Explorar Caso Prático/ }).click();
-  await expect(page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })).toBeVisible();
+  await page.getByRole("button", { name: /Explorar Empresa A vs B/ }).click();
+  await expect(page.getByRole("dialog", { name: /Mesmo setor, mesmas oportunidades/ })).toBeVisible();
 }
 
 test("permite abrir um conteúdo com o teclado e mantém o foco no diálogo", async ({ page }) => {
   await openCaseStudy(page);
 
-  const panel = page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" });
+  const panel = page.getByRole("dialog", { name: /Mesmo setor, mesmas oportunidades/ });
   const closeButton = panel.getByRole("button", { name: "Fechar conteúdo" });
   await expect(closeButton).toBeFocused();
 
@@ -40,8 +40,8 @@ test("mantém a abertura de conteúdo funcional com o movimento pausado", async 
   await expect(motionControl).toHaveAttribute("aria-pressed", "false");
 
   await page.getByRole("button", { name: /Bom Negócio 0\/5 aprovados/ }).click();
-  await page.getByRole("button", { name: /Explorar Caso Prático/ }).click();
-  await expect(page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })).toBeVisible();
+  await page.getByRole("button", { name: /Explorar Empresa A vs B/ }).click();
+  await expect(page.getByRole("dialog", { name: /Mesmo setor, mesmas oportunidades/ })).toBeVisible();
 });
 
 test("o percurso guiado avança pela Journey e explica conceitos fora de ordem", async ({ page }) => {
@@ -50,39 +50,39 @@ test("o percurso guiado avança pela Journey e explica conceitos fora de ordem",
   await page.getByRole("button", { name: "Percurso guiado" }).click();
 
   await page.getByRole("button", { name: /Boa Empresa 0\/5 aprovados/ }).click();
-  await page.getByRole("button", { name: /Explorar Características/ }).first().press("Enter");
+  await page.getByRole("button", { name: /Explorar O ADN da empresa/ }).press("Enter");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.locator(".experience-guidance")).toContainText("o próximo conceito é Visão Geral de Boa Empresa");
+  await expect(page.locator(".experience-guidance")).toContainText("o próximo conceito é «Lucro com propósito», em Boa Empresa");
 
-  await page.getByRole("button", { name: /Explorar Visão Geral/ }).press("Enter");
-  await expect(page.getByRole("dialog", { name: "Visão Geral de Boa Empresa" })).toBeVisible();
+  await page.getByRole("button", { name: /Explorar Lucro com propósito/ }).press("Enter");
+  await expect(page.getByRole("dialog", { name: /Porque é que o lucro, sozinho/ })).toBeVisible();
   await page.getByRole("button", { name: "Próximo" }).click();
-  await expect(page.getByRole("dialog", { name: "Definição de Boas Pessoas" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: /O que faz de alguém uma boa pessoa/ })).toBeVisible();
   await page.getByRole("button", { name: "Próximo" }).click();
-  await expect(page.getByRole("dialog", { name: "Definição de Bom Negócio" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: /O que torna um negócio realmente bom/ })).toBeVisible();
 });
 
 test("mostra as ligações do conceito e permite navegar por elas", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Bom Ordenado 0\/4 aprovados/ }).click();
-  await page.getByRole("button", { name: /Explorar Fatores/ }).press("Enter");
+  await page.getByRole("button", { name: /Explorar Quanto vale o trabalho/ }).press("Enter");
 
-  const panel = page.getByRole("dialog", { name: "Fatores de Bom Ordenado" });
+  const panel = page.getByRole("dialog", { name: /duas pessoas na mesma função/ });
   const relations = panel.getByRole("region", { name: "Ligações" });
   await expect(relations.getByRole("listitem")).toHaveCount(2);
   await expect(relations).toContainText("Procura, margens e setor de atividade");
   await expect(page.locator(".focus-link")).toHaveCount(2);
 
-  await relations.getByRole("button", { name: /Viabilidade de Bom Negócio/ }).click();
-  await expect(page.getByRole("dialog", { name: "Viabilidade de Bom Negócio" })).toBeVisible();
+  await relations.getByRole("button", { name: /Vale a pena\?/ }).click();
+  await expect(page.getByRole("dialog", { name: /Seis perguntas a fazer/ })).toBeVisible();
 });
 
 test("compara a eficácia real e imaginária numa linha temporal", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Bom Funcionário 0\/4 aprovados/ }).click();
-  await page.getByRole("button", { name: /Explorar Eficácia/ }).press("Enter");
+  await page.getByRole("button", { name: /Explorar Real vs imaginária/ }).press("Enter");
 
-  const panel = page.getByRole("dialog", { name: "Eficácia de Bom Funcionário" });
+  const panel = page.getByRole("dialog", { name: /Quem trabalha mais/ });
   const timeline = panel.locator(".content-timeline");
   await expect(timeline.locator(".timeline-row")).toHaveCount(2);
   await expect(timeline.locator(".timeline-segment.kind-overtime")).toHaveCount(2);
@@ -99,16 +99,16 @@ test("compara a eficácia real e imaginária numa linha temporal", async ({ page
 test("mostra os títulos do conteúdo com uma hierarquia correta", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Boa Empresa 0\/5 aprovados/ }).click();
-  await page.getByRole("button", { name: /Explorar Impacto/ }).first().press("Enter");
+  await page.getByRole("button", { name: /Explorar O ciclo virtuoso/ }).press("Enter");
 
-  const panel = page.getByRole("dialog", { name: "Impacto de Boa Empresa" });
+  const panel = page.getByRole("dialog", { name: /cria valor para todos à sua volta/ });
   await expect(panel.getByRole("heading", { level: 2 })).toHaveCount(1);
   await expect(panel.getByRole("heading", { level: 3, name: /não beneficia apenas/ })).toBeVisible();
 });
 
 test("reinicia somente o progresso local após confirmação", async ({ page }) => {
   await openCaseStudy(page);
-  await page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })
+  await page.getByRole("dialog", { name: /Mesmo setor, mesmas oportunidades/ })
     .getByRole("button", { name: "Próximo" })
     .click();
 
@@ -242,7 +242,7 @@ test.describe("em ecrã pequeno", () => {
   test("mantém a tabela navegável dentro do painel", async ({ page }) => {
     await openCaseStudy(page);
 
-    const panel = page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" });
+    const panel = page.getByRole("dialog", { name: /Mesmo setor, mesmas oportunidades/ });
     const tableWrap = panel.locator(".markdown-table-wrap");
     await page.waitForTimeout(700);
     const hasHorizontalOverflow = await tableWrap.evaluate(

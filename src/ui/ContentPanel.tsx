@@ -29,10 +29,9 @@ const relationRoleLabels: Readonly<Record<FocusRelation["role"], string>> = {
   "influenced-by": "É influenciado por",
 };
 
-export function focusedTitle(node: PresentationNode) {
-  return node.clusterName === "Interligações"
-    ? `${node.clusterName}: ${node.name}`
-    : `${node.name} de ${node.clusterName}`;
+/** Where the concept sits: its pillar and short name, e.g. "Boa Empresa · Lucro com propósito". */
+export function conceptContext(node: PresentationNode) {
+  return node.name === node.clusterName ? node.name : `${node.clusterName} · ${node.name}`;
 }
 
 export function ContentPanel({
@@ -70,7 +69,7 @@ export function ContentPanel({
       }}
     >
       <div className="panel-topline">
-        <span className="eyebrow">Conceito em foco</span>
+        <span className="eyebrow">{conceptContext(node)}</span>
         <button ref={closeButtonRef} className="icon-button" type="button" onClick={onClose}>
           <span aria-hidden="true">×</span>
           <span className="sr-only">Fechar conteúdo</span>
@@ -79,7 +78,7 @@ export function ContentPanel({
       {showQuiz && quiz && assessmentProgress ? (
         <QuizPanel key={node.id} quiz={quiz} progress={assessmentProgress} onBack={() => setQuizNodeId(null)} onSubmit={onQuizSubmit} />
       ) : <>
-        <h2 id={`content-title-${node.id}`}>{focusedTitle(node)}</h2>
+        <h2 id={`content-title-${node.id}`}>{node.description}</h2>
         <div className="markdown-content">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
@@ -121,7 +120,8 @@ export function ContentPanel({
                 <li key={relation.connectionId}>
                   <button type="button" onClick={() => onRelationSelect(relation.node.id)}>
                     <span className={`relation-role is-${relation.role}`}>{relationRoleLabels[relation.role]}</span>
-                    <strong>{focusedTitle(relation.node)}</strong>
+                    <strong>{relation.node.name}</strong>
+                    <span className="relation-cluster">{relation.node.clusterName}</span>
                     <span className="relation-meaning">{relation.meaning}</span>
                   </button>
                 </li>

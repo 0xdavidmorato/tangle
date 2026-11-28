@@ -235,3 +235,11 @@ v0.32
   deixa de declarar a licença ISC.
 - O site publicado inclui o aviso de direitos de autor e o identificador de
   autoria no código-fonte das páginas, dos scripts e dos estilos.
+
+v0.33
+
+- Os 25 conceitos recebem nomes expressivos na rede (por exemplo "Lucro com
+  propósito") e uma pergunta-gancho como título do painel.
+- O painel mostra o pilar e o nome do conceito por cima da pergunta.
+- Rótulos da rede reorganizados: nenhum rótulo toca outro rótulo, outro nó
+  ou o centro do pilar.

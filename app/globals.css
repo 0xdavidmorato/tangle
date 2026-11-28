@@ -321,6 +321,7 @@ button { color: inherit; font: inherit; }
 .content-relations button:hover, .content-relations button:focus-visible { border-color: rgba(102, 220, 232, 0.6); background: rgba(10, 44, 60, 0.7); outline: none; }
 .content-relations strong { color: #eefdff; font-size: 13px; font-weight: 560; }
 .relation-role { color: #66dce8; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.relation-cluster { color: #7f9ca6; font-size: 10px; letter-spacing: .03em; }
 .relation-meaning { font-size: 12px; line-height: 1.5; }
 .assessment-status { margin: 18px 0 -3px; color: #8bb4be; font-size: 11px; }.assessment-status.is-passed { color: #79dfa9; }
 .quiz-start-button:hover, .quiz-start-button:focus-visible, .secondary-button:hover, .secondary-button:focus-visible { border-color: rgba(89, 231, 242, 0.65); background: rgba(39, 230, 243, 0.11); outline: none; }

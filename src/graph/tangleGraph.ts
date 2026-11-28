@@ -12,32 +12,34 @@ const clusterDefinitions = [
   ["interligacoes", "Interligações"],
 ] as const;
 
+// Each content Node: id, cluster, short name shown in the network, Markdown
+// file and the question that opens its panel (stored as the description).
 const contentNodes = [
-  ["boa-empresa.visao-geral", "boa-empresa", "Visão Geral", "visao-geral"],
-  ["boa-empresa.caracteristicas", "boa-empresa", "Características", "caracteristicas"],
-  ["boa-empresa.impacto", "boa-empresa", "Impacto", "impacto"],
-  ["boa-empresa.parcerias", "boa-empresa", "Parcerias", "parcerias"],
-  ["boa-empresa.bons-socios", "boa-empresa", "Bons Sócios", "bons-socios"],
-  ["bom-negocio.definicao", "bom-negocio", "Definição", "definicao"],
-  ["bom-negocio.caracteristicas", "bom-negocio", "Características", "caracteristicas"],
-  ["bom-negocio.viabilidade", "bom-negocio", "Viabilidade", "viabilidade"],
-  ["bom-negocio.gestao", "bom-negocio", "Gestão", "gestao"],
-  ["bom-negocio.caso-pratico", "bom-negocio", "Caso Prático", "caso-pratico"],
-  ["bom-funcionario.definicao", "bom-funcionario", "Definição", "definicao"],
-  ["bom-funcionario.caracteristicas", "bom-funcionario", "Características", "caracteristicas"],
-  ["bom-funcionario.beneficios-para-empresa", "bom-funcionario", "Benefícios para a Empresa", "beneficios-para-empresa"],
-  ["bom-funcionario.eficacia", "bom-funcionario", "Eficácia", "eficacia"],
-  ["bom-ordenado.definicao", "bom-ordenado", "Definição", "definicao"],
-  ["bom-ordenado.importancia", "bom-ordenado", "Importância", "importancia"],
-  ["bom-ordenado.fatores", "bom-ordenado", "Fatores", "fatores"],
-  ["bom-ordenado.equilibrio", "bom-ordenado", "Equilíbrio", "equilibrio"],
-  ["boas-praticas.definicao", "boas-praticas", "Definição", "definicao"],
-  ["boas-praticas.beneficios", "boas-praticas", "Benefícios", "beneficios"],
-  ["boas-praticas.aplicacao", "boas-praticas", "Aplicação", "aplicacao"],
-  ["boas-pessoas.definicao", "boas-pessoas", "Definição", "definicao"],
-  ["boas-pessoas.caracteristicas", "boas-pessoas", "Características", "caracteristicas"],
-  ["boas-pessoas.impacto", "boas-pessoas", "Impacto", "impacto"],
-  ["interligacoes.introducao", "interligacoes", "Tudo está ligado", "introducao"],
+  ["boa-empresa.visao-geral", "boa-empresa", "Lucro com propósito", "visao-geral", "Porque é que o lucro, sozinho, não faz uma boa empresa?"],
+  ["boa-empresa.caracteristicas", "boa-empresa", "O ADN da empresa", "caracteristicas", "O que distingue uma empresa onde as pessoas querem ficar?"],
+  ["boa-empresa.impacto", "boa-empresa", "O ciclo virtuoso", "impacto", "Como é que uma boa empresa cria valor para todos à sua volta?"],
+  ["boa-empresa.parcerias", "boa-empresa", "Fornecedores aliados", "parcerias", "O que transforma um fornecedor num verdadeiro parceiro?"],
+  ["boa-empresa.bons-socios", "boa-empresa", "Sócios em sintonia", "bons-socios", "Porque falham tantas sociedades, e quase nunca por falta de competência?"],
+  ["bom-negocio.definicao", "bom-negocio", "Mais do que lucro", "definicao", "O que torna um negócio realmente bom?"],
+  ["bom-negocio.caracteristicas", "bom-negocio", "Sinais de saúde", "caracteristicas", "Dois negócios com o mesmo lucro: qual deles é melhor?"],
+  ["bom-negocio.viabilidade", "bom-negocio", "Vale a pena?", "viabilidade", "Seis perguntas a fazer antes de investir num negócio"],
+  ["bom-negocio.gestao", "bom-negocio", "A gestão decide", "gestao", "Porque é que um bom setor não garante um bom negócio?"],
+  ["bom-negocio.caso-pratico", "bom-negocio", "Empresa A vs B", "caso-pratico", "Mesmo setor, mesmas oportunidades: porque cresce uma e a outra não?"],
+  ["bom-funcionario.definicao", "bom-funcionario", "Zelo e atitude", "definicao", "O que distingue um bom colaborador, além da técnica?"],
+  ["bom-funcionario.caracteristicas", "bom-funcionario", "O perfil que conta", "caracteristicas", "Que qualidades fazem a diferença numa equipa?"],
+  ["bom-funcionario.beneficios-para-empresa", "bom-funcionario", "Valor para a empresa", "beneficios-para-empresa", "O que ganha uma empresa com bons colaboradores?"],
+  ["bom-funcionario.eficacia", "bom-funcionario", "Real vs imaginária", "eficacia", "Quem trabalha mais: quem sai mais tarde?"],
+  ["bom-ordenado.definicao", "bom-ordenado", "Mais do que salário", "definicao", "Um bom ordenado é simplesmente um salário alto?"],
+  ["bom-ordenado.importancia", "bom-ordenado", "Sentir-se valorizado", "importancia", "O que acontece quando as pessoas não se sentem valorizadas?"],
+  ["bom-ordenado.fatores", "bom-ordenado", "Quanto vale o trabalho?", "fatores", "Porque é que duas pessoas na mesma função ganham diferente?"],
+  ["bom-ordenado.equilibrio", "bom-ordenado", "Justo e sustentável", "equilibrio", "Como pagar bem sem pôr a empresa em risco?"],
+  ["boas-praticas.definicao", "boas-praticas", "Cultura, não regra", "definicao", "Boas práticas são só procedimentos?"],
+  ["boas-praticas.beneficios", "boas-praticas", "O retorno", "beneficios", "O que muda quando as boas práticas se tornam hábito?"],
+  ["boas-praticas.aplicacao", "boas-praticas", "No dia a dia", "aplicacao", "Onde se aplicam as boas práticas, do atendimento à segurança?"],
+  ["boas-pessoas.definicao", "boas-pessoas", "Uma escolha diária", "definicao", "O que faz de alguém uma boa pessoa no trabalho?"],
+  ["boas-pessoas.caracteristicas", "boas-pessoas", "Valores que se veem", "caracteristicas", "Respeito, empatia, honestidade: como se reconhecem?"],
+  ["boas-pessoas.impacto", "boas-pessoas", "O efeito contágio", "impacto", "Como é que um bom exemplo se multiplica?"],
+  ["interligacoes.introducao", "interligacoes", "Tudo está ligado", "introducao", "Porque é que nenhuma decisão acontece isolada?"],
 ] as const;
 
 const connections: Connection[] = [
@@ -76,10 +78,10 @@ for (const connection of connections) {
   }
 }
 
-const nodes: Node[] = contentNodes.map(([id, clusterId, name, fileName]) => ({
+const nodes: Node[] = contentNodes.map(([id, clusterId, name, fileName, question]) => ({
   id,
   name,
-  description: name,
+  description: question,
   category: "concept",
   clusterId,
   relationIds: relationIdsByNode.get(id) ?? [],
