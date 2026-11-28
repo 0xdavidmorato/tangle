@@ -214,3 +214,9 @@ v0.31
 - Os títulos do Markdown que estavam ocultos voltam a aparecer e o painel
   passa a ter uma hierarquia de títulos correta.
 - O leque de Bom Funcionário abre mais, sem rótulos sobre outros nós.
+
+v0.31.1
+
+- A rede indica o estado da câmara (`data-camera`: `moving` ou `settled`) e os
+  testes de enquadramento esperam que a câmara pare antes de medir. Corrige a
+  falha da publicação da v0.31 em servidores mais lentos.

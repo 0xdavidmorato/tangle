@@ -141,14 +141,18 @@ const interfacePanels = [
   ".experience-guidance",
 ];
 
-/** Opens every pillar and reports nodes covered by panels or left off stage. */
+/**
+ * Opens every pillar with motion on (the default) and reports nodes covered by
+ * panels or left off stage once the camera has settled.
+ */
 async function findLayoutProblems(page: Page) {
   await page.goto("/");
-  await page.getByRole("button", { name: /Movimento/ }).click();
   const problems: string[] = [];
   for (const pillar of ["Boa Empresa", "Bom Negócio", "Bom Funcionário", "Bom Ordenado", "Boas Práticas", "Boas Pessoas"]) {
     await page.locator(".legend-navigation-item", { hasText: pillar }).first().click();
     await expect(page.locator(".network-node.is-cluster-active").first()).toBeVisible();
+    // The camera animates towards the pillar; measure only once it has settled.
+    await expect(page.locator(".knowledge-network")).toHaveAttribute("data-camera", "settled");
     problems.push(...await page.evaluate((selectors) => {
       const svg = document.querySelector(".knowledge-network")!;
       const stage = svg.getBoundingClientRect();
