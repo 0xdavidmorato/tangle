@@ -134,7 +134,9 @@ button { color: inherit; font: inherit; }
 .energy-trail.is-domain { color: #a1faff; stroke-width: 2.1; stroke-dasharray: 5 42; opacity: 0.42; }
 .energy-trail.is-domain.is-primary { stroke-width: 3.1; opacity: 1; filter: drop-shadow(0 0 9px #8df8ff); }
 
-.tangle-core { cursor: pointer; transform-origin: 520px 330px; animation: core-float 6s ease-in-out infinite; }
+.tangle-core-group { transform-origin: 520px 330px; animation: core-float 6s ease-in-out infinite; }
+.tangle-core { cursor: pointer; }
+.core-words { pointer-events: none; }
 .tangle-core:focus { outline: none; }
 .tangle-core:hover .core-orb, .tangle-core:focus .core-orb { fill: #0b3a4d; filter: drop-shadow(0 0 17px #5df5ff); }
 .core-orb { fill: #082736; stroke: #54edf4; stroke-width: 1.1; transform-box: fill-box; transform-origin: center; animation: heart-beat 3.2s ease-in-out infinite; }
@@ -263,6 +265,7 @@ button { color: inherit; font: inherit; }
 .markdown-content .md-h2 { margin: 24px 0 8px; color: #dff9fc; font-size: 16px; font-weight: 520; letter-spacing: -0.015em; }
 .markdown-content li { margin: 5px 0; }
 .markdown-content strong { color: #ecfcff; }
+.markdown-table-wrap:focus-visible { outline: 2px solid #66dce8; outline-offset: 2px; }
 .markdown-table-wrap { margin: 22px 0; overflow-x: auto; border: 1px solid rgba(104, 198, 217, .24); border-radius: 10px; background: rgba(4, 24, 37, .48); }.markdown-table-wrap table { width: 100%; min-width: 510px; border-collapse: collapse; color: #cbe0e5; font-size: 12px; line-height: 1.45; }.markdown-table-wrap th, .markdown-table-wrap td { width: 50%; padding: 10px 12px; border: 1px solid rgba(104, 198, 217, .16); vertical-align: top; text-align: left; }.markdown-table-wrap th { color: #e5fcff; background: rgba(43, 127, 149, .2); font-weight: 620; }.markdown-table-wrap td:first-child { color: #c6f0dc; }.markdown-table-wrap td:last-child { color: #f0c8c1; }.markdown-table-wrap::-webkit-scrollbar { height: 7px; }.markdown-table-wrap::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(104, 198, 217, .44); }
 .complete-button { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 28px; padding: 13px 16px; border: 1px solid rgba(57, 224, 239, 0.62); border-radius: 10px; color: #c5fbff; background: rgba(39, 230, 243, 0.07); cursor: pointer; }
 .complete-button:hover, .complete-button:focus-visible { background: rgba(39, 230, 243, 0.14); outline: none; box-shadow: 0 0 25px rgba(39, 230, 243, 0.1); }
@@ -349,7 +352,7 @@ button { color: inherit; font: inherit; }
 @keyframes panel-enter { from { opacity: 0; transform: translateX(28px) scale(.98); } }
 @keyframes organic-node-pulse { 0%,100% { opacity: .42; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.12); } }
 
-.experience.motion-off .status-pulse, .experience.motion-off .network-atmosphere, .experience.motion-off .ambient-particles circle, .experience.motion-off .cluster-halo, .experience.motion-off .core-filament.is-echo, .experience.motion-off .domain-link.is-primary, .experience.motion-off .focus-link, .experience.motion-off .energy-trail, .experience.motion-off .tangle-core, .experience.motion-off .core-orb, .experience.motion-off .core-pulse-ring, .experience.motion-off .core-word-tangle, .experience.motion-off .core-word-emaranhado, .experience.motion-off .core-word-teia, .experience.motion-off .node-aura, .experience.motion-off .journey-ring, .experience.motion-off .cluster-hub-aura, .experience.motion-off .organic-heading-mark i { animation-play-state: paused !important; }
+.experience.motion-off .status-pulse, .experience.motion-off .network-atmosphere, .experience.motion-off .ambient-particles circle, .experience.motion-off .cluster-halo, .experience.motion-off .core-filament.is-echo, .experience.motion-off .domain-link.is-primary, .experience.motion-off .focus-link, .experience.motion-off .energy-trail, .experience.motion-off .tangle-core-group, .experience.motion-off .core-orb, .experience.motion-off .core-pulse-ring, .experience.motion-off .core-word-tangle, .experience.motion-off .core-word-emaranhado, .experience.motion-off .core-word-teia, .experience.motion-off .node-aura, .experience.motion-off .journey-ring, .experience.motion-off .cluster-hub-aura, .experience.motion-off .organic-heading-mark i { animation-play-state: paused !important; }
 .experience.motion-off .energy-trail, .experience.motion-off .core-pulse-ring { display: none; }
 
 @media (max-width: 850px) {

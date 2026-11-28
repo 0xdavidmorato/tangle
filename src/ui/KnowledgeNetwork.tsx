@@ -60,8 +60,14 @@ function useCamera(target: CameraFrame, motionEnabled: boolean) {
   const [aspect, setAspect] = useState<number | null>(null);
   const goal = aspect ? fitFrameToAspect(target, aspect) : target;
   const [frame, setFrame] = useState<CameraFrame>(goal);
-  const frameRef = useRef(frame);
-  frameRef.current = frame;
+  // With motion paused the camera shows the goal at once; the animated frame
+  // catches up on the next animation frame so re-enabling motion never jumps.
+  const displayed = motionEnabled ? frame : goal;
+  const displayedRef = useRef(displayed);
+
+  useEffect(() => {
+    displayedRef.current = displayed;
+  });
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -75,17 +81,13 @@ function useCamera(target: CameraFrame, motionEnabled: boolean) {
   }, []);
 
   useEffect(() => {
-    const from = frameRef.current;
-    if (sameFrame(from, goal)) return;
-    if (!motionEnabled) {
-      setFrame(goal);
-      return;
-    }
-    let animation = 0;
+    const from = displayedRef.current;
     const started = performance.now();
+    const duration = motionEnabled && !sameFrame(from, goal) ? CAMERA_DURATION : 0;
+    let animation = 0;
     const step = (now: number) => {
-      const progress = Math.min(1, (now - started) / CAMERA_DURATION);
-      setFrame(interpolateFrame(from, goal, easeInOut(progress)));
+      const progress = duration === 0 ? 1 : Math.min(1, (now - started) / duration);
+      setFrame(progress === 1 ? goal : interpolateFrame(from, goal, easeInOut(progress)));
       if (progress < 1) animation = requestAnimationFrame(step);
     };
     animation = requestAnimationFrame(step);
@@ -94,11 +96,11 @@ function useCamera(target: CameraFrame, motionEnabled: boolean) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [goal.x, goal.y, goal.width, goal.height, motionEnabled]);
 
-  const viewBox = [frame.x, frame.y, frame.width, frame.height]
+  const viewBox = [displayed.x, displayed.y, displayed.width, displayed.height]
     .map((value) => Number(value.toFixed(2)))
     .join(" ");
   // Derived during render, so it reads "moving" from the moment the goal changes.
-  const cameraState = sameFrame(frame, goal) ? "settled" : "moving";
+  const cameraState = sameFrame(displayed, goal) ? "settled" : "moving";
   return { svgRef, viewBox, cameraState };
 }
 
@@ -443,32 +445,38 @@ export function KnowledgeNetwork({
             })}
         </g> : null}
 
-        <g
-          className="tangle-core"
-          role="button"
-          tabIndex={0}
-          aria-label="Mostrar os pilares principais"
-          onClick={onCoreFocus}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              onCoreFocus();
-            }
-          }}
-        >
-          <circle cx={networkCenter.x} cy={networkCenter.y} r="110" fill="url(#core-gradient)" />
-          <circle cx={networkCenter.x} cy={networkCenter.y} r="66" className="core-pulse-ring ring-one" />
-          <circle cx={networkCenter.x} cy={networkCenter.y} r="82" className="core-pulse-ring ring-two" />
-          <circle
-            cx={networkCenter.x}
-            cy={networkCenter.y}
-            r="54"
-            className="core-orb"
-            filter="url(#core-glow)"
-          />
-          <CoreWord value="TANGLE" startDelay={0} className="core-word-tangle" />
-          <CoreWord value="EMARANHADO" startDelay={4.35} className="core-word-emaranhado" />
-          <CoreWord value="TEIA" startDelay={9.45} className="core-word-teia" />
+        {/* The group floats as one; the alternating words are decorative and
+            sit beside the button so they never change its accessible text. */}
+        <g className="tangle-core-group">
+          <g
+            className="tangle-core"
+            role="button"
+            tabIndex={0}
+            aria-label="TANGLE: mostrar os pilares principais"
+            onClick={onCoreFocus}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onCoreFocus();
+              }
+            }}
+          >
+            <circle cx={networkCenter.x} cy={networkCenter.y} r="110" fill="url(#core-gradient)" />
+            <circle cx={networkCenter.x} cy={networkCenter.y} r="66" className="core-pulse-ring ring-one" />
+            <circle cx={networkCenter.x} cy={networkCenter.y} r="82" className="core-pulse-ring ring-two" />
+            <circle
+              cx={networkCenter.x}
+              cy={networkCenter.y}
+              r="54"
+              className="core-orb"
+              filter="url(#core-glow)"
+            />
+          </g>
+          <g className="core-words" aria-hidden="true">
+            <CoreWord value="TANGLE" startDelay={0} className="core-word-tangle" />
+            <CoreWord value="EMARANHADO" startDelay={4.35} className="core-word-emaranhado" />
+            <CoreWord value="TEIA" startDelay={9.45} className="core-word-teia" />
+          </g>
         </g>
 
         {level > 0 ? <g className="cluster-hubs">
@@ -489,7 +497,7 @@ export function KnowledgeNetwork({
                 transform={`translate(${cluster.x} ${cluster.y})`}
                 role="button"
                 tabIndex={0}
-                aria-label={`Mostrar conceitos de ${cluster.name}: ${progress?.passedCount ?? 0} de ${progress?.totalCount ?? 0} quizzes aprovados`}
+                aria-label={`${cluster.name} ${progress?.passedCount ?? 0}/${progress?.totalCount ?? 0} aprovados: mostrar conceitos`}
                 onClick={() => onClusterFocus(cluster.id)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
@@ -524,7 +532,8 @@ export function KnowledgeNetwork({
                   className="cluster-progress"
                   aria-hidden="true"
                 >
-                  {`${progress?.passedCount ?? 0}/${progress?.totalCount ?? 0} aprovados`}
+                  {/* Leading space keeps the name and progress as separate words in the text alternative. */}
+                  {` ${progress?.passedCount ?? 0}/${progress?.totalCount ?? 0} aprovados`}
                 </text>
               </g>
             );
@@ -547,9 +556,6 @@ export function KnowledgeNetwork({
                 ? "conteúdo lido; teste por concluir"
                 : "conteúdo por ler";
             const isPrimary = node.emphasis === "primary";
-            const cluster = clusters.find(
-              (candidate) => candidate.id === node.clusterId,
-            );
             const { clusterIndex, nodeIndex } = node;
             const radius = isPrimary ? 23 : 15;
             return (

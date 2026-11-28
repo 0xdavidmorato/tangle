@@ -92,7 +92,6 @@ export function OrganicNavigation({
     <button
       type="button"
       className="interconnections-card"
-      aria-label={`Explorar Interligações: ${interconnectionsProgress?.passedCount ?? 0} de ${interconnectionsProgress?.totalCount ?? 0} quizzes aprovados`}
       onClick={onRelations}
     >
       <span className="interconnections-card-icon" aria-hidden="true">↔</span>

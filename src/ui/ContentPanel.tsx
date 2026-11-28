@@ -45,11 +45,12 @@ export function ContentPanel({
   relations,
   onRelationSelect,
 }: ContentPanelProps) {
-  const [showQuiz, setShowQuiz] = useState(false);
+  // The quiz belongs to the Node it was opened for; a new Node shows its text.
+  const [quizNodeId, setQuizNodeId] = useState<string | null>(null);
+  const showQuiz = quizNodeId === node.id;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const firstTitleLine = markdown.split("\n").findIndex((line) => line.startsWith("# ")) + 1;
 
-  useEffect(() => setShowQuiz(false), [node.id]);
   useEffect(() => closeButtonRef.current?.focus(), [node.id]);
 
   return (
@@ -75,7 +76,7 @@ export function ContentPanel({
         </button>
       </div>
       {showQuiz && quiz && assessmentProgress ? (
-        <QuizPanel key={node.id} quiz={quiz} progress={assessmentProgress} onBack={() => setShowQuiz(false)} onSubmit={onQuizSubmit} />
+        <QuizPanel key={node.id} quiz={quiz} progress={assessmentProgress} onBack={() => setQuizNodeId(null)} onSubmit={onQuizSubmit} />
       ) : <>
         <h2 id={`content-title-${node.id}`}>{focusedTitle(node)}</h2>
         <div className="markdown-content">
@@ -101,7 +102,8 @@ export function ContentPanel({
                 return <pre>{children}</pre>;
               },
               table: ({ children }) => (
-                <div className="markdown-table-wrap">
+                // Wide tables scroll sideways; keyboard users need to focus them.
+                <div className="markdown-table-wrap" tabIndex={0} role="region" aria-label="Tabela">
                   <table>{children}</table>
                 </div>
               ),
@@ -127,7 +129,7 @@ export function ContentPanel({
           </section>
         ) : null}
         {assessmentProgress?.isPassed ? <p className="assessment-status is-passed">✓ Teste aprovado · melhor nota: {assessmentProgress.bestResult!.score.toFixed(1)}/10</p> : assessmentProgress?.isRead ? <p className="assessment-status">✓ Conteúdo concluído · teste disponível</p> : null}
-        {quiz ? <button className="quiz-start-button" type="button" onClick={() => setShowQuiz(true)}>Fazer teste <span aria-hidden="true">→</span></button> : null}
+        {quiz ? <button className="quiz-start-button" type="button" onClick={() => setQuizNodeId(node.id)}>Fazer teste <span aria-hidden="true">→</span></button> : null}
         <button className="complete-button" type="button" onClick={onComplete}>Próximo <span aria-hidden="true">→</span></button>
       </>}
     </aside>

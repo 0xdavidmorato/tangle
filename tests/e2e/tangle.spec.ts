@@ -84,7 +84,7 @@ test("compara a eficácia real e imaginária numa linha temporal", async ({ page
   const timeline = panel.locator(".content-timeline");
   await expect(timeline.locator(".timeline-row")).toHaveCount(2);
   await expect(timeline.locator(".timeline-segment.kind-overtime")).toHaveCount(2);
-  await expect(timeline.getByRole("region", { name: "Colaborador B" })).toContainText("3h15");
+  await expect(timeline.getByRole("region", { name: "Colaborador B", exact: true })).toContainText("3h15");
 
   const frame = await timeline.boundingBox();
   const lastSegment = await timeline.locator(".timeline-segment.kind-overtime").last().boundingBox();
@@ -121,6 +121,40 @@ test("reinicia somente o progresso local após confirmação", async ({ page }) 
   await expect(page.getByRole("button", { name: "Certificado 0/25" })).toBeVisible();
 });
 
+test("emite o certificado em PDF quando todos os quizzes estão aprovados", async ({ page }) => {
+  const { tangleQuizzes } = await import("../../src/assessment/tangleQuizzes");
+  const passedProgress = {
+    version: 1,
+    readNodeIds: tangleQuizzes.map((quiz) => quiz.nodeId),
+    attemptsByNodeId: Object.fromEntries(tangleQuizzes.map((quiz) => [quiz.nodeId, [{
+      nodeId: quiz.nodeId,
+      totalQuestions: 3,
+      correctAnswers: 3,
+      score: 10,
+      passed: true,
+      questions: [],
+    }]])),
+  };
+  await page.addInitScript((progress) => {
+    localStorage.setItem("tangle.assessment-progress.v1", JSON.stringify(progress));
+  }, passedProgress);
+  await page.goto("/");
+
+  // The button pulses once the certificate is available; activate it by keyboard.
+  await page.getByRole("button", { name: "Emitir certificado" }).press("Enter");
+  const dialog = page.getByRole("dialog", { name: "O seu certificado está pronto" });
+  await dialog.getByLabel("Nome do participante").fill("João Conceição");
+  const downloadPromise = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: /Descarregar certificado PDF/ }).click();
+  const download = await downloadPromise;
+
+  expect(download.suggestedFilename()).toBe("certificado-tangle-joao-conceicao.pdf");
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk as Buffer);
+  expect(Buffer.concat(chunks).subarray(0, 5).toString()).toBe("%PDF-");
+});
+
 test("não apresenta violações críticas ou graves de acessibilidade", async ({ page }) => {
   await page.goto("/");
   const results = await new AxeBuilder({ page }).analyze();
@@ -129,6 +163,14 @@ test("não apresenta violações críticas ou graves de acessibilidade", async (
   );
 
   expect(blockingViolations).toEqual([]);
+});
+
+test("mantém a acessibilidade com um conteúdo aberto", async ({ page }) => {
+  await openCaseStudy(page);
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(
+    results.violations.filter((violation) => violation.impact === "critical" || violation.impact === "serious"),
+  ).toEqual([]);
 });
 
 

@@ -123,7 +123,7 @@ export function ContentTimeline({ source }: { readonly source: string }) {
       <details className="timeline-details">
         <summary>Ver cronologia detalhada</summary>
         {timeline.rows.map((row) => (
-          <div className="markdown-table-wrap" key={row.label}>
+          <div className="markdown-table-wrap" key={row.label} tabIndex={0} role="region" aria-label={`Cronologia: ${row.label}`}>
             <table>
               <caption>{row.label}</caption>
               <thead>
