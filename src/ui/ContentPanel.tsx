@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { NodeAssessmentProgress, NodeQuiz, QuizAnswer, QuizResult } from "../assessment";
-import type { PresentationNode } from "../presentation";
+import type { FocusRelation, PresentationNode } from "../presentation";
 import { QuizPanel } from "./QuizPanel";
 import { trapFocus } from "./focus";
 
@@ -16,9 +16,17 @@ interface ContentPanelProps {
   readonly onQuizSubmit: (answers: readonly QuizAnswer[]) => QuizResult;
   readonly onClose: () => void;
   readonly onComplete: () => void;
+  readonly relations: readonly FocusRelation[];
+  readonly onRelationSelect: (nodeId: string) => void;
 }
 
-function focusedTitle(node: PresentationNode) {
+const relationRoleLabels: Readonly<Record<FocusRelation["role"], string>> = {
+  mutual: "Influência mútua",
+  influences: "Influencia",
+  "influenced-by": "É influenciado por",
+};
+
+export function focusedTitle(node: PresentationNode) {
   return node.clusterName === "Interligações"
     ? `${node.clusterName}: ${node.name}`
     : `${node.name} de ${node.clusterName}`;
@@ -32,6 +40,8 @@ export function ContentPanel({
   onQuizSubmit,
   onClose,
   onComplete,
+  relations,
+  onRelationSelect,
 }: ContentPanelProps) {
   const [showQuiz, setShowQuiz] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -80,6 +90,22 @@ export function ContentPanel({
             {markdown}
           </ReactMarkdown>
         </div>
+        {relations.length > 0 ? (
+          <section className="content-relations" aria-labelledby={`content-relations-${node.id}`}>
+            <h3 id={`content-relations-${node.id}`}>Ligações</h3>
+            <ul>
+              {relations.map((relation) => (
+                <li key={relation.connectionId}>
+                  <button type="button" onClick={() => onRelationSelect(relation.node.id)}>
+                    <span className={`relation-role is-${relation.role}`}>{relationRoleLabels[relation.role]}</span>
+                    <strong>{focusedTitle(relation.node)}</strong>
+                    <span className="relation-meaning">{relation.meaning}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {assessmentProgress?.isPassed ? <p className="assessment-status is-passed">✓ Teste aprovado · melhor nota: {assessmentProgress.bestResult!.score.toFixed(1)}/10</p> : assessmentProgress?.isRead ? <p className="assessment-status">✓ Conteúdo concluído · teste disponível</p> : null}
         {quiz ? <button className="quiz-start-button" type="button" onClick={() => setShowQuiz(true)}>Fazer teste <span aria-hidden="true">→</span></button> : null}
         <button className="complete-button" type="button" onClick={onComplete}>Próximo <span aria-hidden="true">→</span></button>

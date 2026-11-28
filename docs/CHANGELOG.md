@@ -181,3 +181,14 @@ v0.28
   da codificação suportada.
 - Cabeçalho, favicon e ícone de ecrã inicial passam a usar os novos logotipos
   David Morato.
+
+v0.29
+
+- O Graph passa a ter 23 Connections: todos os conteúdos estão ligados, a
+  relação Boa Empresa ↔ Bom Negócio é incluída e o ciclo do §16 do PROJECT.md
+  fica representado.
+- A Engine valida as Connections ao arrancar.
+- A rede junta as ligações por par de pilares e liga o conceito em foco aos
+  conceitos relacionados.
+- O painel de conteúdo apresenta as ligações do conceito, com o respetivo
+  significado, e permite navegar por elas.

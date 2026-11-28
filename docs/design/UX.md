@@ -72,6 +72,13 @@ Tabelas Markdown são apresentadas com cabeçalhos e colunas legíveis. Quando o
 painel não tem largura suficiente, a tabela mantém a sua estrutura e pode ser
 percorrida horizontalmente sem quebrar o conteúdo.
 
+Depois do texto, a secção Ligações lista cada Connection do conceito em foco:
+o tipo de influência (mútua, influencia ou é influenciado por), o conceito
+relacionado e o significado da relação. Selecionar uma ligação abre esse
+conceito no mesmo painel, sem sair da rede. Na rede, o conceito em foco liga-se
+por linhas luminosas aos conceitos relacionados, e as restantes ligações
+recuam para o contexto.
+
 O painel nunca cria conhecimento nem decide progressão.
 
 Depois da leitura, cada conteúdo disponibiliza um acesso explícito ao seu

@@ -122,6 +122,9 @@ button { color: inherit; font: inherit; }
 .energy-trail { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 4 34; opacity: 0.8; filter: drop-shadow(0 0 7px currentColor); pointer-events: none; animation: trail-flow 3.8s linear infinite; vector-effect: non-scaling-stroke; }
 .energy-trail.is-core { stroke-width: 2.8; stroke-dasharray: 5 48; opacity: 0.82; }
 .energy-trail.is-satellite { stroke-width: 1.7; stroke-dasharray: 3 29; opacity: 0.6; }
+.focus-link { fill: none; stroke: #e1fdff; opacity: .92; filter: drop-shadow(0 0 7px #37eefa); stroke-dasharray: 10 5; animation: energy-flow 1.8s linear infinite; }
+.focus-connections { pointer-events: none; }
+.energy-trail.is-domain.is-receding { opacity: .12; }
 .energy-trail.is-domain { color: #a1faff; stroke-width: 2.1; stroke-dasharray: 5 42; opacity: 0.42; }
 .energy-trail.is-domain.is-primary { stroke-width: 3.1; opacity: 1; filter: drop-shadow(0 0 9px #8df8ff); }
 
@@ -258,6 +261,14 @@ button { color: inherit; font: inherit; }
 .complete-button:hover, .complete-button:focus-visible { background: rgba(39, 230, 243, 0.14); outline: none; box-shadow: 0 0 25px rgba(39, 230, 243, 0.1); }
 .quiz-start-button, .secondary-button { width: 100%; margin-top: 14px; padding: 12px 15px; border: 1px solid rgba(104, 198, 217, 0.3); border-radius: 10px; color: #bfeaf0; background: rgba(12, 61, 78, 0.32); cursor: pointer; text-align: left; }
 .quiz-start-button { display: flex; align-items: center; justify-content: space-between; }
+.content-relations { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(109, 207, 224, 0.16); }
+.content-relations h3 { margin: 0 0 10px; color: #dff9fc; font-size: 14px; font-weight: 560; letter-spacing: .02em; }
+.content-relations ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.content-relations button { display: grid; width: 100%; gap: 3px; padding: 10px 12px; border: 1px solid rgba(109, 207, 224, 0.16); border-radius: 10px; color: #c5d8de; background: rgba(6, 27, 40, 0.55); cursor: pointer; font: inherit; text-align: left; transition: border-color 200ms ease, background 200ms ease; }
+.content-relations button:hover, .content-relations button:focus-visible { border-color: rgba(102, 220, 232, 0.6); background: rgba(10, 44, 60, 0.7); outline: none; }
+.content-relations strong { color: #eefdff; font-size: 13px; font-weight: 560; }
+.relation-role { color: #66dce8; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.relation-meaning { font-size: 12px; line-height: 1.5; }
 .assessment-status { margin: 18px 0 -3px; color: #8bb4be; font-size: 11px; }.assessment-status.is-passed { color: #79dfa9; }
 .quiz-start-button:hover, .quiz-start-button:focus-visible, .secondary-button:hover, .secondary-button:focus-visible { border-color: rgba(89, 231, 242, 0.65); background: rgba(39, 230, 243, 0.11); outline: none; }
 .quiz-panel { margin-top: 18px; }.quiz-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }.quiz-heading h3 { margin: 6px 0 0; font-size: 20px; font-weight: 520; }.quiz-heading > span, .quiz-progress { color: #7da2ad; font-size: 10px; }.quiz-heading > span { padding: 5px 7px; border: 1px solid rgba(104, 198, 217, .2); border-radius: 999px; }.quiz-progress { margin: 14px 0; }
@@ -296,7 +307,7 @@ button { color: inherit; font: inherit; }
 @keyframes panel-enter { from { opacity: 0; transform: translateX(28px) scale(.98); } }
 @keyframes organic-node-pulse { 0%,100% { opacity: .42; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.12); } }
 
-.experience.motion-off .status-pulse, .experience.motion-off .network-atmosphere, .experience.motion-off .ambient-particles circle, .experience.motion-off .cluster-halo, .experience.motion-off .core-filament.is-echo, .experience.motion-off .domain-link.is-primary, .experience.motion-off .energy-trail, .experience.motion-off .tangle-core, .experience.motion-off .core-orb, .experience.motion-off .core-pulse-ring, .experience.motion-off .core-word-tangle, .experience.motion-off .core-word-emaranhado, .experience.motion-off .core-word-teia, .experience.motion-off .node-aura, .experience.motion-off .journey-ring, .experience.motion-off .cluster-hub-aura, .experience.motion-off .organic-heading-mark i { animation-play-state: paused !important; }
+.experience.motion-off .status-pulse, .experience.motion-off .network-atmosphere, .experience.motion-off .ambient-particles circle, .experience.motion-off .cluster-halo, .experience.motion-off .core-filament.is-echo, .experience.motion-off .domain-link.is-primary, .experience.motion-off .focus-link, .experience.motion-off .energy-trail, .experience.motion-off .tangle-core, .experience.motion-off .core-orb, .experience.motion-off .core-pulse-ring, .experience.motion-off .core-word-tangle, .experience.motion-off .core-word-emaranhado, .experience.motion-off .core-word-teia, .experience.motion-off .node-aura, .experience.motion-off .journey-ring, .experience.motion-off .cluster-hub-aura, .experience.motion-off .organic-heading-mark i { animation-play-state: paused !important; }
 .experience.motion-off .energy-trail, .experience.motion-off .core-pulse-ring { display: none; }
 
 @media (max-width: 850px) {

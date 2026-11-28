@@ -1148,3 +1148,47 @@ aplicação, através das convenções do Next: `app/favicon.ico` e
 
 Os ícones são gerados pelo Next e respeitam o basePath do GitHub Pages. O
 cabeçalho mantém o mesmo componente e as mesmas dimensões.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+O Graph tinha seis Connections, que tocavam apenas 7 dos 24 Nodes. Dezassete
+conteúdos, incluindo Interligações, apareciam isolados, contra a Regra 3 do
+PROJECT.md. Faltava a relação Boa Empresa ↔ Bom Negócio listada no §8, o ciclo
+do §16 não estava representado e o significado das Connections nunca chegava
+ao participante.
+
+## Decisão
+
+- O Graph passa a ter 23 Connections. Todos os Nodes têm pelo menos uma, e o
+  ciclo do §16 é representado com Nodes existentes: Características da
+  empresa → Bom Funcionário → Equilíbrio do ordenado ↔ Benefícios do
+  funcionário → Características do negócio → Impacto da empresa →
+  Características da empresa.
+- A Engine rejeita, ao ser criada, Connections duplicadas, que liguem um Node
+  a si próprio ou a Nodes inexistentes, ou com intensidade ou prioridade fora
+  de 0 a 1.
+- A Presentation expõe `createClusterLinks`, que junta as Connections numa
+  ligação visual por par de pilares, e `createFocusRelations`, que descreve
+  cada Connection do ponto de vista do Node em foco.
+- A rede desenha uma linha por par de pilares, curvada para fora do núcleo.
+  Com um Node em foco, essas linhas recuam e surgem linhas diretas entre o Node
+  e os Nodes relacionados. As Connections de Interligações partem do núcleo
+  TANGLE.
+- O painel de conteúdo apresenta a secção Ligações, com o tipo de influência,
+  o conceito relacionado e o significado. Selecionar uma ligação abre esse
+  conceito.
+
+## Justificação
+
+As relações são o elemento mais importante do projeto (§8). Tornar o seu
+significado visível e navegável concretiza "Tudo está ligado" sem criar
+páginas nem alterar a Engine.
+
+## Consequência
+
+Os testes garantem que nenhum Node fica isolado e que os sete pares de pilares
+do PROJECT.md continuam ligados.

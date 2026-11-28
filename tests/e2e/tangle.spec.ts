@@ -60,6 +60,21 @@ test("o percurso guiado avança pela Journey e explica conceitos fora de ordem",
   await expect(page.getByRole("dialog", { name: "Definição de Bom Negócio" })).toBeVisible();
 });
 
+test("mostra as ligações do conceito e permite navegar por elas", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Bom Ordenado 0\/4 aprovados/ }).click();
+  await page.getByRole("button", { name: /Explorar Fatores/ }).press("Enter");
+
+  const panel = page.getByRole("dialog", { name: "Fatores de Bom Ordenado" });
+  const relations = panel.getByRole("region", { name: "Ligações" });
+  await expect(relations.getByRole("listitem")).toHaveCount(2);
+  await expect(relations).toContainText("Procura, margens e setor de atividade");
+  await expect(page.locator(".focus-link")).toHaveCount(2);
+
+  await relations.getByRole("button", { name: /Viabilidade de Bom Negócio/ }).click();
+  await expect(page.getByRole("dialog", { name: "Viabilidade de Bom Negócio" })).toBeVisible();
+});
+
 test("reinicia somente o progresso local após confirmação", async ({ page }) => {
   await openCaseStudy(page);
   await page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })

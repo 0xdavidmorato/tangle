@@ -19,3 +19,5 @@ export type {
   PresentationNode,
   PresentationState,
 } from "./PresentationState";
+export { createClusterLinks, createFocusRelations } from "./ConnectionViews";
+export type { ClusterLink, FocusRelation } from "./ConnectionViews";

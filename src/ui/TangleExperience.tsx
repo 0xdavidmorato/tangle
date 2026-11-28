@@ -19,6 +19,7 @@ import {
 import { TangleEngine } from "../engine";
 import type { Graph } from "../graph";
 import {
+  createFocusRelations,
   createPresentationState,
   type PresentationState,
 } from "../presentation";
@@ -376,6 +377,8 @@ export function TangleExperience({
     setAssessmentRevision((revision) => revision + 1);
     return result;
   }}
+  relations={createFocusRelations(state)}
+  onRelationSelect={(nodeId) => focusNode(nodeId)}
   onClose={closeFocusedNode}
   onComplete={() => {
     markFocusedContentRead();
