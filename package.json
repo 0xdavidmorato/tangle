@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/stamp-authorship.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -16,8 +17,8 @@
     "url": "git+https://github.com/0xdavidmorato/tangle.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "David Morato",
+  "license": "SEE LICENSE IN LICENSE",
   "bugs": {
     "url": "https://github.com/0xdavidmorato/tangle/issues"
   },

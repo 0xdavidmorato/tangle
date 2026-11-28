@@ -1,3 +1,4 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
 "use client";
 
 import { useEffect, useRef, useState } from "react";

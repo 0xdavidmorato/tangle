@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
 import type { ContentSource } from "../../content";

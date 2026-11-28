@@ -231,3 +231,7 @@ v0.32
 - Testes no browser cobrem a emissão do certificado e a acessibilidade com
   um conteúdo aberto.
 - Documentação de rascunho removida ou arrumada.
+- O projeto passa a ter licença de todos os direitos reservados (LICENSE) e
+  deixa de declarar a licença ISC.
+- O site publicado inclui o aviso de direitos de autor e o identificador de
+  autoria no código-fonte das páginas, dos scripts e dos estilos.

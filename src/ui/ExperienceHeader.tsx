@@ -1,3 +1,4 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
 "use client";
 
 import type { Ref } from "react";

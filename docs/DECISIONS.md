@@ -1321,3 +1321,35 @@ vulnerabilidades conhecidas, ausência de lint, um componente de interface com
 O comportamento da experiência não muda. A primeira visita fica mais leve, o
 workflow falha perante erros de lint e os testes no browser cobrem a emissão
 real do certificado.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+O repositório é público e o package.json declarava a licença ISC, uma
+licença de código aberto permissiva que autoriza a cópia e a reutilização.
+Isso contrariava a intenção do autor de manter todos os direitos reservados.
+
+## Decisão
+
+- O repositório passa a ter um ficheiro LICENSE com todos os direitos
+  reservados, que abrange código, estrutura, design, animações, conteúdos
+  pedagógicos, quizzes, documentação e imagens, e exclui as bibliotecas de
+  terceiros, que mantêm as suas licenças.
+- O package.json aponta para esse ficheiro (`SEE LICENSE IN LICENSE`).
+- `authorship.json` é a fonte única do autor, do ano, do identificador de
+  autoria (DM-TANGLE-2026-E2DE1B47) e do texto do aviso.
+- O site publicado inclui o aviso como comentário HTML em cada página, como
+  comentário no topo de cada ficheiro JavaScript e CSS (escrito por
+  `scripts/stamp-authorship.mjs` depois do build, porque o minificador remove
+  comentários) e como metadados `author`, `copyright` e `authorship-id`.
+- Cada ficheiro de código começa com uma linha de autoria; um teste garante
+  que nenhum ficheiro novo fica sem ela.
+
+## Consequência
+
+Os avisos tornam a autoria e as condições explícitas, mas não impedem
+tecnicamente a cópia: o código de uma aplicação web é sempre visível no
+browser. A proteção é jurídica, não técnica.

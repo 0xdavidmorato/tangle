@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { AssessmentSession } from "../assessment";
 
 export interface CertificateDetails {

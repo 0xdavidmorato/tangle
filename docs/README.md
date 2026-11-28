@@ -43,3 +43,10 @@ https://0xdavidmorato.github.io/tangle/
 
 O deploy é executado automaticamente por GitHub Actions após cada push para
 `main`.
+
+## Licença
+
+© 2026 David Morato. Todos os direitos reservados. O código, o design, as
+animações e os conteúdos estão protegidos por direitos de autor; ver
+[LICENSE](../LICENSE). O identificador de autoria e o aviso publicado no site
+estão em `authorship.json`.

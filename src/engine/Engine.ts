@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { Connection, FunctionalState, Graph, Node } from "../graph";
 import type { EngineEvent } from "./Event";
 import type { JourneyState } from "./JourneyState";

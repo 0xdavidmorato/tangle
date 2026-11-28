@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { FunctionalState } from "./State";
 import type { VisualState } from "./VisualState";
 import type { ContentReference } from "./ContentReference";

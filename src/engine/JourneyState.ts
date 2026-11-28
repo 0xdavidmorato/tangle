@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { Journey, Node } from "../graph";
 
 export interface JourneyState {

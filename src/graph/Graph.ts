@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { Cluster } from "./Cluster";
 import type { Connection } from "./Connection";
 import type { Journey } from "./Journey";

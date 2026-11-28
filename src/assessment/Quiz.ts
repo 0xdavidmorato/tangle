@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 export const PASSING_SCORE = 5;
 
 export interface QuizOption {

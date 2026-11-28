@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { readdir, readFile } = require("node:fs/promises");
