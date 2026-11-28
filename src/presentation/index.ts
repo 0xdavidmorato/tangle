@@ -6,9 +6,13 @@ export {
   createRadialClusterLayout,
   createRadialLayout,
   getClusterVisual,
+  getLabelBox,
   networkCenter,
+  NODE_LABEL_SIZE,
 } from "./RadialLayout";
 export type {
+  LabelBox,
+  LabelPlacement,
   LayoutPoint,
   RadialCluster,
   RadialNode,

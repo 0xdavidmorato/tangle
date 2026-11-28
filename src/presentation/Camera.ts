@@ -12,6 +12,7 @@ export interface CameraFrame {
 }
 
 interface PositionedClusterNode extends LayoutPoint {
+  readonly id: string;
   readonly clusterId: string;
 }
 
@@ -22,8 +23,8 @@ interface PositionedCluster extends LayoutPoint {
 export interface CameraInput {
   readonly level: 0 | 1 | 2;
   readonly activeClusterId: string | null;
-  /** Small screens frame the current level instead of the whole network. */
-  readonly compact: boolean;
+  /** Kept for callers; every screen now frames the current level. */
+  readonly compact?: boolean;
   readonly nodes: readonly PositionedClusterNode[];
   readonly clusters: readonly PositionedCluster[];
   readonly excludedClusterIds?: readonly string[];
@@ -72,9 +73,13 @@ export function fitFrameToAspect(frame: CameraFrame, aspect: number): CameraFram
   };
 }
 
+/**
+ * Frames the level the participant is looking at: the pillars around the core
+ * in the overview, or the open pillar with the core when a pillar is open.
+ * Tighter frames keep labels readable on every screen size, while the core
+ * keeps the whole network as reference.
+ */
 export function createCameraFrame(input: CameraInput): CameraFrame {
-  if (!input.compact) return fullNetworkFrame;
-
   const excluded = new Set(input.excludedClusterIds ?? []);
   const activeHub = input.level === 2
     ? input.clusters.find((cluster) => cluster.id === input.activeClusterId && !excluded.has(cluster.id))
@@ -87,11 +92,11 @@ export function createCameraFrame(input: CameraInput): CameraFrame {
         activeHub,
         ...input.nodes.filter((node) => node.clusterId === activeHub.id),
       ],
-      { x: 80, top: 55, bottom: 60 },
+      { x: 150, top: 55, bottom: 60 },
     )
     : boundsOf(
       [networkCenter, ...input.clusters.filter((cluster) => !excluded.has(cluster.id))],
-      { x: 115, top: 70, bottom: 85 },
+      { x: 125, top: 70, bottom: 85 },
     );
 
   if (frame.width >= MIN_COMPACT_WIDTH) return frame;

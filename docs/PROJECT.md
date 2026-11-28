@@ -1441,7 +1441,8 @@ O TANGLE está publicado como aplicação estática em GitHub Pages. A experiên
 
 - sete Clusters: os seis pilares e Interligações;
 - 27 Nodes de conteúdo Markdown, todos mapeados no Graph;
-- navegação orgânica, foco relacional e percursos guiado e exploratório;
+- navegação pela rede e pela legenda, foco relacional e percursos guiado e
+  exploratório;
 - três perguntas de escolha múltipla por conteúdo, num total de 81 perguntas;
 - nota de 0 a 10, aprovação a partir de 5 valores e repetição livre;
 - persistência local de leituras, tentativas, melhores notas e aprovações;

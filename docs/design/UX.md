@@ -14,13 +14,14 @@ selecionar um Node e pode começar a explorar imediatamente.
 O núcleo TANGLE é também a primeira ação da narrativa: selecioná-lo revela os
 pilares principais. Selecionar um pilar revela os seus conceitos de conteúdo;
 selecionar um conceito abre o respetivo foco e contexto relacional. A legenda
-lateral e a navegação orgânica oferecem os mesmos atalhos sem criar uma
-navegação por páginas. Esta última organiza os atalhos em quatro etapas:
-visão geral, tema, relações e aprofundamento.
+lateral oferece os mesmos atalhos sem criar uma navegação por páginas: o
+núcleo, cada pilar e Interligações. Por cima da legenda ficam os percursos
+guiado e de exploração livre.
 
-Interligações não ocupa lugar na constelação dos pilares. É apresentado como
-um cartão explicativo próprio, pois o seu objetivo é interpretar as relações
-entre os seis pilares e não competir visualmente com eles.
+Interligações não ocupa lugar na constelação dos pilares. É aberto a partir da
+legenda e as suas relações partem do núcleo TANGLE, pois o seu objetivo é
+interpretar as relações entre os seis pilares e não competir visualmente com
+eles.
 
 ## Rede em repouso
 
@@ -49,16 +50,22 @@ entre os seis pilares e não competir visualmente com eles.
 
 A rede ocupa um palco: o espaço livre entre os painéis da interface. Nenhum
 painel fica por cima de um Node. Quando um conteúdo abre, o palco recua para o
-lado do painel e a rede completa continua visível.
+lado do painel. O que fica fora do palco esbate-se nas margens.
 
-Em ecrãs grandes, a câmara mostra sempre a rede completa. Em ecrãs pequenos,
-enquadra os pilares e, quando um pilar é aberto, aproxima-se desse pilar
-mantendo o núcleo TANGLE visível como referência. A transição é suave e
-desaparece quando o movimento está pausado.
+Em todos os ecrãs, a câmara enquadra o nível que o participante está a ver:
+na vista geral, os seis pilares à volta do núcleo; com um pilar aberto, esse
+pilar e o núcleo TANGLE, que serve de referência para o resto da rede. A
+transição é suave e desaparece quando o movimento está pausado.
 
-No telemóvel, os pilares surgem numa fila horizontal no topo e as quatro
-etapas da navegação orgânica numa linha na base. A rede ocupa o espaço entre
-ambas.
+Só os nomes dos conceitos do pilar aberto, e dos conceitos ligados ao foco,
+são mostrados. Ficam ao lado de cada nó, do lado de fora do pilar, com tamanho
+suficiente para serem lidos em portáteis com pouca altura.
+
+A interface usa a fonte Atkinson Hyperlegible Next, desenhada para distinguir
+bem as letras em tamanhos pequenos, alojada no próprio site.
+
+No telemóvel, os pilares surgem numa fila horizontal no topo e a rede ocupa o
+resto do ecrã.
 
 ## Foco
 
@@ -152,7 +159,7 @@ conclusão é definida pelo utilizador.
 - Um selo verde com visto indica quiz aprovado.
 - Cada pilar apresenta a contagem de quizzes aprovados sobre o total dos seus
   conteúdos, tanto no hub da rede como na navegação lateral.
-- Interligações apresenta a sua própria contagem no cartão dedicado.
+- Interligações apresenta a sua própria contagem na legenda.
 
 Estes indicadores representam o progresso persistido localmente e não alteram
 as relações, a Journey ou os estados semânticos do Graph.

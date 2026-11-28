@@ -22,6 +22,8 @@ import {
   createCurvedPath,
   createRadialClusterLayout,
   createRadialLayout,
+  getLabelBox,
+  NODE_LABEL_SIZE,
   networkCenter,
 } from "../presentation";
 import { NodeIcon } from "./NodeIcon";
@@ -526,7 +528,7 @@ export function KnowledgeNetwork({
                 </text>
                 <text
                   x={labelX}
-                  y={labelY + 14}
+                  y={labelY + 17}
                   textAnchor={
                     labelX > 8 ? "start" : labelX < -8 ? "end" : "middle"
                   }
@@ -559,6 +561,7 @@ export function KnowledgeNetwork({
             const isPrimary = node.emphasis === "primary";
             const { clusterIndex, nodeIndex } = node;
             const radius = isPrimary ? 23 : 15;
+            const label = getLabelBox(node);
             return (
               <g
                 key={node.id}
@@ -597,8 +600,10 @@ export function KnowledgeNetwork({
                   size={radius * 0.92}
                 />
                 <text
-                  y={node.labelPlacement === "above" ? -(radius + 14) : radius + 24}
-                  textAnchor="middle"
+                  x={label.anchor.x + (node.labelPlacement === "right" ? radius - 15 : node.labelPlacement === "left" ? 15 - radius : 0)}
+                  y={label.anchor.y + (node.labelPlacement === "below" ? radius - 15 : node.labelPlacement === "above" ? 15 - radius : 0)}
+                  textAnchor={label.anchor.textAnchor}
+                  fontSize={NODE_LABEL_SIZE}
                   className="node-label"
                 >
                   {node.name}

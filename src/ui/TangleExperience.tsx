@@ -11,7 +11,6 @@ import { ContentPanel } from "./ContentPanel";
 import { ExperienceHeader } from "./ExperienceHeader";
 import { KnowledgeNetwork } from "./KnowledgeNetwork";
 import { NavigationLegend } from "./NavigationLegend";
-import { OrganicNavigation } from "./OrganicNavigation";
 import { useAssessmentProgress } from "./hooks/useAssessmentProgress";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useTangleNavigation, type OrganicStage } from "./hooks/useTangleNavigation";
@@ -114,6 +113,7 @@ export function TangleExperience({ graph, contentByNodeId }: TangleExperiencePro
         <button
           type="button"
           className={state.journey?.id === "core-narrative" ? "active" : ""}
+          aria-pressed={state.journey?.id === "core-narrative"}
           onClick={() => navigation.startJourney("core-narrative")}
         >
           Percurso guiado
@@ -121,6 +121,7 @@ export function TangleExperience({ graph, contentByNodeId }: TangleExperiencePro
         <button
           type="button"
           className={state.journey?.id === "free-exploration" ? "active" : ""}
+          aria-pressed={state.journey?.id === "free-exploration"}
           onClick={() => navigation.startJourney("free-exploration")}
         >
           Exploração livre
@@ -132,16 +133,6 @@ export function TangleExperience({ graph, contentByNodeId }: TangleExperiencePro
         <span>{navigation.journeyNotice ?? (focusedNode ? "Relações em foco" : "Selecione um nó para explorar")}</span>
         <span className="guidance-detail">{state.nodes.length} conceitos ligados</span>
       </div>
-
-      <OrganicNavigation
-        activeStage={navigation.organicStage}
-        activeClusterName={navigation.activeClusterName}
-        interconnectionsProgress={assessment.byClusterId.interligacoes}
-        onOverview={navigation.revealClusters}
-        onConcepts={navigation.revealConcepts}
-        onRelations={navigation.exploreInterconnections}
-        onDeepDive={navigation.deepenExploration}
-      />
 
       {focusedNode ? (
         <ContentPanel
