@@ -1,4 +1,12 @@
-# Características
+# Sinais de saúde
+
+Imagine duas empresas que apresentam exatamente o mesmo lucro anual.
+
+A primeira consegue esse resultado sacrificando a qualidade, ignorando os colaboradores e perdendo clientes ao longo do tempo.
+
+A segunda obtém o mesmo lucro enquanto investe nas pessoas, mantém clientes satisfeitos, inova continuamente e fortalece a sua reputação.
+
+No balanço, são iguais. Na saúde, são opostas.
 
 ## O que caracteriza um bom negócio?
 
@@ -99,12 +107,18 @@ Uma boa reputação torna-se um ativo valioso e difícil de copiar pela concorr�
 
 ## Para refletir
 
-Imagine duas empresas que apresentam exatamente o mesmo lucro anual.
+Tal como num exame médico, a saúde de um negócio vê-se em vários indicadores ao mesmo tempo.
 
-A primeira consegue esse resultado sacrificando a qualidade, ignorando os colaboradores e perdendo clientes ao longo do tempo.
+| Sinal de saúde | Pergunta a fazer |
+|---|---|
+| Rentabilidade | O lucro chega para investir e enfrentar meses difíceis? |
+| Sustentabilidade | As decisões de hoje protegem a empresa daqui a cinco anos? |
+| Inovação | O que mudou para melhor no último ano? |
+| Satisfação do cliente | Os clientes voltam e recomendam? |
+| Capacidade de adaptação | Quanto tempo demoramos a reagir a uma mudança do mercado? |
+| Pessoas valorizadas | Os melhores colaboradores querem ficar? |
+| Reputação e confiança | O que dizem de nós quando não estamos presentes? |
 
-A segunda obtém o mesmo lucro enquanto investe nas pessoas, mantém clientes satisfeitos, inova continuamente e fortalece a sua reputação.
-
-**Qual delas representa, verdadeiramente, um bom negócio?**
+**Em qual destes sinais o seu negócio está mais forte? E em qual precisa de atenção primeiro?**
 
 O sucesso de um negócio não deve ser medido apenas pelos resultados financeiros, mas pela capacidade de continuar a criar valor para todos os que contribuem para o seu crescimento.

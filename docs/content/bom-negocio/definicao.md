@@ -1,6 +1,12 @@
-# Definição
+# Mais do que lucro
 
-## O define um "bom negócio"?
+Durante três anos seguidos, uma empresa bate recordes de lucro. Corta na formação, renegocia os fornecedores até ao limite e substitui os materiais por outros mais baratos.
+
+No quarto ano, os melhores técnicos saem, dois fornecedores deixam de a servir e os clientes começam a reclamar. Os recordes transformam-se em prejuízo.
+
+Afinal, era um bom negócio?
+
+## O que define um bom negócio?
 
 Um bom negócio é aquele que consegue criar valor de forma sustentável para todos os envolvidos.
 
@@ -48,18 +54,10 @@ Mais importante do que obter grandes resultados num único ano é conseguir mant
 
 ## Para refletir
 
-Imagine duas empresas.
+Pense numa decisão recente que aumentou o lucro da sua empresa, ou da empresa onde trabalha.
 
-A primeira procura maximizar o lucro em todas as decisões. Reduz custos sempre que possível, mesmo que isso afete colaboradores, clientes ou fornecedores.
+**Quem pagou essa decisão? Os clientes, os colaboradores, os fornecedores ou ninguém?**
 
-A segunda também procura gerar lucro, mas toma decisões que preservam a qualidade, valorizam as pessoas e constroem relações de confiança.
-
-Ambas podem apresentar bons resultados no presente.
-
-**Mas qual delas terá maiores probabilidades de continuar forte daqui a dez ou vinte anos?**
-
-Talvez a verdadeira medida de um bom negócio não seja apenas o lucro que gera hoje, mas a capacidade de continuar a criar valor para todos no futuro.
+Se a resposta for "ninguém", provavelmente foi uma boa decisão. Se alguém pagou, vale a pena perguntar durante quanto tempo estará disposto a continuar a pagar.
 
 **O lucro não é o objetivo final de um bom negócio; é a consequência natural de um sistema equilibrado.**
-
-
