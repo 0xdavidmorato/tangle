@@ -239,14 +239,15 @@ test.describe("em ecrã pequeno", () => {
     expect(await findLayoutProblems(page)).toEqual([]);
   });
 
-  test("mantém a tabela navegável dentro do painel", async ({ page }) => {
+  test("ajusta as tabelas de comparação à largura do painel", async ({ page }) => {
     await openCaseStudy(page);
 
     const panel = page.getByRole("dialog", { name: /Mesmo setor, mesmas oportunidades/ });
     const tableWrap = panel.locator(".markdown-table-wrap");
     await page.waitForTimeout(700);
+    // Two-column comparisons wrap their text instead of hiding a column.
     const hasHorizontalOverflow = await tableWrap.evaluate(
-      (element) => element.scrollWidth > element.clientWidth,
+      (element) => element.scrollWidth > element.clientWidth + 1,
     );
     const panelFitsViewport = await panel.evaluate((element) => {
       const style = getComputedStyle(element);
@@ -257,6 +258,9 @@ test.describe("em ecrã pequeno", () => {
     });
 
     expect(panelFitsViewport).toBe(true);
-    expect(hasHorizontalOverflow).toBe(true);
+    expect(hasHorizontalOverflow).toBe(false);
+    const wrapBox = await tableWrap.boundingBox();
+    const secondColumn = await tableWrap.getByRole("columnheader", { name: "Empresa B" }).boundingBox();
+    expect(secondColumn!.x + secondColumn!.width).toBeLessThanOrEqual(wrapBox!.x + wrapBox!.width + 1);
   });
 });

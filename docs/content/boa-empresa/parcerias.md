@@ -1,176 +1,80 @@
-# Parceria entre uma Empresa e um Fornecedor
+# Fornecedores aliados
 
-## Introdução
+Dois fornecedores sabem, na segunda-feira, que vão atrasar uma entrega importante.
 
-Uma parceria entre uma empresa e um fornecedor é uma relação comercial baseada na confiança, no compromisso e na criação de valor para ambas as partes. Não se limita à compra e venda de produtos ou serviços; representa um compromisso de colaboração contínua para alcançar objetivos comuns.
+O primeiro não diz nada e espera conseguir recuperar o tempo. Na sexta-feira, o material não chega e o cliente descobre-o no próprio dia da obra.
 
-Uma verdadeira parceria permite que ambas as organizações cresçam de forma sustentável, reduzam riscos e aumentem a eficiência das suas operações.
+O segundo telefona logo na segunda-feira, explica o problema e propõe uma alternativa: entregar metade do material a tempo e o restante na semana seguinte.
 
----
+Ambos falharam o prazo. Só um deles é um verdadeiro parceiro.
 
-# Princípios Fundamentais de uma Parceria
+## Mais do que comprar e vender
 
-Uma parceria sólida assenta nos seguintes princípios:
+Uma parceria entre uma empresa e um fornecedor é uma relação baseada na confiança, no compromisso e na criação de valor para ambas as partes. Não se limita à compra e venda; é um compromisso de colaboração contínua para alcançar objetivos comuns.
 
-- Confiança mútua;
-- Transparência;
-- Honestidade;
-- Cumprimento dos compromissos;
-- Comunicação aberta;
-- Respeito profissional;
-- Benefício mútuo;
-- Visão de longo prazo.
+| Relação apenas comercial | Verdadeira parceria |
+|---|---|
+| Foco no preço de cada encomenda | Foco no valor ao longo do tempo |
+| Os problemas escondem-se | Os problemas comunicam-se cedo |
+| Cada parte defende só o seu interesse | Ambas procuram benefício mútuo |
+| Relação que termina à primeira falha | Relação que aprende com as falhas |
 
-Quando estes princípios estão presentes, a relação deixa de ser apenas comercial e passa a ser estratégica.
+Uma parceria sólida assenta em **confiança mútua, transparência, honestidade, cumprimento dos compromissos, comunicação aberta, respeito profissional, benefício mútuo e visão de longo prazo**.
 
 ---
 
-# Responsabilidades do Fornecedor
+## O papel do fornecedor
 
-Um fornecedor deve tratar uma empresa parceira como um cliente estratégico, procurando contribuir para o seu sucesso.
+Um bom fornecedor trata o cliente como estratégico e procura contribuir para o seu sucesso:
 
-Entre as suas responsabilidades encontram-se:
+- **Qualidade:** produtos consistentes, que cumprem as especificações acordadas.
+- **Prazos:** entregar a tempo e, perante um atraso previsível, comunicar de imediato e propor alternativas.
+- **Transparência:** avisar antecipadamente sobre alterações de preços, falta de stock, problemas de produção ou mudanças nos produtos e nos prazos.
+- **Comunicação:** clara, rápida, objetiva e profissional. Os problemas são comunicados antes de afetarem o cliente.
+- **Apoio:** responder depressa, resolver reclamações com rapidez e ajudar a encontrar soluções.
+- **Melhoria contínua:** melhorar processos, reduzir custos, aumentar a qualidade e propor novas soluções.
 
-## Qualidade
+## O papel da empresa compradora
 
-- Fornecer produtos de qualidade consistente.
-- Cumprir as especificações acordadas.
-- Garantir rastreabilidade quando aplicável.
+Uma parceria é uma via de dois sentidos. A empresa compradora também deve:
 
-## Cumprimento de Prazos
-
-- Entregar dentro dos prazos acordados.
-- Comunicar imediatamente qualquer atraso previsível.
-- Propor soluções alternativas sempre que possível.
-
-## Transparência
-
-O fornecedor deve informar antecipadamente sobre:
-
-- Alterações de preços;
-- Falta de stock;
-- Problemas de produção;
-- Mudanças nas características dos produtos;
-- Alterações nos prazos de entrega.
-
-A transparência fortalece a confiança entre as partes.
-
-## Comunicação
-
-Uma comunicação eficaz deve ser:
-
-- Clara;
-- Rápida;
-- Objetiva;
-- Profissional.
-
-Os problemas devem ser comunicados antes que afetem o cliente.
-
-## Apoio ao Cliente
-
-Um parceiro deve:
-
-- Responder rapidamente às solicitações;
-- Resolver reclamações de forma célere;
-- Ajudar na identificação de soluções;
-- Demonstrar disponibilidade.
-
-## Melhoria Contínua
-
-O fornecedor deve procurar continuamente:
-
-- Melhorar processos;
-- Reduzir custos;
-- Aumentar a qualidade;
-- Apresentar novos produtos ou soluções que possam beneficiar o cliente.
+- cumprir os prazos de pagamento;
+- fazer encomendas de forma organizada e partilhar previsões de consumo;
+- comunicar alterações de necessidades;
+- respeitar os acordos e tratar o fornecedor com profissionalismo.
 
 ---
 
-# Responsabilidades da Empresa Compradora
+## Quando surgem problemas
 
-Uma parceria é uma via de dois sentidos.
+Nenhuma parceria está isenta de dificuldades. Quando surgem, ambas as partes devem:
 
-A empresa compradora também deve:
-
-- Cumprir os prazos de pagamento.
-- Fazer encomendas de forma organizada.
-- Fornecer previsões de consumo quando possível.
-- Comunicar alterações de necessidades.
-- Respeitar os acordos estabelecidos.
-- Tratar o fornecedor com profissionalismo.
-
----
-
-# Gestão de Problemas
-
-Nenhuma parceria está isenta de dificuldades.
-
-Quando surgem problemas, ambas as partes devem:
-
-1. Comunicar rapidamente.
-2. Identificar a causa.
-3. Procurar soluções conjuntas.
-4. Minimizar os impactos.
-5. Evitar conflitos desnecessários.
-6. Aprender com a situação para evitar futuras ocorrências.
+1. comunicar rapidamente;
+2. identificar a causa;
+3. procurar soluções em conjunto;
+4. minimizar os impactos;
+5. evitar conflitos desnecessários;
+6. aprender com a situação, para que não se repita.
 
 O objetivo não é encontrar culpados, mas resolver o problema.
 
----
+## O que ganham ambas as partes
 
-# Benefícios de uma Parceria
+| A empresa | O fornecedor |
+|---|---|
+| Abastecimento mais seguro | Cliente estável |
+| Melhor qualidade e serviço | Relação duradoura |
+| Menor risco operacional | Melhor conhecimento das necessidades do cliente |
+| Maior previsibilidade | Possibilidade de crescer em conjunto |
 
-Uma parceria sólida gera benefícios para ambas as organizações.
+## Sinais de alerta
 
-## Para a Empresa
-
-- Maior segurança no abastecimento;
-- Melhor qualidade;
-- Menor risco operacional;
-- Melhor serviço;
-- Maior previsibilidade.
-
-## Para o Fornecedor
-
-- Cliente estável;
-- Relação duradoura;
-- Melhor conhecimento das necessidades do cliente;
-- Possibilidade de crescimento conjunto;
-- Maior confiança comercial.
+Uma relação dificilmente é uma parceria quando há falta de comunicação, compromissos frequentemente incumpridos, problemas escondidos, benefício para apenas uma das partes ou foco exclusivo no lucro imediato.
 
 ---
 
-# Sinais de uma Boa Parceria
+## Para refletir
 
-Uma relação de parceria caracteriza-se por:
+**Pense no seu fornecedor mais importante. Se amanhã ele tivesse um problema, ficaria a saber por ele ou pelas consequências?**
 
-- Cumprimento dos compromissos;
-- Comunicação frequente;
-- Confiança mútua;
-- Resolução rápida de problemas;
-- Transparência;
-- Respeito pelas necessidades da outra parte;
-- Cooperação contínua.
-
----
-
-# Sinais de que Não Existe uma Verdadeira Parceria
-
-Uma relação dificilmente pode ser considerada uma parceria quando:
-
-- Existe falta de comunicação;
-- Os compromissos são frequentemente incumpridos;
-- Há ocultação de problemas;
-- Apenas uma das partes beneficia;
-- Não existe vontade de resolver dificuldades;
-- O foco está apenas no lucro imediato.
-
----
-
-# Conclusão
-
-Uma parceria entre empresa e fornecedor é construída diariamente através da confiança, da transparência e do cumprimento consistente dos compromissos assumidos.
-
-O fornecedor deve atuar como um parceiro estratégico, procurando acrescentar valor ao negócio do cliente, enquanto a empresa compradora deve respeitar os acordos estabelecidos e reconhecer o valor do fornecedor.
-
-Quando ambas as partes trabalham com este espírito de colaboração, a relação torna-se mais estável, eficiente e sustentável, permitindo um crescimento conjunto e benefícios duradouros para todos os envolvidos.
+E, do outro lado: **os seus fornecedores veem a sua empresa como um cliente que vale a pena proteger?**

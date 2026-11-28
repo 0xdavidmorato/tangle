@@ -52,7 +52,7 @@ test("filesystem content source reads repository content and rejects traversal",
     "docs/content/boa-empresa/visao-geral.md",
   );
 
-  assert.match(body, /A empresa precisa ser financeiramente sustentável/);
+  assert.match(body, /A empresa precisa de ser financeiramente sustentável/);
   await assert.rejects(() => source.read("../outside.md"));
 });
 
