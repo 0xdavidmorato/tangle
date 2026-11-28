@@ -1,4 +1,10 @@
-# Viabilidade
+# Vale a pena?
+
+A Rita adora café e decide abrir uma cafetaria. Escolhe o espaço pela vista, investe na melhor máquina e cria uma carta cuidada.
+
+Seis meses depois, percebe três coisas: a rua tem pouca passagem durante a semana, existem quatro cafés a menos de cem metros e cada café vendido deixa uma margem muito pequena.
+
+A paixão era real. O negócio nunca tinha sido analisado.
 
 ## Como avaliar se um negócio tem potencial?
 
@@ -109,6 +115,19 @@ Precisa de criar valor para os clientes, diferenciando-se da concorrência.
 Essa diferenciação pode resultar da qualidade, inovação, serviço, rapidez, confiança, especialização ou experiência proporcionada ao cliente.
 
 Quanto maior for o valor percebido, maior será a probabilidade de fidelizar clientes e justificar o preço praticado.
+
+---
+
+## As seis perguntas, num relance
+
+| Pergunta | Sinal de alerta |
+|---|---|
+| Existe procura? | Ninguém sente o problema que o negócio resolve |
+| Existe possibilidade de lucro? | As receitas mal cobrem os custos |
+| O mercado está a crescer? | Os clientes estão a desaparecer ou a mudar de hábitos |
+| Existem boas margens? | É preciso vender enormes quantidades para lucrar |
+| Existem barreiras à entrada? | Qualquer pessoa pode copiar o negócio amanhã |
+| Existe capacidade para criar valor? | Nada distingue a oferta da concorrência |
 
 ---
 

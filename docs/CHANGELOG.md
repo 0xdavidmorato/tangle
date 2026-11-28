@@ -250,3 +250,10 @@ v0.34
   desenvolve a ideia central, dá um exemplo e termina com "Para refletir".
 - "O ADN da empresa" separa Organização de Cultura organizacional positiva.
 - Tabelas de comparação com duas colunas ajustam-se à largura do telemóvel.
+
+v0.35
+
+- Revisão editorial do pilar Bom Negócio: cenários de abertura em todos os
+  conteúdos, "Para refletir" distintos, tabela-resumo das seis perguntas de
+  viabilidade, exemplo ITED com decisões concretas e "Empresa A vs B"
+  reorganizado à volta de uma única comparação.
