@@ -78,6 +78,8 @@ const fanOverrides: Readonly<Record<string, FanOverride>> = {
   // Fine-tuned so their labels clear the neighbouring pillars' Nodes.
   "boa-empresa": { spread: 1.95, radius: 154, stagger: 14 },
   "bom-negocio": { spread: 2, radius: 160, stagger: 10 },
+  // Five Nodes on the left edge: a narrow, deeply staggered fan.
+  "boas-praticas": { spread: 1.45, radius: 162, stagger: 56 },
   "interligacoes": { radius: 72, stagger: 0 },
 };
 

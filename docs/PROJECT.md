@@ -183,7 +183,12 @@ Inclui:
 
 - definição;
 - áreas;
-- benefícios.
+- benefícios;
+- educação contínua: cursos, especializações e aperfeiçoamento para
+  colaboradores, líderes, sócios, investidores e parceiros;
+- presença no mercado: "quem não é visto, não é lembrado", através de
+  eventos, formações, confraternizações, vestuário com identidade e conteúdos
+  que ajudam o setor.
 
 ---
 
@@ -1435,12 +1440,12 @@ O TANGLE está publicado como aplicação estática em GitHub Pages. A experiên
 é implementada em Next.js e React e inclui:
 
 - sete Clusters: os seis pilares e Interligações;
-- 25 Nodes de conteúdo Markdown, todos mapeados no Graph;
+- 27 Nodes de conteúdo Markdown, todos mapeados no Graph;
 - navegação orgânica, foco relacional e percursos guiado e exploratório;
-- três perguntas de escolha múltipla por conteúdo, num total de 75 perguntas;
+- três perguntas de escolha múltipla por conteúdo, num total de 81 perguntas;
 - nota de 0 a 10, aprovação a partir de 5 valores e repetição livre;
 - persistência local de leituras, tentativas, melhores notas e aprovações;
-- certificado pedagógico em PDF, emitido localmente após 25 quizzes aprovados.
+- certificado pedagógico em PDF, emitido localmente após 27 quizzes aprovados.
 
 O certificado é intencionalmente pedagógico: não usa login, servidor,
 assinatura digital ou validação pública.

@@ -120,7 +120,7 @@ test("reinicia somente o progresso local após confirmação", async ({ page }) 
   await resetControl.click();
 
   await expect(resetControl).toBeHidden();
-  await expect(page.getByRole("button", { name: "Certificado 0/25" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Certificado 0/27" })).toBeVisible();
 });
 
 test("emite o certificado em PDF quando todos os quizzes estão aprovados", async ({ page }) => {

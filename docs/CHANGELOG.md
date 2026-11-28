@@ -274,3 +274,11 @@ v0.37
   todos os conteúdos passam a abrir com um cenário e a terminar com "Para
   refletir". A revisão editorial dos 25 conteúdos fica concluída.
 - Boas Pessoas ganha exemplos concretos do dia a dia de uma empresa.
+
+v0.38
+
+- Boas Práticas ganha dois conteúdos: "Aprender sempre" (educação contínua
+  para colaboradores, líderes, sócios, investidores e parceiros) e "Visto e
+  lembrado" (presença no mercado, vestuário com identidade e conteúdos que
+  ajudam o setor), com ligações e quizzes.
+- O certificado passa a exigir 27 quizzes aprovados.
