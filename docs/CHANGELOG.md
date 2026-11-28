@@ -192,3 +192,6 @@ v0.29
   conceitos relacionados.
 - O painel de conteúdo apresenta as ligações do conceito, com o respetivo
   significado, e permite navegar por elas.
+- As 72 perguntas dos quizzes são reescritas com alternativas plausíveis e
+  perguntas de aplicação.
+- Características de Bom Funcionário recebe um texto completo.

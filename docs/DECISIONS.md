@@ -1192,3 +1192,30 @@ páginas nem alterar a Engine.
 
 Os testes garantem que nenhum Node fica isolado e que os sete pares de pilares
 do PROJECT.md continuam ligados.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Mesmo com as opções baralhadas, as respostas erradas dos quizzes eram muitas
+vezes absurdas e várias perguntas avaliavam apenas memorização. O conteúdo
+Características de Bom Funcionário tinha apenas quatro tópicos.
+
+## Decisão
+
+- As 72 perguntas são reescritas com alternativas plausíveis e, sempre que
+  possível, com pequenos cenários que exigem aplicar o conteúdo, como pede
+  ASSESSMENT_RULES.md. Os identificadores das perguntas e das opções mantêm o
+  mesmo formato.
+- Características de Bom Funcionário passa a ter um texto completo, no estilo
+  dos restantes conteúdos: competência técnica, proatividade, trabalho em
+  equipa, responsabilidade e compromisso, ética profissional, vontade de
+  aprender e uma reflexão final.
+
+## Consequência
+
+Os quizzes passam a avaliar compreensão. As tentativas e aprovações já
+guardadas no browser mantêm-se válidas, porque o progresso é registado por
+Node e por resultado.
