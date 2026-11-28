@@ -1,6 +1,6 @@
 {
   "name": "tangle",
-  "version": "1.0.0",
+  "version": "0.32.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -22,7 +22,7 @@
     "url": "https://github.com/0xdavidmorato/tangle/issues"
   },
   "homepage": "https://github.com/0xdavidmorato/tangle#readme",
-  "description": "",
+  "description": "TANGLE — experiência interativa de aprendizagem sobre organizações: tudo está ligado.",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",

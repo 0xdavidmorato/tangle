@@ -1,4 +1,8 @@
-# DECISIONS.md: decisões arquiteturais tomadas e respetiva justificação.
+# Decisões
+
+Registo das decisões arquiteturais e de produto do TANGLE, com o contexto, a
+decisão, a justificação e as consequências. Cada nova decisão é acrescentada
+no fim, com a data em que foi tomada.
 
 # 2026-07-14
 
@@ -53,17 +57,6 @@ O estado dos níveis pertence exclusivamente à UI. Foco, relações, Journey e
 conteúdo continuam a ser resolvidos pela Engine e Presentation; o Graph não
 recebe novos elementos nem Connections artificiais.
 
----------------------------------------------------------------------
-## Esse é um dos documentos mais valiosos.
-
-Cada decisão deverá seguir um formato como este:
-# Data: 2026-07-09
-## Decisão
-Texto
-## Motivo
-Texto
-## Consequência
-Texto
 ---------------------------------------------------------------------
 # 2026-07-10
 
@@ -1297,3 +1290,34 @@ altera o foco, a Journey nem o Graph.
 Testes no browser abrem todos os pilares em ecrã de portátil e de telemóvel e
 falham se algum Node ficar tapado ou fora do palco. Um teste unitário impede
 rótulos sobre Nodes do mesmo pilar.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+A Fase 4 do plano de melhoria trata da qualidade técnica: dependências com
+vulnerabilidades conhecidas, ausência de lint, um componente de interface com
+375 linhas e a biblioteca de PDF carregada em todas as visitas.
+
+## Decisão
+
+- As dependências são atualizadas dentro das versões principais atuais. Os
+  saltos de versão principal (ESLint 10, TypeScript 7) ficam para uma decisão
+  própria.
+- O ESLint usa a configuração oficial do Next (core-web-vitals e TypeScript) e
+  passa a ser executado pelo workflow antes de publicar.
+- A UI organiza-se em hooks: `useTangleNavigation` detém a Engine e a
+  navegação visual; `useAssessmentProgress` expõe o progresso do browser como
+  store externo (`useSyncExternalStore`), com uma sessão vazia no servidor e
+  na hidratação; `useMediaQuery` lê preferências do sistema.
+- O jsPDF é importado dinamicamente ao emitir o certificado.
+- Texto decorativo animado (TANGLE, Emaranhado, Teia) fica fora do botão do
+  núcleo, para não alterar o seu texto visível para tecnologias de apoio.
+
+## Consequência
+
+O comportamento da experiência não muda. A primeira visita fica mais leve, o
+workflow falha perante erros de lint e os testes no browser cobrem a emissão
+real do certificado.
