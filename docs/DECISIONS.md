@@ -1052,3 +1052,82 @@ terceiros. O participante pode voltar a descarregá-lo no mesmo browser desde
 que o progresso local seja mantido.
 
 ---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Uma revisão do banco de avaliação mostrou que 66 das 72 respostas corretas
+ocupavam a primeira posição e que as opções eram sempre apresentadas pela mesma
+ordem. Bastava escolher sempre a primeira opção para obter o certificado.
+
+## Decisão
+
+O módulo de avaliação expõe `shuffleQuizOptions`, uma função pura que devolve
+uma cópia do quiz com as opções de cada pergunta reordenadas. Os
+identificadores das opções não mudam. O `QuizPanel` aplica uma nova ordem
+aleatória a cada tentativa, incluindo as repetições.
+
+## Justificação
+
+A ordem de apresentação não é conhecimento: o banco continua a definir as
+opções e a resposta correta por identificador. Baralhar apenas na apresentação
+mantém válidas as tentativas já guardadas e o cálculo da nota.
+
+## Consequência
+
+A posição da resposta correta deixa de ser um atalho. Um teste garante que,
+após baralhar, nenhuma posição concentra uma parte desproporcionada das
+respostas corretas.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+No percurso guiado, o botão Próximo avançava pela ordem da lista de Nodes e
+não pela Journey. A Engine recusava o foco sem aviso e o painel ficava preso
+no mesmo conteúdo. O cabeçalho mostrava ainda o identificador técnico da etapa
+global (`initialization`), que nunca muda durante a experiência.
+
+## Decisão
+
+- Numa Journey linear, Próximo abre o Node atual da Journey indicado pela
+  Engine; quando a Journey termina, o painel fecha.
+- Quando a Engine recusa um foco, a rede mantém o seu estado e a orientação
+  indica qual é o próximo conceito do percurso guiado.
+- O cabeçalho apresenta a etapa da navegação orgânica em português (Visão
+  geral, Um tema, Relações, Aprofundar).
+
+## Justificação
+
+A Engine continua a ser a única fonte da progressão. A interface passa a
+consultar o resultado da intenção em vez de assumir que foi aceite.
+
+## Consequência
+
+O percurso guiado pode ser concluído do início ao fim e o participante recebe
+uma explicação quando tenta sair da sequência.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+O texto fixo do certificado PDF foi escrito sem acentos por precaução. As
+fontes base do jsPDF usam a codificação Windows-1252, que suporta os acentos
+portugueses, mas não letras como "Ł" ou "ő".
+
+## Decisão
+
+O texto fixo do certificado volta a ter acentos. O nome do participante é
+convertido para caracteres suportados: letras fora da codificação perdem o
+diacrítico (por exemplo, "Ł" passa a "L") em vez de saírem corrompidas.
+
+## Consequência
+
+Nomes portugueses aparecem exatamente como escritos. Nomes com letras fora da
+codificação aparecem numa forma legível aproximada. Uma fonte TTF incorporada
+pode substituir esta aproximação no futuro.

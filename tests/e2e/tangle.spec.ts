@@ -42,6 +42,24 @@ test("mantém a abertura de conteúdo funcional com o movimento pausado", async 
   await expect(page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })).toBeVisible();
 });
 
+test("o percurso guiado avança pela Journey e explica conceitos fora de ordem", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".experience-status")).toContainText("Visão geral");
+  await page.getByRole("button", { name: "Percurso guiado" }).click();
+
+  await page.getByRole("button", { name: /Boa Empresa 0\/5 aprovados/ }).click();
+  await page.getByRole("button", { name: /Explorar Características/ }).first().press("Enter");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator(".experience-guidance")).toContainText("o próximo conceito é Visão Geral de Boa Empresa");
+
+  await page.getByRole("button", { name: /Explorar Visão Geral/ }).press("Enter");
+  await expect(page.getByRole("dialog", { name: "Visão Geral de Boa Empresa" })).toBeVisible();
+  await page.getByRole("button", { name: "Próximo" }).click();
+  await expect(page.getByRole("dialog", { name: "Definição de Boas Pessoas" })).toBeVisible();
+  await page.getByRole("button", { name: "Próximo" }).click();
+  await expect(page.getByRole("dialog", { name: "Definição de Bom Negócio" })).toBeVisible();
+});
+
 test("reinicia somente o progresso local após confirmação", async ({ page }) => {
   await openCaseStudy(page);
   await page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })

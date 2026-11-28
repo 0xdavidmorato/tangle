@@ -169,3 +169,13 @@ v0.27
   os nós visíveis, incluindo os que se encontram do lado direito.
 - A suite de browser passa a impedir regressões de nós fora da área visível no
   telemóvel.
+
+v0.28
+
+- As opções dos quizzes são baralhadas em cada tentativa; a posição da resposta
+  correta deixa de ser previsível.
+- O botão Próximo do percurso guiado segue a Journey e a interface explica
+  quando um conceito ainda não está disponível no percurso.
+- O cabeçalho mostra a etapa da navegação em português.
+- O certificado PDF volta a apresentar acentos e protege nomes com letras fora
+  da codificação suportada.

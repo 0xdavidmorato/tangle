@@ -91,6 +91,9 @@ descarregar o certificado pedagógico em PDF, sem sair da experiência.
 
 O primeiro Node da Journey é indicado na rede. Apenas esse Node pode receber
 foco. Depois de concluído, a indicação avança para o Node seguinte.
+O botão Próximo do painel segue a Journey: abre o Node seguinte do percurso e
+fecha o painel quando o percurso termina. Se o participante tentar abrir outro
+conceito, a rede não muda e a orientação indica qual é o próximo conceito.
 
 ### Exploração livre
 

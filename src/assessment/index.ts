@@ -3,6 +3,7 @@ export {
   formatScore,
   PASSING_SCORE,
   scoreQuiz,
+  shuffleQuizOptions,
   validateQuiz,
 } from "./Quiz";
 export type {

@@ -30,6 +30,8 @@ de Interligações.
   adicionais, desde que contribuam para avaliar uma ideia importante que as
   três perguntas base não cobrem.
 - Cada pergunta terá uma única resposta correta.
+- A ordem das opções é baralhada em cada tentativa, para que a posição da
+  resposta correta nunca seja um atalho.
 - As opções, a resposta correta e a explicação pertencem aos dados de
   avaliação, nunca aos componentes visuais.
 - As perguntas devem avaliar compreensão e aplicação do conteúdo, e não apenas
