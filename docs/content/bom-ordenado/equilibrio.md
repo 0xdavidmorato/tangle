@@ -1,4 +1,12 @@
-# Equilíbrio
+# Justo e sustentável
+
+Imagine duas empresas.
+
+Na primeira, os salários são muito baixos. Os colaboradores sentem-se desmotivados, a rotatividade aumenta e a qualidade do trabalho diminui.
+
+Na segunda, os salários são tão elevados que a empresa deixa de conseguir investir, perde competitividade e acaba por enfrentar dificuldades financeiras.
+
+Nenhum destes cenários representa um verdadeiro sucesso.
 
 ## O equilíbrio entre o valor criado e a remuneração
 
@@ -10,44 +18,33 @@ Por outro lado, a empresa também precisa de garantir que os salários que paga 
 
 O verdadeiro desafio consiste em encontrar um ponto de equilíbrio onde:
 
-* O trabalhador recebe uma remuneração justa pelo valor que cria.
-* A empresa mantém capacidade para investir, crescer e inovar.
-* Ambas as partes beneficiam de uma relação duradoura e sustentável.
-
-### Para refletir
-
-Imagine duas empresas.
-
-Na primeira, os salários são muito baixos. Os colaboradores sentem-se desmotivados, a rotatividade aumenta e a qualidade do trabalho diminui.
-
-Na segunda, os salários são tão elevados que a empresa deixa de conseguir investir, perde competitividade e acaba por enfrentar dificuldades financeiras.
-
-Nenhum destes cenários representa um verdadeiro sucesso.
+- o trabalhador recebe uma remuneração justa pelo valor que cria;
+- a empresa mantém capacidade para investir, crescer e inovar;
+- ambas as partes beneficiam de uma relação duradoura e sustentável.
 
 O equilíbrio acontece quando a empresa prospera e os seus colaboradores prosperam com ela.
 
-### Pergunta
-
-**Se uma empresa cresce graças ao esforço das suas pessoas, de que forma esse crescimento deve refletir-se na remuneração dos colaboradores?**
-
-## Resposta
+## Quando a empresa cresce
 
 Se uma empresa cresce graças ao esforço das suas pessoas, é natural que esse crescimento se reflita, de alguma forma, na valorização dos colaboradores.
 
-Essa valorização não significa que todos os lucros devam ser distribuídos pelos trabalhadores, mas significa que o sucesso da empresa deve beneficiar também quem contribuiu para o alcançar.
+Essa valorização não significa que todos os lucros devam ser distribuídos pelos trabalhadores. Significa que o sucesso da empresa deve beneficiar também quem contribuiu para o alcançar.
 
-Essa valorização pode traduzir-se de várias formas:
+| Forma de valorização | O que reconhece |
+|---|---|
+| Salários ajustados de forma justa e sustentável | O valor criado de forma continuada |
+| Prémios ou participação nos resultados | O contributo para um bom ano |
+| Oportunidades de progressão na carreira | O crescimento da pessoa |
+| Investimento em formação | O potencial futuro |
+| Melhores condições de trabalho e benefícios | O bem-estar de toda a equipa |
 
-* Salários ajustados de forma justa e sustentável.
-* Prémios ou participação nos resultados.
-* Oportunidades de progressão na carreira.
-* Investimento em formação e desenvolvimento profissional.
-* Melhores condições de trabalho e benefícios.
+Quando apenas a empresa beneficia do crescimento, os colaboradores podem sentir que o seu esforço não é reconhecido. Quando a empresa distribui mais do que consegue suportar, coloca em risco a sua própria sustentabilidade.
 
-Quando apenas a empresa beneficia do crescimento, os colaboradores podem sentir que o seu esforço não é reconhecido. Por outro lado, quando a empresa distribui mais do que consegue suportar, coloca em risco a sua própria sustentabilidade.
+O verdadeiro equilíbrio acontece quando o crescimento da empresa cria valor para todos: clientes, colaboradores, acionistas e sociedade.
 
-O verdadeiro equilíbrio acontece quando o crescimento da empresa cria valor para todos: clientes, colaboradores, acionistas e sociedade. É essa relação de confiança e benefício mútuo que contribui para organizações mais fortes, equipas mais motivadas e resultados mais duradouros.
+## Para refletir
 
-# Reflexão
-**Uma empresa não cresce apesar das pessoas; cresce por causa delas. E quando as pessoas ajudam a criar valor, é justo que também participem, de forma equilibrada e sustentável, dos benefícios desse crescimento.**
+**Se uma empresa cresce graças ao esforço das suas pessoas, de que forma esse crescimento deve refletir-se na remuneração dos colaboradores? E de que forma pode fazê-lo sem pôr em risco o futuro de todos?**
 
+> **Uma empresa não cresce apesar das pessoas; cresce por causa delas.**
+> **E quando as pessoas ajudam a criar valor, é justo que também participem, de forma equilibrada e sustentável, dos benefícios desse crescimento.**
