@@ -1,8 +1,10 @@
-- Melhora o ambiente de trabalho
-- Aumenta a eficiência
-- Contribui para o sucesso do negócio
+# Valor para a empresa
 
-# Benefícios para a Empresa
+O gestor de uma pequena empresa tira duas semanas de férias pela primeira vez em cinco anos.
+
+Quando regressa, os clientes foram atendidos, as obras foram entregues e um problema com um fornecedor foi resolvido sem que ninguém precisasse de lhe telefonar.
+
+Não teve sorte. Tem uma equipa de bons colaboradores.
 
 ## Porque é importante ter bons funcionários?
 
@@ -94,14 +96,8 @@ Cada colaborador desempenha um papel importante na construção desse sucesso. Q
 
 ## Para refletir
 
-Imagine duas empresas com os mesmos equipamentos, os mesmos recursos e o mesmo orçamento.
+Pense na sua equipa, ou na equipa onde trabalha.
 
-A única diferença é a forma como os seus colaboradores desempenham o trabalho.
-
-Numa empresa, as pessoas assumem responsabilidades, colaboram, procuram melhorar continuamente e trabalham com dedicação.
-
-Na outra, limitam-se a cumprir o mínimo necessário, evitam responsabilidades e não demonstram interesse pelo sucesso da organização.
-
-**Qual destas empresas terá maiores condições para crescer, inovar e conquistar a confiança dos seus clientes?**
+**Se o responsável se ausentasse durante duas semanas, o trabalho continuaria com a mesma qualidade? O que falta para que a resposta seja "sim"?**
 
 A verdadeira diferença entre duas empresas raramente está apenas nos recursos que possuem, mas na forma como as pessoas utilizam esses recursos para criar valor.

@@ -257,3 +257,13 @@ v0.35
   conteúdos, "Para refletir" distintos, tabela-resumo das seis perguntas de
   viabilidade, exemplo ITED com decisões concretas e "Empresa A vs B"
   reorganizado à volta de uma única comparação.
+
+v0.36
+
+- Revisão editorial dos pilares Bom Funcionário e Bom Ordenado.
+- "Zelo e atitude" e "Mais do que salário" passam de textos de cerca de cem
+  palavras a conteúdos completos.
+- "Valor para a empresa" e "Quanto vale o trabalho?" deixam de mostrar uma
+  lista solta antes do texto.
+- "Justo e sustentável" reorganiza "Pergunta", "Resposta" e "Reflexão" numa
+  única estrutura, com uma tabela das formas de valorização.

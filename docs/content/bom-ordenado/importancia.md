@@ -1,4 +1,10 @@
-# Importância
+# Sentir-se valorizado
+
+Um técnico com oito anos de casa sai para a concorrência por mais 100 € por mês.
+
+A empresa poupou 1 200 € por ano ao não lhe aumentar o salário. Mas perdeu os clientes que confiavam nele, gastou meses a recrutar e formar um substituto e viu duas obras atrasarem nesse período.
+
+A poupança saiu cara.
 
 ## Porque é importante existir um bom ordenado?
 

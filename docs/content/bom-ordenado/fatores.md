@@ -1,12 +1,10 @@
-- Mercado de trabalho.
-- Experiência.
-- Formação.
-- Produtividade.
-- Setor de atividade.
-- Região.
-- Políticas internas.
+# Quanto vale o trabalho?
 
-# Fatores
+Duas eletricistas fazem exatamente o mesmo trabalho. Uma recebe 1 300 € em Bragança; a outra recebe 1 650 € em Lisboa.
+
+À primeira vista, parece injusto. Mas, depois de pagar a renda, a de Bragança fica com mais dinheiro ao fim do mês.
+
+O valor de um ordenado depende de muito mais do que a função.
 
 ## O que influencia um bom ordenado?
 
