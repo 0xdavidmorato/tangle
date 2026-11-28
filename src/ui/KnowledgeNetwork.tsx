@@ -97,7 +97,9 @@ function useCamera(target: CameraFrame, motionEnabled: boolean) {
   const viewBox = [frame.x, frame.y, frame.width, frame.height]
     .map((value) => Number(value.toFixed(2)))
     .join(" ");
-  return { svgRef, viewBox };
+  // Derived during render, so it reads "moving" from the moment the goal changes.
+  const cameraState = sameFrame(frame, goal) ? "settled" : "moving";
+  return { svgRef, viewBox, cameraState };
 }
 
 const palette = ["cyan", "gold", "orange", "violet", "green", "rose", "coral"];
@@ -165,7 +167,7 @@ export function KnowledgeNetwork({
   const clusterPositions = new Map(
     positionedClusters.map((cluster) => [cluster.id, cluster]),
   );
-  const { svgRef, viewBox } = useCamera(
+  const { svgRef, viewBox, cameraState } = useCamera(
     createCameraFrame({
       level,
       activeClusterId,
@@ -201,6 +203,7 @@ export function KnowledgeNetwork({
         ref={svgRef}
         className="knowledge-network"
         viewBox={viewBox}
+        data-camera={cameraState}
         role="group"
         aria-labelledby="network-title network-description"
       >
