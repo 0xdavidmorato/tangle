@@ -1131,3 +1131,20 @@ diacrítico (por exemplo, "Ł" passa a "L") em vez de saírem corrompidas.
 Nomes portugueses aparecem exatamente como escritos. Nomes com letras fora da
 codificação aparecem numa forma legível aproximada. Uma fonte TTF incorporada
 pode substituir esta aproximação no futuro.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Decisão
+
+A identidade visual passa a usar os novos logotipos de David Morato:
+`docs/assets/logo_david.png` (logotipo horizontal do cabeçalho) e
+`docs/assets/icone_dm.png` (monograma DM). O monograma também é o ícone da
+aplicação, através das convenções do Next: `app/favicon.ico` e
+`app/apple-icon.png` (180 × 180).
+
+## Consequência
+
+Os ícones são gerados pelo Next e respeitam o basePath do GitHub Pages. O
+cabeçalho mantém o mesmo componente e as mesmas dimensões.

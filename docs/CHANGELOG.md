@@ -179,3 +179,5 @@ v0.28
 - O cabeçalho mostra a etapa da navegação em português.
 - O certificado PDF volta a apresentar acentos e protege nomes com letras fora
   da codificação suportada.
+- Cabeçalho, favicon e ícone de ecrã inicial passam a usar os novos logotipos
+  David Morato.
