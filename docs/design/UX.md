@@ -90,9 +90,11 @@ Na rede, os rótulos ficam do lado de fora de cada pilar: por baixo dos nós e,
 no pilar que abre para cima, por cima deles. Nenhum rótulo toca outro rótulo
 ou outro nó.
 
-Tabelas Markdown são apresentadas com cabeçalhos e colunas legíveis. Quando o
-painel não tem largura suficiente, a tabela mantém a sua estrutura e pode ser
-percorrida horizontalmente sem quebrar o conteúdo.
+Tabelas Markdown são apresentadas com cabeçalhos e colunas legíveis. As
+comparações de duas colunas ajustam-se à largura do painel e o texto quebra de
+linha, para que ambos os lados se leiam sem deslocamento. Tabelas com três ou
+mais colunas mantêm a sua estrutura e podem ser percorridas horizontalmente,
+também com o teclado.
 
 Depois do texto, a secção Ligações lista cada Connection do conceito em foco:
 o tipo de influência (mútua, influencia ou é influenciado por), o conceito

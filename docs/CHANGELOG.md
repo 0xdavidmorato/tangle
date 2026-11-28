@@ -243,3 +243,10 @@ v0.33
 - O painel mostra o pilar e o nome do conceito por cima da pergunta.
 - Rótulos da rede reorganizados: nenhum rótulo toca outro rótulo, outro nó
   ou o centro do pilar.
+
+v0.34
+
+- Revisão editorial do pilar Boa Empresa: cada conteúdo abre com um cenário,
+  desenvolve a ideia central, dá um exemplo e termina com "Para refletir".
+- "O ADN da empresa" separa Organização de Cultura organizacional positiva.
+- Tabelas de comparação com duas colunas ajustam-se à largura do telemóvel.

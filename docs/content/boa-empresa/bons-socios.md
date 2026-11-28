@@ -1,4 +1,10 @@
-# Bons Sócios
+# Sócios em sintonia
+
+Dois amigos abrem uma empresa juntos. São competentes, trabalhadores e complementam-se bem. Cinco anos depois, já não se falam e a empresa está à venda.
+
+Não faltou talento. Faltou aquilo que mantém uma sociedade de pé.
+
+## Muito mais do que capital
 
 Uma empresa raramente cresce de forma sustentável sozinha.
 
@@ -71,7 +77,7 @@ Os parceiros tornam-se mais cautelosos.
 
 O negócio perde capacidade de crescer.
 
-## Perguntas para Reflexão
+## Para refletir
 
 - Escolheria novamente os meus atuais sócios?
 - Existe confiança suficiente para discutir qualquer problema?

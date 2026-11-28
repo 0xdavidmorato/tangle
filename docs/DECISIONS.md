@@ -1384,3 +1384,27 @@ tipo de texto, não a ideia, e não convidavam à exploração.
 
 Os nomes podem voltar a mudar sem afetar a mecânica. Um nome mais longo pode
 exigir um novo ajuste do leque do seu pilar, que os testes assinalam.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+A revisão editorial dos conteúdos avança pilar a pilar, com aprovação do
+autor. Cada texto segue a estrutura gancho, ideia central, exemplo e "Para
+refletir", em português de Portugal. As comparações em tabela de duas colunas
+ficavam cortadas no telemóvel por uma largura mínima comum a todas as tabelas.
+
+## Decisão
+
+- Os cinco conteúdos de Boa Empresa são reescritos com essa estrutura,
+  preservando os factos em que os quizzes se apoiam.
+- Em "O ADN da empresa", a característica "Cultura organizacional positiva"
+  deixa de descrever processos e logística, que passam a "Organização".
+- Tabelas de duas colunas ajustam-se à largura do painel; só as tabelas com
+  três ou mais colunas mantêm largura mínima e deslocamento horizontal.
+
+## Consequência
+
+Os restantes pilares seguem o mesmo processo, um de cada vez.
