@@ -94,6 +94,16 @@ test("compara a eficácia real e imaginária numa linha temporal", async ({ page
   await expect(timeline.getByRole("table", { name: "Colaborador B" })).toContainText("18:00–18:35");
 });
 
+test("mostra os títulos do conteúdo com uma hierarquia correta", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Boa Empresa 0\/5 aprovados/ }).click();
+  await page.getByRole("button", { name: /Explorar Impacto/ }).first().press("Enter");
+
+  const panel = page.getByRole("dialog", { name: "Impacto de Boa Empresa" });
+  await expect(panel.getByRole("heading", { level: 2 })).toHaveCount(1);
+  await expect(panel.getByRole("heading", { level: 3, name: /não beneficia apenas/ })).toBeVisible();
+});
+
 test("reinicia somente o progresso local após confirmação", async ({ page }) => {
   await openCaseStudy(page);
   await page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })
@@ -121,23 +131,64 @@ test("não apresenta violações críticas ou graves de acessibilidade", async (
   expect(blockingViolations).toEqual([]);
 });
 
+
+const interfacePanels = [
+  ".navigation-legend",
+  ".organic-navigation",
+  ".interconnections-card",
+  ".journey-controls",
+  ".experience-header",
+  ".experience-guidance",
+];
+
+/** Opens every pillar and reports nodes covered by panels or left off stage. */
+async function findLayoutProblems(page: Page) {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Movimento/ }).click();
+  const problems: string[] = [];
+  for (const pillar of ["Boa Empresa", "Bom Negócio", "Bom Funcionário", "Bom Ordenado", "Boas Práticas", "Boas Pessoas"]) {
+    await page.locator(".legend-navigation-item", { hasText: pillar }).first().click();
+    await expect(page.locator(".network-node.is-cluster-active").first()).toBeVisible();
+    problems.push(...await page.evaluate((selectors) => {
+      const svg = document.querySelector(".knowledge-network")!;
+      const stage = svg.getBoundingClientRect();
+      const clipped = getComputedStyle(svg).overflow === "hidden";
+      const panels = selectors.flatMap((selector) =>
+        [...document.querySelectorAll(selector)].map((element) => element.getBoundingClientRect()),
+      ).filter((bounds) => bounds.width > 0 && bounds.height > 0);
+      const found: string[] = [];
+      for (const node of document.querySelectorAll(".network-node")) {
+        const orb = node.querySelector(".node-orb")!.getBoundingClientRect();
+        const name = node.getAttribute("aria-label");
+        const onStage = orb.left >= stage.left - 1 && orb.right <= stage.right + 1
+          && orb.top >= stage.top - 1 && orb.bottom <= stage.bottom + 1;
+        if (node.classList.contains("is-cluster-active") && !onStage) found.push(`${name} fora do palco`);
+        if (clipped && !onStage) continue;
+        for (const panel of panels) {
+          const overlapX = Math.min(orb.right, panel.right) - Math.max(orb.left, panel.left);
+          const overlapY = Math.min(orb.bottom, panel.bottom) - Math.max(orb.top, panel.top);
+          if (overlapX > 4 && overlapY > 4) found.push(`${name} tapado`);
+        }
+      }
+      return found;
+    }, interfacePanels));
+  }
+  return problems;
+}
+
+test.describe("em ecrã de portátil", () => {
+  test.use({ viewport: { width: 1280, height: 720 } });
+
+  test("nenhum painel tapa os nós da rede", async ({ page }) => {
+    expect(await findLayoutProblems(page)).toEqual([]);
+  });
+});
+
 test.describe("em ecrã pequeno", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("mantém os nós da rede dentro da área visível", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: /Bom Negócio 0\/5 aprovados/ }).click();
-
-    const nodeOrbs = page.locator(".knowledge-nodes .node-orb");
-    await expect(nodeOrbs).not.toHaveCount(0);
-    const isEveryNodeVisible = await nodeOrbs.evaluateAll((elements) =>
-      elements.every((element) => {
-        const bounds = element.getBoundingClientRect();
-        return bounds.left >= 0 && bounds.right <= window.innerWidth;
-      }),
-    );
-
-    expect(isEveryNodeVisible).toBe(true);
+  test("enquadra o pilar aberto sem painéis por cima dos nós", async ({ page }) => {
+    expect(await findLayoutProblems(page)).toEqual([]);
   });
 
   test("mantém a tabela navegável dentro do painel", async ({ page }) => {

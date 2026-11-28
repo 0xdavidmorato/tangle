@@ -1253,3 +1253,47 @@ mesmo Markdown, e outros conteúdos podem reutilizar o mesmo bloco.
 
 O certificado passa a exigir 25 quizzes aprovados. Os participantes que já
 tinham os 24 anteriores aprovados precisam de concluir o novo quiz.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+A rede ocupava todo o ecrã e os painéis da interface ficavam por cima dela.
+Uma medição automática encontrou 34 casos de Nodes tapados pela legenda, pela
+navegação orgânica, pelo cartão de Interligações ou pelo cabeçalho, em quase
+todos os tamanhos de ecrã. No telemóvel, o núcleo TANGLE tinha cerca de 70 px
+e a interface ocupava quase todo o espaço. O painel de conteúdo escondia ainda
+todos os títulos de nível 1 do Markdown, e não apenas o que repete o nome do
+conceito.
+
+## Decisão
+
+- A rede passa a viver num palco: a área livre entre os painéis. Com um
+  conteúdo aberto, o palco recua para a esquerda do painel, mantendo a rede
+  completa visível (Regra 2).
+- A Presentation expõe uma câmara (`createCameraFrame`, `fitFrameToAspect`):
+  em ecrãs grandes enquadra sempre a rede completa; em ecrãs pequenos enquadra
+  os pilares e, com um pilar aberto, esse pilar e o núcleo. O renderer adapta
+  o enquadramento à proporção do palco e anima a transição, respeitando o
+  controlo de movimento.
+- No telemóvel, a legenda passa a uma fila horizontal de pilares, a navegação
+  orgânica a uma linha de quatro etapas e o cartão de Interligações é
+  substituído pela entrada Interligações dessa fila. A rede é recortada ao
+  palco, para nunca ficar por cima dos painéis.
+- O leque de Bom Funcionário abre mais, para que nenhum rótulo cubra outro
+  Node do mesmo pilar.
+- O título do painel é o único h2. O primeiro h1 do Markdown continua oculto;
+  os restantes títulos descem um nível e passam a ser apresentados.
+
+## Justificação
+
+Os painéis nunca devem competir com a rede. A câmara é uma decisão visual: não
+altera o foco, a Journey nem o Graph.
+
+## Consequência
+
+Testes no browser abrem todos os pilares em ecrã de portátil e de telemóvel e
+falham se algum Node ficar tapado ou fora do palco. Um teste unitário impede
+rótulos sobre Nodes do mesmo pilar.

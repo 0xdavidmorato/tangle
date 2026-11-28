@@ -203,3 +203,14 @@ v0.30
 - Conteúdos podem incluir linhas temporais (`tangle-timeline`), desenhadas no
   painel com legenda, resumo de tempos e cronologia acessível.
 - O certificado passa a exigir 25 quizzes aprovados.
+
+v0.31
+
+- A rede passa a ocupar o espaço livre entre os painéis: nenhum painel tapa
+  os nós, em computador ou telemóvel.
+- No telemóvel, a câmara aproxima-se do pilar aberto, os pilares surgem numa
+  fila horizontal e a navegação orgânica ocupa uma linha.
+- O cabeçalho móvel fica compacto e não sobrepõe o logotipo.
+- Os títulos do Markdown que estavam ocultos voltam a aparecer e o painel
+  passa a ter uma hierarquia de títulos correta.
+- O leque de Bom Funcionário abre mais, sem rótulos sobre outros nós.

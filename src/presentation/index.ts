@@ -21,3 +21,10 @@ export type {
 } from "./PresentationState";
 export { createClusterLinks, createFocusRelations } from "./ConnectionViews";
 export type { ClusterLink, FocusRelation } from "./ConnectionViews";
+export {
+  createCameraFrame,
+  fitFrameToAspect,
+  fullNetworkFrame,
+  interpolateFrame,
+} from "./Camera";
+export type { CameraFrame, CameraInput } from "./Camera";
