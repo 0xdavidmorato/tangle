@@ -1,4 +1,10 @@
-# Benefícios
+# O retorno
+
+Uma equipa de instalação decide acrescentar um passo simples ao fim de cada trabalho: cinco minutos para testar tudo, fotografar o resultado e confirmar com o cliente que ficou esclarecido.
+
+No início, parece tempo perdido. Ao fim de alguns meses, as deslocações para corrigir problemas diminuem, as reclamações quase desaparecem e os clientes começam a pedir aquela equipa pelo nome.
+
+Cinco minutos por dia, repetidos com consistência, valem mais do que qualquer grande iniciativa feita uma vez.
 
 ## Porque são importantes as boas práticas?
 
@@ -87,3 +93,9 @@ As boas práticas raramente produzem resultados extraordinários de um dia para 
 O seu verdadeiro valor está na consistência.
 
 Quando pequenas ações corretas são repetidas diariamente, transformam-se em melhores processos, melhores equipas, melhores empresas e melhores negócios.
+
+---
+
+## Para refletir
+
+**Que pequeno hábito, de cinco minutos por dia, poderia a sua equipa adotar já na próxima semana? E que problema repetido deixaria de existir se o fizesse?**

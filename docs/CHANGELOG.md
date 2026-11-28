@@ -267,3 +267,10 @@ v0.36
   lista solta antes do texto.
 - "Justo e sustentável" reorganiza "Pergunta", "Resposta" e "Reflexão" numa
   única estrutura, com uma tabela das formas de valorização.
+
+v0.37
+
+- Revisão editorial dos pilares Boas Práticas, Boas Pessoas e Interligações;
+  todos os conteúdos passam a abrir com um cenário e a terminar com "Para
+  refletir". A revisão editorial dos 25 conteúdos fica concluída.
+- Boas Pessoas ganha exemplos concretos do dia a dia de uma empresa.
