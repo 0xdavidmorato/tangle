@@ -88,7 +88,7 @@ export function createRadialLayout(
       128 + Math.max(0, satelliteCount - 2) * 10 + (nodeIndex % 2) * 11;
     const satelliteRadius =
       cluster?.id === "bom-funcionario"
-        ? 88 + (nodeIndex % 2) * 8
+        ? 106 + (nodeIndex % 2) * 10
         : cluster?.id === "interligacoes"
           ? 72
           : standardSatelliteRadius;

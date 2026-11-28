@@ -169,3 +169,37 @@ v0.27
   os nós visíveis, incluindo os que se encontram do lado direito.
 - A suite de browser passa a impedir regressões de nós fora da área visível no
   telemóvel.
+
+v0.28
+
+- As opções dos quizzes são baralhadas em cada tentativa; a posição da resposta
+  correta deixa de ser previsível.
+- O botão Próximo do percurso guiado segue a Journey e a interface explica
+  quando um conceito ainda não está disponível no percurso.
+- O cabeçalho mostra a etapa da navegação em português.
+- O certificado PDF volta a apresentar acentos e protege nomes com letras fora
+  da codificação suportada.
+- Cabeçalho, favicon e ícone de ecrã inicial passam a usar os novos logotipos
+  David Morato.
+
+v0.29
+
+- O Graph passa a ter 23 Connections: todos os conteúdos estão ligados, a
+  relação Boa Empresa ↔ Bom Negócio é incluída e o ciclo do §16 do PROJECT.md
+  fica representado.
+- A Engine valida as Connections ao arrancar.
+- A rede junta as ligações por par de pilares e liga o conceito em foco aos
+  conceitos relacionados.
+- O painel de conteúdo apresenta as ligações do conceito, com o respetivo
+  significado, e permite navegar por elas.
+- As 72 perguntas dos quizzes são reescritas com alternativas plausíveis e
+  perguntas de aplicação.
+- Características de Bom Funcionário recebe um texto completo.
+
+v0.30
+
+- Bom Funcionário ganha o conteúdo Eficácia: eficácia real vs eficácia
+  imaginária, meritocracia e o caso de dois colaboradores com a mesma função.
+- Conteúdos podem incluir linhas temporais (`tangle-timeline`), desenhadas no
+  painel com legenda, resumo de tempos e cronologia acessível.
+- O certificado passa a exigir 25 quizzes aprovados.

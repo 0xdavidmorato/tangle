@@ -264,6 +264,35 @@ export class TangleEngine implements Engine {
     }
 
     const knownNodeIds = new Set(nodeIds);
+    const connectionIds = this.graph.connections.map((connection) => connection.id);
+
+    if (new Set(connectionIds).size !== connectionIds.length) {
+      throw new Error(
+        "The graph must not contain duplicate connection identifiers.",
+      );
+    }
+
+    for (const connection of this.graph.connections) {
+      if (
+        !knownNodeIds.has(connection.sourceNodeId) ||
+        !knownNodeIds.has(connection.targetNodeId) ||
+        connection.sourceNodeId === connection.targetNodeId
+      ) {
+        throw new Error(
+          `Connection "${connection.id}" must link two different existing nodes.`,
+        );
+      }
+
+      if (
+        connection.intensity < 0 || connection.intensity > 1 ||
+        connection.priority < 0 || connection.priority > 1
+      ) {
+        throw new Error(
+          `Connection "${connection.id}" must have intensity and priority between 0 and 1.`,
+        );
+      }
+    }
+
     for (const journey of this.graph.journeys) {
       if (
         journey.nodeIds.length === 0 ||

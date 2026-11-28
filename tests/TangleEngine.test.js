@@ -100,7 +100,7 @@ test("blur clears the complete focus context", () => {
 
 test("the concrete graph maps every content node to Markdown", () => {
   assert.equal(tangleGraph.clusters.length, 7);
-  assert.equal(tangleGraph.nodes.length, 24);
+  assert.equal(tangleGraph.nodes.length, 25);
   assert.ok(tangleGraph.nodes.every((node) => node.content[0]?.format === "markdown"));
 });
 
@@ -234,4 +234,65 @@ test("invalid journey references and duplicate identifiers are rejected", () => 
         nodes: [graph.nodes[0], graph.nodes[0]],
       }),
   );
+});
+
+test("connections must link two different existing nodes with normalized weights", () => {
+  const connection = {
+    id: "link",
+    sourceNodeId: "available-node",
+    targetNodeId: "locked-node",
+    direction: "bidirectional",
+    intensity: 1,
+    priority: 1,
+    meaning: "Test",
+    animation: "none",
+  };
+
+  assert.doesNotThrow(() => new TangleEngine({ ...graph, connections: [connection] }));
+  for (const invalid of [
+    { ...connection, targetNodeId: "missing-node" },
+    { ...connection, targetNodeId: "available-node" },
+    { ...connection, intensity: 1.5 },
+    { ...connection, priority: -0.1 },
+  ]) {
+    assert.throws(() => new TangleEngine({ ...graph, connections: [invalid] }));
+  }
+  assert.throws(
+    () => new TangleEngine({ ...graph, connections: [connection, connection] }),
+  );
+});
+
+test("every content node of the concrete graph shows at least one connection", () => {
+  const connectedNodeIds = new Set(
+    tangleGraph.connections.flatMap((connection) => [
+      connection.sourceNodeId,
+      connection.targetNodeId,
+    ]),
+  );
+  const isolated = tangleGraph.nodes
+    .filter((node) => !connectedNodeIds.has(node.id))
+    .map((node) => node.id);
+
+  assert.deepEqual(isolated, []);
+  assert.ok(tangleGraph.connections.every((connection) => connection.meaning.trim().length > 0));
+});
+
+test("the concrete graph links every pair of pillars listed in PROJECT.md", () => {
+  const clusterOf = new Map(tangleGraph.nodes.map((node) => [node.id, node.clusterId]));
+  const linkedPairs = new Set(
+    tangleGraph.connections.map((connection) =>
+      [clusterOf.get(connection.sourceNodeId), clusterOf.get(connection.targetNodeId)].sort().join("|"),
+    ),
+  );
+  for (const pair of [
+    ["boa-empresa", "bom-negocio"],
+    ["bom-funcionario", "bom-ordenado"],
+    ["boas-praticas", "boa-empresa"],
+    ["bom-funcionario", "bom-negocio"],
+    ["boas-praticas", "bom-ordenado"],
+    ["boa-empresa", "boas-pessoas"],
+    ["boas-pessoas", "bom-negocio"],
+  ]) {
+    assert.ok(linkedPairs.has(pair.sort().join("|")), pair.join(" ↔ "));
+  }
 });

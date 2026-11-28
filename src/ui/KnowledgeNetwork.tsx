@@ -5,11 +5,13 @@ import type {
   NodeAssessmentProgress,
 } from "../assessment";
 import type {
+  LayoutPoint,
   PresentationCluster,
   PresentationConnection,
   PresentationNode,
 } from "../presentation";
 import {
+  createClusterLinks,
   createCurvedPath,
   createRadialClusterLayout,
   createRadialLayout,
@@ -32,14 +34,19 @@ interface KnowledgeNetworkProps {
 
 const palette = ["cyan", "gold", "orange", "violet", "green", "rose", "coral"];
 
-const connectionBends: Readonly<Record<string, number>> = {
-  "empresa-pessoas": 0.1,
-  "pessoas-negocio": 0.1,
-  "funcionario-ordenado": 0.1,
-  "praticas-empresa": 0.1,
-  "funcionario-negocio": -0.1,
-  "praticas-ordenado": -0.1,
-};
+const interconnectionsClusterId = "interligacoes";
+
+/** Bow each link away from the core so lines never cross the TANGLE centre. */
+function outwardBend(source: LayoutPoint, target: LayoutPoint) {
+  const midpointX = (source.x + target.x) / 2;
+  const midpointY = (source.y + target.y) / 2;
+  const normalX = -(target.y - source.y);
+  const normalY = target.x - source.x;
+  const outward = (midpointX - networkCenter.x) * normalX + (midpointY - networkCenter.y) * normalY;
+  const distanceToCore = Math.hypot(midpointX - networkCenter.x, midpointY - networkCenter.y);
+  const magnitude = distanceToCore < 80 ? 0.26 : 0.1;
+  return outward >= 0 ? magnitude : -magnitude;
+}
 
 interface CoreWordProps {
   readonly value: string;
@@ -88,6 +95,20 @@ export function KnowledgeNetwork({
   const clusterPositions = new Map(
     positionedClusters.map((cluster) => [cluster.id, cluster]),
   );
+  const clusterLinks = createClusterLinks(
+    { nodes, connections },
+    [interconnectionsClusterId],
+  );
+  const focusedNode = nodes.find((node) => node.emphasis === "primary");
+  const nodePositions = new Map(positionedNodes.map((node) => [node.id, node]));
+  // Interligações has no place in the constellation: its relations start at
+  // the TANGLE core. Content Nodes are only drawn once their level is open.
+  function endpointFor(nodeId: string): LayoutPoint | null {
+    const node = nodePositions.get(nodeId);
+    if (!node) return null;
+    if (node.clusterId === interconnectionsClusterId) return networkCenter;
+    return level > 1 ? node : clusterPositions.get(node.clusterId) ?? null;
+  }
   const clusterRoots = clusters.map((cluster, index) => ({
     cluster,
     root: positionedClusters[index]!,
@@ -287,49 +308,54 @@ export function KnowledgeNetwork({
         </g> : null}
 
         {level > 0 ? <g className="domain-connections">
-          {connections.map((connection) => {
-            const sourceNode = nodes.find(
-              (node) => node.id === connection.sourceNodeId,
-            );
-            const targetNode = nodes.find(
-              (node) => node.id === connection.targetNodeId,
-            );
-            const source = sourceNode
-              ? clusterPositions.get(sourceNode.clusterId)
-              : null;
-            const target = targetNode
-              ? clusterPositions.get(targetNode.clusterId)
-              : null;
+          {clusterLinks.map((link) => {
+            const source = clusterPositions.get(link.sourceClusterId);
+            const target = clusterPositions.get(link.targetClusterId);
             if (!source || !target) return null;
 
-            const path = createCurvedPath(
-              source,
-              target,
-              connectionBends[connection.id] ?? -0.12,
-            );
+            const path = createCurvedPath(source, target, outwardBend(source, target));
             return (
-              <g key={connection.id}>
+              <g key={link.id}>
                 <path
                   d={path}
-                  className={`domain-link is-${connection.emphasis}`}
+                  className={`domain-link is-${link.emphasis}`}
                   style={{
-                    strokeWidth: 1.1 + connection.intensity * 1.45,
+                    strokeWidth: 0.8 + link.intensity * 1.1,
                     opacity:
-                      connection.emphasis === "primary"
-                        ? 1
-                        : 0.2 + connection.priority * 0.25,
+                      link.emphasis === "primary"
+                        ? 0.35
+                        : focusedNode
+                          ? 0.06 + link.priority * 0.08
+                          : 0.12 + link.priority * 0.2,
                   }}
                 />
                 <path
                   d={path}
-                  className={`energy-trail is-domain is-${connection.emphasis}`}
+                  className={`energy-trail is-domain is-${link.emphasis} ${focusedNode ? "is-receding" : ""}`}
                   style={{
-                    animationDuration: `${4.8 - connection.intensity * 1.8}s`,
+                    animationDuration: `${4.8 - link.intensity * 1.8}s`,
                   }}
                 />
               </g>
             );
           })}
+        </g> : null}
+
+        {focusedNode ? <g className="focus-connections" aria-hidden="true">
+          {connections
+            .filter((connection) => connection.emphasis === "primary")
+            .map((connection) => {
+              const source = endpointFor(connection.sourceNodeId);
+              const target = endpointFor(connection.targetNodeId);
+              if (!source || !target) return null;
+              const path = createCurvedPath(source, target, outwardBend(source, target));
+              return (
+                <g key={connection.id}>
+                  <path d={path} className="focus-link" style={{ strokeWidth: 1.2 + connection.intensity * 1.6 }} />
+                  <path d={path} className="energy-trail is-domain is-primary" style={{ animationDuration: `${4.4 - connection.intensity * 1.6}s` }} />
+                </g>
+              );
+            })}
         </g> : null}
 
         <g

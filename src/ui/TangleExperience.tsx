@@ -19,6 +19,7 @@ import {
 import { TangleEngine } from "../engine";
 import type { Graph } from "../graph";
 import {
+  createFocusRelations,
   createPresentationState,
   type PresentationState,
 } from "../presentation";
@@ -30,6 +31,13 @@ import { OrganicNavigation } from "./OrganicNavigation";
 import logoDavid from "../../docs/assets/logo_david.png";
 
 type OrganicStage = "overview" | "concepts" | "relations" | "deep-dive";
+
+const organicStageLabels: Readonly<Record<OrganicStage, string>> = {
+  overview: "Visão geral",
+  concepts: "Um tema",
+  relations: "Relações",
+  "deep-dive": "Aprofundar",
+};
 type FocusReturnTarget = HTMLElement | SVGElement;
 
 interface TangleExperienceProps {
@@ -59,6 +67,7 @@ export function TangleExperience({
   const [activeClusterId, setActiveClusterId] = useState<string | null>(null);
   const [organicStage, setOrganicStage] = useState<OrganicStage>("overview");
   const [showCertificate, setShowCertificate] = useState(false);
+  const [journeyNotice, setJourneyNotice] = useState<string | null>(null);
   const [, setAssessmentRevision] = useState(0);
 
   useEffect(() => {
@@ -75,6 +84,7 @@ export function TangleExperience({
   }, []);
 
   function dispatch(event: EngineEvent) {
+    if (typeof event !== "string" && event.type === "journeyStart") setJourneyNotice(null);
     engineRef.current!.dispatch(event);
     setState(createPresentationState(engineRef.current!));
   }
@@ -126,6 +136,23 @@ export function TangleExperience({
         contentTriggerRef.current = activeElement;
       }
     }
+    const engine = engineRef.current!;
+    engine.dispatch({ type: "focus", nodeId });
+    if (engine.focusedNode?.id !== nodeId) {
+      // The Engine rejected the focus (e.g. the guided journey only allows its
+      // current Node). Keep the network as it was and explain why.
+      const expected = engine.activeJourney?.mode === "linear"
+        ? engine.currentJourneyNode
+        : null;
+      setJourneyNotice(
+        expected
+          ? `No percurso guiado, o próximo conceito é ${expected.name} de ${state.clusters.find((cluster) => cluster.id === expected.clusterId)?.name ?? expected.clusterId}.`
+          : "Este conceito não está disponível no percurso atual.",
+      );
+      setState(createPresentationState(engine));
+      return;
+    }
+    setJourneyNotice(null);
     const node = state.nodes.find((candidate) => candidate.id === nodeId);
     if (node) {
       if (node.clusterId === "interligacoes") {
@@ -138,7 +165,7 @@ export function TangleExperience({
         setOrganicStage("deep-dive");
       }
     }
-    dispatch({ type: "focus", nodeId });
+    setState(createPresentationState(engine));
   }
 
   function exploreInterconnections() {
@@ -270,7 +297,7 @@ export function TangleExperience({
           </button>
           <div className="experience-status" aria-live="polite">
             <span className="status-pulse" />
-            <span>{state.stage}</span>
+            <span>{organicStageLabels[organicStage]}</span>
             <span className="status-separator">/</span>
             <span>{state.nodes.length} conceitos</span>
           </div>
@@ -324,7 +351,7 @@ export function TangleExperience({
 
       <div className="experience-guidance" aria-live="polite">
         <span className="guidance-mark" aria-hidden="true" />
-        <span>{focusedNode ? "Relações em foco" : "Selecione um nó para explorar"}</span>
+        <span>{journeyNotice ?? (focusedNode ? "Relações em foco" : "Selecione um nó para explorar")}</span>
         <span className="guidance-detail">{state.nodes.length} conceitos ligados</span>
       </div>
 
@@ -350,16 +377,19 @@ export function TangleExperience({
     setAssessmentRevision((revision) => revision + 1);
     return result;
   }}
+  relations={createFocusRelations(state)}
+  onRelationSelect={(nodeId) => focusNode(nodeId)}
   onClose={closeFocusedNode}
   onComplete={() => {
     markFocusedContentRead();
     dispatch({ type: "complete", nodeId: focusedNode.id });
 
-    const currentIndex = state.nodes.findIndex(
-      (node) => node.id === focusedNode.id,
-    );
-
-    const nextNode = state.nodes[currentIndex + 1];
+    const engine = engineRef.current!;
+    const nextNode = engine.activeJourney?.mode === "linear"
+      ? engine.currentJourneyNode
+      : state.nodes[
+        state.nodes.findIndex((node) => node.id === focusedNode.id) + 1
+      ];
 
     if (nextNode) {
       focusNode(nextNode.id);

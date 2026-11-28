@@ -72,6 +72,19 @@ Tabelas Markdown são apresentadas com cabeçalhos e colunas legíveis. Quando o
 painel não tem largura suficiente, a tabela mantém a sua estrutura e pode ser
 percorrida horizontalmente sem quebrar o conteúdo.
 
+Depois do texto, a secção Ligações lista cada Connection do conceito em foco:
+o tipo de influência (mútua, influencia ou é influenciado por), o conceito
+relacionado e o significado da relação. Selecionar uma ligação abre esse
+conceito no mesmo painel, sem sair da rede. Na rede, o conceito em foco liga-se
+por linhas luminosas aos conceitos relacionados, e as restantes ligações
+recuam para o contexto.
+
+Um conteúdo pode incluir uma linha temporal, escrita no próprio Markdown num
+bloco `tangle-timeline`. O painel desenha-a à largura disponível, sem
+deslocamento horizontal, com uma linha por participante do cenário, a marca do
+fim do horário, uma legenda, um resumo de tempos e uma cronologia detalhada em
+tabela, acessível a leitores de ecrã.
+
 O painel nunca cria conhecimento nem decide progressão.
 
 Depois da leitura, cada conteúdo disponibiliza um acesso explícito ao seu
@@ -91,6 +104,9 @@ descarregar o certificado pedagógico em PDF, sem sair da experiência.
 
 O primeiro Node da Journey é indicado na rede. Apenas esse Node pode receber
 foco. Depois de concluído, a indicação avança para o Node seguinte.
+O botão Próximo do painel segue a Journey: abre o Node seguinte do percurso e
+fecha o painel quando o percurso termina. Se o participante tentar abrir outro
+conceito, a rede não muda e a orientação indica qual é o próximo conceito.
 
 ### Exploração livre
 

@@ -6,6 +6,7 @@ const {
   calculateScore,
   formatScore,
   scoreQuiz,
+  shuffleQuizOptions,
   tangleQuizzes,
   validateQuiz,
 } = require("../.test-dist/assessment/index.js");
@@ -212,4 +213,56 @@ test("creates a certificate only for a completed assessment", () => {
   assert.equal(details.overallScore, 10);
   assert.throws(() => createCertificateDetails(session, [quiz.nodeId], ""));
   assert.throws(() => createCertificateDetails(session, [quiz.nodeId, "missing"], "Ana Silva"));
+});
+
+test("shuffles quiz options without changing identities or scoring", () => {
+  const original = tangleQuizzes[0];
+  let seed = 7;
+  const seededRandom = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  const shuffled = shuffleQuizOptions(original, seededRandom);
+
+  assert.equal(shuffled.nodeId, original.nodeId);
+  shuffled.questions.forEach((question, index) => {
+    const source = original.questions[index];
+    assert.equal(question.id, source.id);
+    assert.equal(question.correctOptionId, source.correctOptionId);
+    assert.deepEqual(
+      [...question.options].sort((a, b) => a.id.localeCompare(b.id)),
+      [...source.options].sort((a, b) => a.id.localeCompare(b.id)),
+    );
+  });
+  assert.deepEqual(original.questions[0].options.map((option) => option.id), [
+    "option-1", "option-2", "option-3", "option-4",
+  ]);
+
+  const answers = shuffled.questions.map((question) => ({
+    questionId: question.id,
+    optionId: question.correctOptionId,
+  }));
+  assert.equal(scoreQuiz(original, answers).score, 10);
+});
+
+test("never lets one answer position dominate once options are shuffled", () => {
+  let seed = 42;
+  const seededRandom = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  const correctPositions = [0, 0, 0, 0];
+  for (let round = 0; round < 20; round += 1) {
+    for (const quiz of tangleQuizzes) {
+      for (const question of shuffleQuizOptions(quiz, seededRandom).questions) {
+        correctPositions[
+          question.options.findIndex((option) => option.id === question.correctOptionId)
+        ] += 1;
+      }
+    }
+  }
+  const total = correctPositions.reduce((sum, count) => sum + count, 0);
+  correctPositions.forEach((count) => {
+    assert.ok(count / total > 0.2 && count / total < 0.3, `distribution ${correctPositions}`);
+  });
 });

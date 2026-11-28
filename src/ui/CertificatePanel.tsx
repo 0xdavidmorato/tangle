@@ -7,18 +7,39 @@ import { trapFocus } from "./focus";
 
 interface CertificatePanelProps { readonly detailsFor: (participantName: string) => CertificateDetails; readonly onClose: () => void; }
 
+// jsPDF's built-in fonts use the Windows-1252 encoding: Portuguese accents
+// work, but letters outside it (e.g. "Ł", "ő") would print as garbage.
+const windows1252Extras = new Set(Array.from("€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ"));
+
+const letterFallbacks: Readonly<Record<string, string>> = { Ł: "L", ł: "l", Đ: "D", đ: "d", ı: "i", Ø: "Ø" };
+
+function isPdfSafe(character: string) {
+  const code = character.codePointAt(0)!;
+  return (code >= 0x20 && code <= 0x7e) || (code >= 0xa0 && code <= 0xff) || windows1252Extras.has(character);
+}
+
+function toPdfText(value: string) {
+  return Array.from(value.normalize("NFC")).map((character) => {
+    if (isPdfSafe(character)) return character;
+    const mapped = letterFallbacks[character];
+    if (mapped) return mapped;
+    const base = character.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return Array.from(base).every(isPdfSafe) ? base : "?";
+  }).join("");
+}
+
 function downloadCertificate(details: CertificateDetails) {
   const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
   const date = new Intl.DateTimeFormat("pt-PT", { dateStyle: "long" }).format(details.issuedAt);
   pdf.setFillColor(3, 17, 32); pdf.rect(0, 0, 297, 210, "F");
   pdf.setDrawColor(76, 225, 239); pdf.setLineWidth(1.3); pdf.rect(12, 12, 273, 186);
-  pdf.setTextColor(103, 235, 244); pdf.setFontSize(13); pdf.text("TANGLE · TUDO ESTA LIGADO", 148.5, 43, { align: "center" });
-  pdf.setTextColor(238, 253, 255); pdf.setFontSize(30); pdf.text("Certificado Pedagogico", 148.5, 66, { align: "center" });
+  pdf.setTextColor(103, 235, 244); pdf.setFontSize(13); pdf.text("TANGLE · TUDO ESTÁ LIGADO", 148.5, 43, { align: "center" });
+  pdf.setTextColor(238, 253, 255); pdf.setFontSize(30); pdf.text("Certificado Pedagógico", 148.5, 66, { align: "center" });
   pdf.setTextColor(161, 194, 202); pdf.setFontSize(12); pdf.text("Certifica-se que", 148.5, 88, { align: "center" });
-  pdf.setTextColor(255, 255, 255); pdf.setFontSize(25); pdf.text(details.participantName, 148.5, 106, { align: "center", maxWidth: 230 });
-  pdf.setTextColor(161, 194, 202); pdf.setFontSize(12); pdf.text(`concluiu os ${details.completedQuizCount} quizzes da formacao TANGLE`, 148.5, 126, { align: "center" }); pdf.text(`com media final de ${details.overallScore.toFixed(1)} valores em 10.`, 148.5, 135, { align: "center" });
+  pdf.setTextColor(255, 255, 255); pdf.setFontSize(25); pdf.text(toPdfText(details.participantName), 148.5, 106, { align: "center", maxWidth: 230 });
+  pdf.setTextColor(161, 194, 202); pdf.setFontSize(12); pdf.text(`concluiu os ${details.completedQuizCount} quizzes da formação TANGLE`, 148.5, 126, { align: "center" }); pdf.text(`com média final de ${details.overallScore.toFixed(1).replace(".", ",")} valores em 10.`, 148.5, 135, { align: "center" });
   pdf.setTextColor(103, 235, 244); pdf.setFontSize(10); pdf.text(`Emitido em ${date}`, 148.5, 169, { align: "center" });
-  pdf.setTextColor(110, 145, 153); pdf.setFontSize(8); pdf.text("Certificado pedagogico emitido localmente · nao verificavel externamente", 148.5, 184, { align: "center" });
+  pdf.setTextColor(110, 145, 153); pdf.setFontSize(8); pdf.text("Certificado pedagógico emitido localmente · não verificável externamente", 148.5, 184, { align: "center" });
   const safeName = details.participantName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase();
   pdf.save(`certificado-tangle-${safeName}.pdf`);
 }

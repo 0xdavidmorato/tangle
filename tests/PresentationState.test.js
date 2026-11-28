@@ -150,3 +150,48 @@ test("radial layout preserves readable spacing and safe bounds", () => {
     }
   }
 });
+
+const {
+  createClusterLinks,
+  createFocusRelations,
+} = require("../.test-dist/presentation/ConnectionViews.js");
+
+test("cluster links merge connections per pair of pillars and skip excluded clusters", () => {
+  const engine = new TangleEngine(tangleGraph);
+  engine.dispatch({ type: "focus", nodeId: "bom-funcionario.beneficios-para-empresa" });
+  const state = createPresentationState(engine);
+  const links = createClusterLinks(state, ["interligacoes"]);
+
+  const ids = links.map((link) => link.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(links.every((link) => link.sourceClusterId !== link.targetClusterId));
+  assert.ok(links.every((link) => link.sourceClusterId !== "interligacoes" && link.targetClusterId !== "interligacoes"));
+
+  const salaryLink = links.find((link) => link.id === "bom-funcionario--bom-ordenado");
+  assert.ok(salaryLink.connectionIds.length >= 2);
+  assert.equal(salaryLink.emphasis, "primary");
+  assert.equal(links.find((link) => link.id === "boa-empresa--boas-pessoas").emphasis, "context");
+});
+
+test("focus relations describe each connection from the focused node", () => {
+  const engine = new TangleEngine(tangleGraph);
+  assert.deepEqual(createFocusRelations(createPresentationState(engine)), []);
+
+  engine.dispatch({ type: "focus", nodeId: "bom-ordenado.fatores" });
+  const relations = createFocusRelations(createPresentationState(engine));
+  assert.deepEqual(
+    relations.map((relation) => [relation.node.id, relation.role]).sort(),
+    [
+      ["bom-funcionario.caracteristicas", "influenced-by"],
+      ["bom-negocio.viabilidade", "influenced-by"],
+    ],
+  );
+  assert.ok(relations.every((relation) => relation.meaning.length > 0));
+
+  engine.dispatch({ type: "focus", nodeId: "boa-empresa.impacto" });
+  const roles = Object.fromEntries(
+    createFocusRelations(createPresentationState(engine)).map((relation) => [relation.node.id, relation.role]),
+  );
+  assert.equal(roles["boa-empresa.caracteristicas"], "influences");
+  assert.equal(roles["interligacoes.introducao"], "mutual");
+});

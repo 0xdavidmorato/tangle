@@ -119,3 +119,25 @@ export function scoreQuiz(
     questions,
   };
 }
+
+/**
+ * Returns a copy of the quiz with the options of every question in a new
+ * order. Option identifiers are preserved, so scoring, stored attempts and
+ * corrections remain valid regardless of the order presented.
+ */
+export function shuffleQuizOptions(
+  quiz: NodeQuiz,
+  random: () => number = Math.random,
+): NodeQuiz {
+  return {
+    ...quiz,
+    questions: quiz.questions.map((question) => {
+      const options = [...question.options];
+      for (let index = options.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(random() * (index + 1));
+        [options[index], options[swapIndex]] = [options[swapIndex]!, options[index]!];
+      }
+      return { ...question, options };
+    }),
+  };
+}

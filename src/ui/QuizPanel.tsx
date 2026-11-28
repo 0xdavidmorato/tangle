@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   formatScore,
+  shuffleQuizOptions,
   type NodeAssessmentProgress,
   type NodeQuiz,
   type QuizAnswer,
@@ -16,7 +17,10 @@ interface QuizPanelProps {
   readonly onSubmit: (answers: readonly QuizAnswer[]) => QuizResult;
 }
 
-export function QuizPanel({ quiz, progress, onBack, onSubmit }: QuizPanelProps) {
+export function QuizPanel({ quiz: sourceQuiz, progress, onBack, onSubmit }: QuizPanelProps) {
+  // Each attempt presents the options in a new order so the position of the
+  // correct answer never becomes a shortcut. Option IDs stay unchanged.
+  const [quiz, setQuiz] = useState(() => shuffleQuizOptions(sourceQuiz));
   const [selectedOptionByQuestionId, setSelectedOptionByQuestionId] = useState<
     Readonly<Record<string, string>>
   >({});
@@ -35,6 +39,7 @@ export function QuizPanel({ quiz, progress, onBack, onSubmit }: QuizPanelProps) 
   }
 
   function retry() {
+    setQuiz(shuffleQuizOptions(sourceQuiz));
     setSelectedOptionByQuestionId({});
     setResult(null);
   }

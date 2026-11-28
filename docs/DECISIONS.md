@@ -1052,3 +1052,204 @@ terceiros. O participante pode voltar a descarregá-lo no mesmo browser desde
 que o progresso local seja mantido.
 
 ---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Uma revisão do banco de avaliação mostrou que 66 das 72 respostas corretas
+ocupavam a primeira posição e que as opções eram sempre apresentadas pela mesma
+ordem. Bastava escolher sempre a primeira opção para obter o certificado.
+
+## Decisão
+
+O módulo de avaliação expõe `shuffleQuizOptions`, uma função pura que devolve
+uma cópia do quiz com as opções de cada pergunta reordenadas. Os
+identificadores das opções não mudam. O `QuizPanel` aplica uma nova ordem
+aleatória a cada tentativa, incluindo as repetições.
+
+## Justificação
+
+A ordem de apresentação não é conhecimento: o banco continua a definir as
+opções e a resposta correta por identificador. Baralhar apenas na apresentação
+mantém válidas as tentativas já guardadas e o cálculo da nota.
+
+## Consequência
+
+A posição da resposta correta deixa de ser um atalho. Um teste garante que,
+após baralhar, nenhuma posição concentra uma parte desproporcionada das
+respostas corretas.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+No percurso guiado, o botão Próximo avançava pela ordem da lista de Nodes e
+não pela Journey. A Engine recusava o foco sem aviso e o painel ficava preso
+no mesmo conteúdo. O cabeçalho mostrava ainda o identificador técnico da etapa
+global (`initialization`), que nunca muda durante a experiência.
+
+## Decisão
+
+- Numa Journey linear, Próximo abre o Node atual da Journey indicado pela
+  Engine; quando a Journey termina, o painel fecha.
+- Quando a Engine recusa um foco, a rede mantém o seu estado e a orientação
+  indica qual é o próximo conceito do percurso guiado.
+- O cabeçalho apresenta a etapa da navegação orgânica em português (Visão
+  geral, Um tema, Relações, Aprofundar).
+
+## Justificação
+
+A Engine continua a ser a única fonte da progressão. A interface passa a
+consultar o resultado da intenção em vez de assumir que foi aceite.
+
+## Consequência
+
+O percurso guiado pode ser concluído do início ao fim e o participante recebe
+uma explicação quando tenta sair da sequência.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+O texto fixo do certificado PDF foi escrito sem acentos por precaução. As
+fontes base do jsPDF usam a codificação Windows-1252, que suporta os acentos
+portugueses, mas não letras como "Ł" ou "ő".
+
+## Decisão
+
+O texto fixo do certificado volta a ter acentos. O nome do participante é
+convertido para caracteres suportados: letras fora da codificação perdem o
+diacrítico (por exemplo, "Ł" passa a "L") em vez de saírem corrompidas.
+
+## Consequência
+
+Nomes portugueses aparecem exatamente como escritos. Nomes com letras fora da
+codificação aparecem numa forma legível aproximada. Uma fonte TTF incorporada
+pode substituir esta aproximação no futuro.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Decisão
+
+A identidade visual passa a usar os novos logotipos de David Morato:
+`docs/assets/logo_david.png` (logotipo horizontal do cabeçalho) e
+`docs/assets/icone_dm.png` (monograma DM). O monograma também é o ícone da
+aplicação, através das convenções do Next: `app/favicon.ico` e
+`app/apple-icon.png` (180 × 180).
+
+## Consequência
+
+Os ícones são gerados pelo Next e respeitam o basePath do GitHub Pages. O
+cabeçalho mantém o mesmo componente e as mesmas dimensões.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+O Graph tinha seis Connections, que tocavam apenas 7 dos 24 Nodes. Dezassete
+conteúdos, incluindo Interligações, apareciam isolados, contra a Regra 3 do
+PROJECT.md. Faltava a relação Boa Empresa ↔ Bom Negócio listada no §8, o ciclo
+do §16 não estava representado e o significado das Connections nunca chegava
+ao participante.
+
+## Decisão
+
+- O Graph passa a ter 23 Connections. Todos os Nodes têm pelo menos uma, e o
+  ciclo do §16 é representado com Nodes existentes: Características da
+  empresa → Bom Funcionário → Equilíbrio do ordenado ↔ Benefícios do
+  funcionário → Características do negócio → Impacto da empresa →
+  Características da empresa.
+- A Engine rejeita, ao ser criada, Connections duplicadas, que liguem um Node
+  a si próprio ou a Nodes inexistentes, ou com intensidade ou prioridade fora
+  de 0 a 1.
+- A Presentation expõe `createClusterLinks`, que junta as Connections numa
+  ligação visual por par de pilares, e `createFocusRelations`, que descreve
+  cada Connection do ponto de vista do Node em foco.
+- A rede desenha uma linha por par de pilares, curvada para fora do núcleo.
+  Com um Node em foco, essas linhas recuam e surgem linhas diretas entre o Node
+  e os Nodes relacionados. As Connections de Interligações partem do núcleo
+  TANGLE.
+- O painel de conteúdo apresenta a secção Ligações, com o tipo de influência,
+  o conceito relacionado e o significado. Selecionar uma ligação abre esse
+  conceito.
+
+## Justificação
+
+As relações são o elemento mais importante do projeto (§8). Tornar o seu
+significado visível e navegável concretiza "Tudo está ligado" sem criar
+páginas nem alterar a Engine.
+
+## Consequência
+
+Os testes garantem que nenhum Node fica isolado e que os sete pares de pilares
+do PROJECT.md continuam ligados.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Mesmo com as opções baralhadas, as respostas erradas dos quizzes eram muitas
+vezes absurdas e várias perguntas avaliavam apenas memorização. O conteúdo
+Características de Bom Funcionário tinha apenas quatro tópicos.
+
+## Decisão
+
+- As 72 perguntas são reescritas com alternativas plausíveis e, sempre que
+  possível, com pequenos cenários que exigem aplicar o conteúdo, como pede
+  ASSESSMENT_RULES.md. Os identificadores das perguntas e das opções mantêm o
+  mesmo formato.
+- Características de Bom Funcionário passa a ter um texto completo, no estilo
+  dos restantes conteúdos: competência técnica, proatividade, trabalho em
+  equipa, responsabilidade e compromisso, ética profissional, vontade de
+  aprender e uma reflexão final.
+
+## Consequência
+
+Os quizzes passam a avaliar compreensão. As tentativas e aprovações já
+guardadas no browser mantêm-se válidas, porque o progresso é registado por
+Node e por resultado.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Foi pedido um novo ramo em Bom Funcionário sobre eficácia real vs eficácia
+imaginária, para fundamentar uma cultura de meritocracia. O conteúdo precisa
+de comparar visualmente, numa linha temporal, o dia de dois colaboradores.
+
+## Decisão
+
+- É criado o Node `bom-funcionario.eficacia` (Eficácia), com o conteúdo em
+  `docs/content/bom-funcionario/eficacia.md`, três Connections (Equilíbrio do
+  ordenado, Aplicação das boas práticas e Características das boas pessoas) e
+  um quiz de três perguntas.
+- As linhas temporais passam a ser um tipo de conteúdo: um bloco Markdown
+  `tangle-timeline` com dados em JSON. O módulo Content valida o bloco e
+  resolve cada segmento em minutos (`parseTimeline`). A UI apenas desenha o
+  resultado (`ContentTimeline`), seguindo a decisão do Content Renderer.
+- O raio dos Nodes de Bom Funcionário aumenta de 88 para 106 para manter o
+  espaçamento mínimo com quatro conteúdos.
+
+## Justificação
+
+Os dados do cenário pertencem ao conteúdo e não aos componentes. Um teste
+garante que os tempos da linha temporal coincidem com a tabela escrita no
+mesmo Markdown, e outros conteúdos podem reutilizar o mesmo bloco.
+
+## Consequência
+
+O certificado passa a exigir 25 quizzes aprovados. Os participantes que já
+tinham os 24 anteriores aprovados precisam de concluir o novo quiz.
