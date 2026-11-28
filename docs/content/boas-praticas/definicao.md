@@ -1,4 +1,12 @@
-# Definição
+# Cultura, não regra
+
+Duas equipas recebem o mesmo manual de procedimentos.
+
+A primeira cumpre-o à risca na semana da auditoria e esquece-o no resto do ano.
+
+A segunda raramente o consulta, porque já faz naturalmente aquilo que lá está escrito: verifica o trabalho, comunica os problemas cedo e deixa tudo arrumado para o colega seguinte.
+
+Ambas conhecem as boas práticas. Só uma as vive.
 
 ## O que são boas práticas?
 
@@ -64,3 +72,11 @@ Boas práticas não são ações extraordinárias realizadas ocasionalmente.
 São pequenas ações corretas, repetidas de forma consistente.
 
 É essa consistência que transforma colaboradores em profissionais, empresas em organizações de referência e negócios em histórias de sucesso.
+
+---
+
+## Para refletir
+
+Pense num procedimento da sua empresa que toda a gente conhece.
+
+**Se amanhã deixasse de ser verificado, continuaria a ser cumprido? Se a resposta for "não", ainda é uma regra. Quando for "sim", passou a ser cultura.**

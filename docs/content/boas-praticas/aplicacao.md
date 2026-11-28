@@ -1,4 +1,8 @@
-# Aplicação
+# No dia a dia
+
+Às 8h30, um e-mail claro evita uma confusão com um fornecedor. Às 10h00, um técnico usa o equipamento de proteção sem que ninguém lho lembre. Às 14h00, uma colega para cinco minutos para ensinar um procedimento a quem entrou há pouco tempo. Às 17h30, um problema que se repetia é analisado em vez de ser apenas remendado.
+
+Nenhum destes momentos é extraordinário. Todos são boas práticas.
 
 ## Onde se aplicam as boas práticas?
 
@@ -121,3 +125,11 @@ Estão presentes em cada decisão, em cada tarefa e em cada interação.
 Quando se tornam um hábito, deixam de ser apenas um conjunto de recomendações e passam a fazer parte da cultura da organização.
 
 É essa consistência que permite transformar pequenas ações diárias em grandes resultados ao longo do tempo.
+
+---
+
+## Para refletir
+
+Percorra mentalmente um dia normal na sua empresa.
+
+**Em que momento desse dia uma boa prática faria mais diferença: na comunicação, na segurança, no atendimento ou na forma como os problemas são resolvidos?**

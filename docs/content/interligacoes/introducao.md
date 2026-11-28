@@ -1,6 +1,12 @@
-# Introdução
+# Tudo está ligado
 
-## Tudo está ligado
+Para poupar, uma empresa corta o orçamento de formação.
+
+Seis meses depois, os técnicos cometem mais erros. Os clientes reclamam. As obras atrasam e os pagamentos aos fornecedores também. Os melhores profissionais começam a procurar outra empresa. O lucro, que se queria proteger, diminui.
+
+Uma decisão tomada num único ponto propagou-se por todo o sistema.
+
+## Seis pilares, um só sistema
 
 Ao longo deste percurso, exploramos os seis pilares fundamentais:
 
@@ -114,3 +120,11 @@ E melhores decisões conduzem a melhores empresas, melhores profissionais, melho
 No final, tudo se resume a uma ideia simples:
 
 > **Nenhum sucesso acontece sozinho. Nenhum problema existe isoladamente. Tudo está ligado.**
+
+---
+
+## Para refletir
+
+Escolha uma decisão recente da sua empresa, grande ou pequena.
+
+**Siga-a pelos seis pilares: que efeito teve nas pessoas, nos colaboradores, no ordenado, nas práticas, no negócio e na empresa? Que ligação não tinha sido prevista?**
