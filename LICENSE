@@ -1,0 +1,74 @@
+TANGLE — Tudo está ligado
+Copyright © 2026 David Morato. Todos os direitos reservados.
+Identificador de autoria: DM-TANGLE-2026-E2DE1B47
+
+LICENÇA DE UTILIZAÇÃO — TODOS OS DIREITOS RESERVADOS
+
+1. Âmbito
+
+Este repositório e a aplicação publicada a partir dele são obra de David
+Morato e estão protegidos por direitos de autor. A proteção abrange, entre
+outros:
+
+  a) o código-fonte, a sua estrutura, organização e arquitetura;
+  b) o design visual, a composição da rede, a iconografia, as cores e as
+     animações;
+  c) os conteúdos pedagógicos (pasta docs/content), os textos, os quizzes e
+     o modelo de relações entre conceitos;
+  d) a documentação do projeto, os logótipos e as restantes imagens.
+
+2. O que não é permitido sem autorização
+
+Salvo autorização prévia e escrita do autor, é proibido:
+
+  a) copiar, reproduzir, modificar, adaptar, traduzir ou criar obras
+     derivadas, no todo ou em parte;
+  b) distribuir, publicar, sublicenciar, vender ou disponibilizar a
+     terceiros, com ou sem fins comerciais;
+  c) utilizar o código, o design ou os conteúdos noutros projetos, cursos,
+     formações ou produtos;
+  d) remover ou alterar avisos de direitos de autor ou o identificador de
+     autoria.
+
+3. O que é permitido
+
+  a) Utilizar a aplicação publicada pelo autor para fins de aprendizagem
+     pessoal ou em formações conduzidas ou autorizadas pelo autor.
+  b) Visualizar este repositório no GitHub. Os Termos de Serviço do GitHub
+     permitem que os seus utilizadores vejam e façam "fork" de repositórios
+     públicos dentro da plataforma; essa possibilidade não concede qualquer
+     outro direito sobre a obra.
+
+4. Componentes de terceiros
+
+As bibliotecas de terceiros utilizadas pelo projeto (por exemplo Next.js,
+React, jsPDF, react-markdown e as indicadas em package.json) pertencem aos
+respetivos autores e mantêm as suas próprias licenças. Esta licença aplica-se
+apenas à obra original de David Morato.
+
+5. Autorizações
+
+Pedidos de autorização devem ser dirigidos ao autor através do seu perfil no
+GitHub: https://github.com/0xdavidmorato
+
+6. Ausência de garantias
+
+A obra é disponibilizada "tal como está", sem garantias de qualquer tipo. O
+certificado emitido pela aplicação é pedagógico e não constitui uma
+credencial oficial.
+
+-------------------------------------------------------------------------------
+
+ENGLISH SUMMARY
+
+Copyright © 2026 David Morato. All rights reserved.
+Authorship identifier: DM-TANGLE-2026-E2DE1B47
+
+This repository, the application published from it and its source code,
+structure, design, animations, educational content, quizzes, documentation
+and images are the original work of David Morato. No permission is granted to
+copy, modify, distribute, sublicense, sell or reuse any part of it, in whole
+or in part, without the author's prior written authorisation. Viewing and
+forking on GitHub, as allowed by GitHub's Terms of Service, grant no further
+rights. Third-party libraries remain under their own licences. The Portuguese
+text above prevails.

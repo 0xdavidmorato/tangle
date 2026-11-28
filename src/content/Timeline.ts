@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 /**
  * A timeline is content written in Markdown as a fenced `tangle-timeline`
  * block (JSON). This module validates it and resolves every segment to

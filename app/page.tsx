@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import { MarkdownContentLoader } from "../src/content";
 import { tangleGraph } from "../src/graph";
 import { FileSystemContentSource } from "../src/infrastructure/content";

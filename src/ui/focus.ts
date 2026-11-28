@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { KeyboardEvent } from "react";
 
 const focusableSelector = [

@@ -1,11 +1,13 @@
 {
   "name": "tangle",
-  "version": "1.0.0",
+  "version": "0.32.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/stamp-authorship.mjs",
     "start": "next start",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "tsc -p tsconfig.test.json && node --test tests/*.test.js",
     "test:e2e": "playwright test"
@@ -15,28 +17,28 @@
     "url": "git+https://github.com/0xdavidmorato/tangle.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "David Morato",
+  "license": "SEE LICENSE IN LICENSE",
   "bugs": {
     "url": "https://github.com/0xdavidmorato/tangle/issues"
   },
   "homepage": "https://github.com/0xdavidmorato/tangle#readme",
-  "description": "",
+  "description": "TANGLE — experiência interativa de aprendizagem sobre organizações: tudo está ligado.",
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.62.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^20.19.43",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.10",
+    "eslint-config-next": "^16.4.6",
     "typescript": "^5.9.3"
   },
   "dependencies": {
     "jspdf": "^4.2.1",
-    "next": "^16.3.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
   },

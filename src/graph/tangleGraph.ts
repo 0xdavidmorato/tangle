@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { Cluster, Connection, Graph, Node } from ".";
 
 const clusterDefinitions = [

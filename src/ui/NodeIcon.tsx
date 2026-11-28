@@ -1,3 +1,4 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
 "use client";
 
 interface NodeIconProps {
@@ -73,16 +74,12 @@ export function NodeIcon({
         </>
       ) : null}
       {clusterIndex === 3 ? (
-        <text
-          x="0"
-          y="7"
-          textAnchor="middle"
-          fill="currentColor"
-          fontSize="22"
-          fontWeight="600"
-        >
-          €
-        </text>
+        // The euro sign is drawn, not typed, so it never becomes part of the
+        // pillar's visible text for assistive technologies.
+        <>
+          <path {...common} strokeWidth={2.2} d="M7-7.2A9 9 0 1 0 7 7.2" />
+          <path {...common} strokeWidth={2} d="M-9-2.5h10M-9 2.5h10" />
+        </>
       ) : null}
       {clusterIndex === 4 ? (
         <>

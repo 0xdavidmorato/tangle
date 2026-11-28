@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 import type { ContentReference } from "../graph";
 import type { ContentLoader } from "./ContentLoader";
 import type { ContentSource } from "./ContentSource";

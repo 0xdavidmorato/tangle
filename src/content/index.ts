@@ -1,3 +1,5 @@
+// © 2026 David Morato. Todos os direitos reservados. Ver LICENSE.
+
 export type { ContentLoader } from "./ContentLoader";
 export type { ContentSource } from "./ContentSource";
 export type { LoadedContent } from "./LoadedContent";

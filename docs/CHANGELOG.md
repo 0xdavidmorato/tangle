@@ -1,11 +1,7 @@
-# CHANGELOG.md: registo de alterações importantes.
+# Registo de alterações
 
-### Para obter a estrutura de diretórios utilizarei o comando:
-C:\GitHub-Projects-David\tangle>tree /F /A > estrutura.txt
+Alterações importantes do TANGLE, por versão.
 
-Aqui, regista apenas alterações importantes.
-
-# Exemplo:
 v0.1
 
 - Estrutura documental criada.
@@ -220,3 +216,22 @@ v0.31.1
 - A rede indica o estado da câmara (`data-camera`: `moving` ou `settled`) e os
   testes de enquadramento esperam que a câmara pare antes de medir. Corrige a
   falha da publicação da v0.31 em servidores mais lentos.
+
+v0.32
+
+- Dependências atualizadas (Next 16.4, React 19.3) e 0 vulnerabilidades
+  conhecidas.
+- ESLint configurado e executado antes de cada publicação.
+- O código do certificado PDF é carregado apenas ao emiti-lo: a primeira
+  visita descarrega cerca de 35% menos JavaScript.
+- A interface é organizada em hooks e componentes menores, sem mudanças de
+  comportamento.
+- Nomes acessíveis do núcleo, dos pilares e de Interligações incluem o texto
+  visível; tabelas com deslocamento horizontal recebem foco pelo teclado.
+- Testes no browser cobrem a emissão do certificado e a acessibilidade com
+  um conteúdo aberto.
+- Documentação de rascunho removida ou arrumada.
+- O projeto passa a ter licença de todos os direitos reservados (LICENSE) e
+  deixa de declarar a licença ISC.
+- O site publicado inclui o aviso de direitos de autor e o identificador de
+  autoria no código-fonte das páginas, dos scripts e dos estilos.

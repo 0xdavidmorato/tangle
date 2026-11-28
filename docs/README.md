@@ -1,6 +1,7 @@
 # TANGLE
 
-Interactive knowledge visualization platform.
+Experiência interativa de aprendizagem sobre organizações: um grafo de
+conhecimento navegável em que tudo está ligado.
 
 Toda a documentação oficial encontra-se em:
 
@@ -23,13 +24,17 @@ A documentação é a fonte de verdade do projeto.
 
 ## Validação antes de publicar
 
-`npm test` verifica as regras de domínio e `npm run typecheck` confirma os
-contratos TypeScript. Para validar a experiência no browser — teclado, foco,
-movimento pausado, progresso, tabelas, acessibilidade e ecrã pequeno — execute:
+O workflow de publicação executa, por esta ordem:
 
-`npm run test:e2e`
+| Comando | O que verifica |
+| --- | --- |
+| `npm run lint` | Regras de código (ESLint com a configuração do Next). |
+| `npm test` | Regras de domínio, avaliação, layout e câmara. |
+| `npm run typecheck` | Contratos TypeScript. |
+| `npm run test:e2e` | Experiência no browser: teclado, foco, movimento, percurso guiado, ligações, linha temporal, certificado PDF, acessibilidade (axe) e enquadramento em portátil e telemóvel. |
+| `npm run build` | Export estático para o GitHub Pages. |
 
-Na primeira execução, instale o browser de teste com
+Na primeira execução dos testes no browser, instale o browser de teste com
 `npx playwright install chromium`.
 
 ## Versão publicada
@@ -38,3 +43,10 @@ https://0xdavidmorato.github.io/tangle/
 
 O deploy é executado automaticamente por GitHub Actions após cada push para
 `main`.
+
+## Licença
+
+© 2026 David Morato. Todos os direitos reservados. O código, o design, as
+animações e os conteúdos estão protegidos por direitos de autor; ver
+[LICENSE](../LICENSE). O identificador de autoria e o aviso publicado no site
+estão em `authorship.json`.
