@@ -1408,3 +1408,28 @@ ficavam cortadas no telemóvel por uma largura mínima comum a todas as tabelas.
 ## Consequência
 
 Os restantes pilares seguem o mesmo processo, um de cada vez.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+O autor aprovou dois novos ramos em Boas Práticas (issue #34): a educação
+contínua de todas as pessoas ligadas à empresa e a presença da empresa e das
+suas pessoas no mercado.
+
+## Decisão
+
+- São criados os Nodes `boas-praticas.educacao-continua` ("Aprender sempre")
+  e `boas-praticas.presenca-no-mercado` ("Visto e lembrado"), com
+  pergunta-gancho, conteúdo Markdown na estrutura editorial do projeto e um
+  quiz de três perguntas cada.
+- Ligações: Aprender sempre ↔ O ADN da empresa (capacitação), Aprender sempre
+  → O perfil que conta, Visto e lembrado → Sinais de saúde (reputação) e
+  Sócios em sintonia → Visto e lembrado.
+- Boas Práticas passa a ter cinco Nodes e um leque próprio em `fanOverrides`.
+
+## Consequência
+
+O certificado passa a exigir 27 quizzes aprovados.

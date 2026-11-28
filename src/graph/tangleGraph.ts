@@ -36,6 +36,8 @@ const contentNodes = [
   ["boas-praticas.definicao", "boas-praticas", "Cultura, não regra", "definicao", "Boas práticas são só procedimentos?"],
   ["boas-praticas.beneficios", "boas-praticas", "O retorno", "beneficios", "O que muda quando as boas práticas se tornam hábito?"],
   ["boas-praticas.aplicacao", "boas-praticas", "No dia a dia", "aplicacao", "Onde se aplicam as boas práticas, do atendimento à segurança?"],
+  ["boas-praticas.educacao-continua", "boas-praticas", "Aprender sempre", "educacao-continua", "Quem, numa empresa, deve continuar a aprender?"],
+  ["boas-praticas.presenca-no-mercado", "boas-praticas", "Visto e lembrado", "presenca-no-mercado", "Basta a empresa existir para ser lembrada?"],
   ["boas-pessoas.definicao", "boas-pessoas", "Uma escolha diária", "definicao", "O que faz de alguém uma boa pessoa no trabalho?"],
   ["boas-pessoas.caracteristicas", "boas-pessoas", "Valores que se veem", "caracteristicas", "Respeito, empatia, honestidade: como se reconhecem?"],
   ["boas-pessoas.impacto", "boas-pessoas", "O efeito contágio", "impacto", "Como é que um bom exemplo se multiplica?"],
@@ -69,6 +71,10 @@ const connections: Connection[] = [
   { id: "eficacia-equilibrio", sourceNodeId: "bom-funcionario.eficacia", targetNodeId: "bom-ordenado.equilibrio", direction: "directed", intensity: 0.9, priority: 0.9, meaning: "A remuneração e a progressão devem refletir o valor criado, e não as horas de presença.", animation: "none" },
   { id: "gestao-tempo-eficacia", sourceNodeId: "boas-praticas.aplicacao", targetNodeId: "bom-funcionario.eficacia", direction: "bidirectional", intensity: 0.8, priority: 0.8, meaning: "Gestão do tempo, organização e foco são boas práticas que permitem cumprir o trabalho dentro do horário.", animation: "none" },
   { id: "merito-honestidade", sourceNodeId: "boas-pessoas.caracteristicas", targetNodeId: "bom-funcionario.eficacia", direction: "bidirectional", intensity: 0.7, priority: 0.7, meaning: "Reconhecer o mérito dos colegas e não espalhar versões injustas é uma questão de honestidade e respeito.", animation: "none" },
+  { id: "educacao-capacitacao", sourceNodeId: "boas-praticas.educacao-continua", targetNodeId: "boa-empresa.caracteristicas", direction: "bidirectional", intensity: 0.8, priority: 0.8, meaning: "A educação contínua concretiza a capacitação que distingue uma boa empresa.", animation: "none" },
+  { id: "educacao-perfil", sourceNodeId: "boas-praticas.educacao-continua", targetNodeId: "bom-funcionario.caracteristicas", direction: "directed", intensity: 0.8, priority: 0.8, meaning: "Aprender sempre alimenta a competência técnica e a vontade de evoluir de cada colaborador.", animation: "none" },
+  { id: "presenca-reputacao", sourceNodeId: "boas-praticas.presenca-no-mercado", targetNodeId: "bom-negocio.caracteristicas", direction: "directed", intensity: 0.8, priority: 0.8, meaning: "A presença positiva das pessoas da empresa constrói a reputação e a confiança que distinguem um negócio saudável.", animation: "none" },
+  { id: "presenca-socios", sourceNodeId: "boa-empresa.bons-socios", targetNodeId: "boas-praticas.presenca-no-mercado", direction: "directed", intensity: 0.7, priority: 0.7, meaning: "Sócios presentes no mercado dão a cara pela empresa e abrem portas a toda a equipa.", animation: "none" },
 ];
 
 const relationIdsByNode = new Map<string, string[]>();
