@@ -195,3 +195,11 @@ v0.29
 - As 72 perguntas dos quizzes são reescritas com alternativas plausíveis e
   perguntas de aplicação.
 - Características de Bom Funcionário recebe um texto completo.
+
+v0.30
+
+- Bom Funcionário ganha o conteúdo Eficácia: eficácia real vs eficácia
+  imaginária, meritocracia e o caso de dois colaboradores com a mesma função.
+- Conteúdos podem incluir linhas temporais (`tangle-timeline`), desenhadas no
+  painel com legenda, resumo de tempos e cronologia acessível.
+- O certificado passa a exigir 25 quizzes aprovados.

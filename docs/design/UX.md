@@ -79,6 +79,12 @@ conceito no mesmo painel, sem sair da rede. Na rede, o conceito em foco liga-se
 por linhas luminosas aos conceitos relacionados, e as restantes ligações
 recuam para o contexto.
 
+Um conteúdo pode incluir uma linha temporal, escrita no próprio Markdown num
+bloco `tangle-timeline`. O painel desenha-a à largura disponível, sem
+deslocamento horizontal, com uma linha por participante do cenário, a marca do
+fim do horário, uma legenda, um resumo de tempos e uma cronologia detalhada em
+tabela, acessível a leitores de ecrã.
+
 O painel nunca cria conhecimento nem decide progressão.
 
 Depois da leitura, cada conteúdo disponibiliza um acesso explícito ao seu

@@ -1219,3 +1219,37 @@ Características de Bom Funcionário tinha apenas quatro tópicos.
 Os quizzes passam a avaliar compreensão. As tentativas e aprovações já
 guardadas no browser mantêm-se válidas, porque o progresso é registado por
 Node e por resultado.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Foi pedido um novo ramo em Bom Funcionário sobre eficácia real vs eficácia
+imaginária, para fundamentar uma cultura de meritocracia. O conteúdo precisa
+de comparar visualmente, numa linha temporal, o dia de dois colaboradores.
+
+## Decisão
+
+- É criado o Node `bom-funcionario.eficacia` (Eficácia), com o conteúdo em
+  `docs/content/bom-funcionario/eficacia.md`, três Connections (Equilíbrio do
+  ordenado, Aplicação das boas práticas e Características das boas pessoas) e
+  um quiz de três perguntas.
+- As linhas temporais passam a ser um tipo de conteúdo: um bloco Markdown
+  `tangle-timeline` com dados em JSON. O módulo Content valida o bloco e
+  resolve cada segmento em minutos (`parseTimeline`). A UI apenas desenha o
+  resultado (`ContentTimeline`), seguindo a decisão do Content Renderer.
+- O raio dos Nodes de Bom Funcionário aumenta de 88 para 106 para manter o
+  espaçamento mínimo com quatro conteúdos.
+
+## Justificação
+
+Os dados do cenário pertencem ao conteúdo e não aos componentes. Um teste
+garante que os tempos da linha temporal coincidem com a tabela escrita no
+mesmo Markdown, e outros conteúdos podem reutilizar o mesmo bloco.
+
+## Consequência
+
+O certificado passa a exigir 25 quizzes aprovados. Os participantes que já
+tinham os 24 anteriores aprovados precisam de concluir o novo quiz.

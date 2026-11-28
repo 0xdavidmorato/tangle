@@ -24,6 +24,7 @@ const contentNodes = [
   ["bom-funcionario.definicao", "bom-funcionario", "Definição", "definicao"],
   ["bom-funcionario.caracteristicas", "bom-funcionario", "Características", "caracteristicas"],
   ["bom-funcionario.beneficios-para-empresa", "bom-funcionario", "Benefícios para a Empresa", "beneficios-para-empresa"],
+  ["bom-funcionario.eficacia", "bom-funcionario", "Eficácia", "eficacia"],
   ["bom-ordenado.definicao", "bom-ordenado", "Definição", "definicao"],
   ["bom-ordenado.importancia", "bom-ordenado", "Importância", "importancia"],
   ["bom-ordenado.fatores", "bom-ordenado", "Fatores", "fatores"],
@@ -61,6 +62,9 @@ const connections: Connection[] = [
   { id: "exemplo-cultura", sourceNodeId: "boas-pessoas.impacto", targetNodeId: "boas-praticas.definicao", direction: "bidirectional", intensity: 0.7, priority: 0.7, meaning: "O bom exemplo de cada pessoa transforma as boas práticas numa cultura partilhada, e não numa obrigação.", animation: "none" },
   { id: "interligacoes-ciclo", sourceNodeId: "interligacoes.introducao", targetNodeId: "boa-empresa.impacto", direction: "bidirectional", intensity: 0.8, priority: 0.8, meaning: "O ciclo positivo da boa empresa é o exemplo mais claro de que tudo está ligado.", animation: "none" },
   { id: "interligacoes-propagacao", sourceNodeId: "interligacoes.introducao", targetNodeId: "bom-negocio.caso-pratico", direction: "bidirectional", intensity: 0.8, priority: 0.8, meaning: "As más decisões da Empresa B mostram como um problema se propaga por todo o sistema.", animation: "none" },
+  { id: "eficacia-equilibrio", sourceNodeId: "bom-funcionario.eficacia", targetNodeId: "bom-ordenado.equilibrio", direction: "directed", intensity: 0.9, priority: 0.9, meaning: "A remuneração e a progressão devem refletir o valor criado, e não as horas de presença.", animation: "none" },
+  { id: "gestao-tempo-eficacia", sourceNodeId: "boas-praticas.aplicacao", targetNodeId: "bom-funcionario.eficacia", direction: "bidirectional", intensity: 0.8, priority: 0.8, meaning: "Gestão do tempo, organização e foco são boas práticas que permitem cumprir o trabalho dentro do horário.", animation: "none" },
+  { id: "merito-honestidade", sourceNodeId: "boas-pessoas.caracteristicas", targetNodeId: "bom-funcionario.eficacia", direction: "bidirectional", intensity: 0.7, priority: 0.7, meaning: "Reconhecer o mérito dos colegas e não espalhar versões injustas é uma questão de honestidade e respeito.", animation: "none" },
 ];
 
 const relationIdsByNode = new Map<string, string[]>();

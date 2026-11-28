@@ -75,6 +75,25 @@ test("mostra as ligações do conceito e permite navegar por elas", async ({ pag
   await expect(page.getByRole("dialog", { name: "Viabilidade de Bom Negócio" })).toBeVisible();
 });
 
+test("compara a eficácia real e imaginária numa linha temporal", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Bom Funcionário 0\/4 aprovados/ }).click();
+  await page.getByRole("button", { name: /Explorar Eficácia/ }).press("Enter");
+
+  const panel = page.getByRole("dialog", { name: "Eficácia de Bom Funcionário" });
+  const timeline = panel.locator(".content-timeline");
+  await expect(timeline.locator(".timeline-row")).toHaveCount(2);
+  await expect(timeline.locator(".timeline-segment.kind-overtime")).toHaveCount(2);
+  await expect(timeline.getByRole("region", { name: "Colaborador B" })).toContainText("3h15");
+
+  const frame = await timeline.boundingBox();
+  const lastSegment = await timeline.locator(".timeline-segment.kind-overtime").last().boundingBox();
+  expect(lastSegment!.x + lastSegment!.width).toBeLessThanOrEqual(frame!.x + frame!.width);
+
+  await timeline.getByText("Ver cronologia detalhada").click();
+  await expect(timeline.getByRole("table", { name: "Colaborador B" })).toContainText("18:00–18:35");
+});
+
 test("reinicia somente o progresso local após confirmação", async ({ page }) => {
   await openCaseStudy(page);
   await page.getByRole("dialog", { name: "Caso Prático de Bom Negócio" })
@@ -89,7 +108,7 @@ test("reinicia somente o progresso local após confirmação", async ({ page }) 
   await resetControl.click();
 
   await expect(resetControl).toBeHidden();
-  await expect(page.getByRole("button", { name: "Certificado 0/24" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Certificado 0/25" })).toBeVisible();
 });
 
 test("não apresenta violações críticas ou graves de acessibilidade", async ({ page }) => {

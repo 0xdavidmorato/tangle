@@ -6,6 +6,8 @@ import remarkGfm from "remark-gfm";
 import type { NodeAssessmentProgress, NodeQuiz, QuizAnswer, QuizResult } from "../assessment";
 import type { FocusRelation, PresentationNode } from "../presentation";
 import { QuizPanel } from "./QuizPanel";
+import { ContentTimeline } from "./ContentTimeline";
+import { TIMELINE_LANGUAGE } from "../content";
 import { trapFocus } from "./focus";
 
 interface ContentPanelProps {
@@ -80,6 +82,16 @@ export function ContentPanel({
             remarkPlugins={[remarkGfm]}
             components={{
               h1: () => null,
+              pre: ({ node, children }) => {
+                const code = node?.children[0];
+                const classes = code?.type === "element" ? code.properties.className : undefined;
+                const isTimeline = Array.isArray(classes) && classes.includes(`language-${TIMELINE_LANGUAGE}`);
+                if (isTimeline && code?.type === "element") {
+                  const source = code.children.map((child) => (child.type === "text" ? child.value : "")).join("");
+                  return <ContentTimeline source={source} />;
+                }
+                return <pre>{children}</pre>;
+              },
               table: ({ children }) => (
                 <div className="markdown-table-wrap">
                   <table>{children}</table>

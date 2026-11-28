@@ -261,6 +261,41 @@ button { color: inherit; font: inherit; }
 .complete-button:hover, .complete-button:focus-visible { background: rgba(39, 230, 243, 0.14); outline: none; box-shadow: 0 0 25px rgba(39, 230, 243, 0.1); }
 .quiz-start-button, .secondary-button { width: 100%; margin-top: 14px; padding: 12px 15px; border: 1px solid rgba(104, 198, 217, 0.3); border-radius: 10px; color: #bfeaf0; background: rgba(12, 61, 78, 0.32); cursor: pointer; text-align: left; }
 .quiz-start-button { display: flex; align-items: center; justify-content: space-between; }
+.content-timeline { margin: 22px 0; padding: 14px; border: 1px solid rgba(109, 207, 224, 0.16); border-radius: 12px; background: rgba(4, 20, 32, 0.55); }
+.content-timeline figcaption { margin-bottom: 12px; color: #eefdff; font-size: 13px; font-weight: 560; }
+.timeline-frame { padding-bottom: 2px; }
+.timeline-chart { position: relative; padding: 0 10px 0 0; }
+.timeline-axis { position: relative; height: 16px; margin-left: 76px; color: #7fa3ad; font-size: 9px; }
+.timeline-axis span { position: absolute; transform: translateX(-50%); }
+.timeline-row { display: grid; grid-template-columns: 70px 1fr; gap: 6px; align-items: center; margin-top: 8px; }
+.timeline-row-label { color: #dff9fc; font-size: 10px; line-height: 1.2; font-weight: 560; }
+.timeline-track { position: relative; height: 26px; border-radius: 6px; background: rgba(255, 255, 255, 0.03); }
+.timeline-hour { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(127, 163, 173, 0.14); }
+.timeline-segment { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; box-shadow: inset -1px 0 rgba(2, 10, 18, 0.7); }
+.timeline-marker { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: #ffd7d1; box-shadow: 0 0 8px rgba(248, 120, 103, 0.7); }
+.timeline-marker-row { position: relative; height: 16px; margin: 8px 0 0 76px; }
+.timeline-marker-row span { position: absolute; color: #ffd7d1; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; transform: translateX(-50%); white-space: nowrap; }
+.kind-work { background: #3fcfe0; }
+.kind-overtime { background: #ffc75c; }
+.kind-distraction { background: repeating-linear-gradient(135deg, #f87867 0 5px, #b84a3f 5px 9px); }
+.kind-break { background: #5d7f8a; }
+.kind-lunch { background: #34505a; }
+.timeline-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; padding: 0; color: #a9c3ca; font-size: 11px; list-style: none; }
+.timeline-legend li { display: flex; align-items: center; gap: 6px; }
+.timeline-swatch { width: 14px; height: 9px; border-radius: 2px; }
+.timeline-summaries { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+.timeline-summaries section { padding: 10px 12px; border: 1px solid rgba(109, 207, 224, 0.12); border-radius: 10px; background: rgba(6, 27, 40, 0.5); }
+.timeline-summaries strong { color: #eefdff; font-size: 12px; }
+.timeline-summaries p { margin: 4px 0 8px; font-size: 12px; line-height: 1.5; }
+.timeline-summaries dl { display: grid; gap: 3px; margin: 0; font-size: 11px; }
+.timeline-summaries dl div { display: flex; justify-content: space-between; gap: 8px; padding-left: 8px; border-left: 3px solid; background: none; }
+.timeline-summaries dl .kind-work { border-color: #3fcfe0; }
+.timeline-summaries dl .kind-overtime { border-color: #ffc75c; }
+.timeline-summaries dl .kind-distraction { border-color: #f87867; }
+.timeline-summaries dd { margin: 0; color: #eefdff; font-variant-numeric: tabular-nums; }
+.timeline-details { margin-top: 12px; font-size: 12px; }
+.timeline-details summary { color: #66dce8; cursor: pointer; }
+.timeline-details caption { padding: 8px 0 4px; color: #dff9fc; font-weight: 560; text-align: left; }
 .content-relations { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(109, 207, 224, 0.16); }
 .content-relations h3 { margin: 0 0 10px; color: #dff9fc; font-size: 14px; font-weight: 560; letter-spacing: .02em; }
 .content-relations ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
