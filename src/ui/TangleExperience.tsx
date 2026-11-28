@@ -63,6 +63,7 @@ export function TangleExperience({
     createPresentationState(engineRef.current!),
   );
   const [motionEnabled, setMotionEnabled] = useState(false);
+  const [compactLayout, setCompactLayout] = useState(false);
   const [networkLevel, setNetworkLevel] = useState<0 | 1 | 2>(0);
   const [activeClusterId, setActiveClusterId] = useState<string | null>(null);
   const [organicStage, setOrganicStage] = useState<OrganicStage>("overview");
@@ -73,6 +74,14 @@ export function TangleExperience({
   useEffect(() => {
     assessmentSessionRef.current = loadAssessmentSession();
     setAssessmentRevision((revision) => revision + 1);
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 850px)");
+    const update = () => setCompactLayout(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
@@ -293,7 +302,7 @@ export function TangleExperience({
             onClick={() => setMotionEnabled((enabled) => !enabled)}
           >
             <span className="motion-control-dot" aria-hidden="true" />
-            Movimento {motionEnabled ? "ativo" : "pausado"}
+            Movimento<span className="control-state"> {motionEnabled ? "ativo" : "pausado"}</span>
           </button>
           <div className="experience-status" aria-live="polite">
             <span className="status-pulse" />
@@ -302,7 +311,7 @@ export function TangleExperience({
             <span>{state.nodes.length} conceitos</span>
           </div>
           <button ref={certificateTriggerRef} className="certificate-control" type="button" disabled={!certificateEligible} onClick={() => setShowCertificate(true)}>{certificateEligible ? "Emitir certificado" : `Certificado ${approvedQuizCount}/${requiredQuizNodeIds.length}`}</button>
-          {hasAssessmentProgress ? <button className="progress-reset-control" type="button" onClick={resetAssessmentProgress}>Reiniciar progresso</button> : null}
+          {hasAssessmentProgress ? <button className="progress-reset-control" type="button" aria-label="Reiniciar progresso" title="Reiniciar progresso" onClick={resetAssessmentProgress}><span className="control-icon" aria-hidden="true">↺</span><span className="control-label">Reiniciar progresso</span></button> : null}
         </div>
       </header>
 
@@ -326,6 +335,8 @@ export function TangleExperience({
         onCoreFocus={revealClusters}
         onClusterFocus={revealCluster}
         onFocus={focusNode}
+        compact={compactLayout}
+        motionEnabled={motionEnabled}
       />
 
       <div className="journey-controls" aria-label="Percurso de exploração">

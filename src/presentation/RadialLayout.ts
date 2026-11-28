@@ -81,14 +81,17 @@ export function createRadialLayout(
       satelliteCount === 1
         ? 0
         : nodeIndex / (satelliteCount - 1) - 0.5;
-    const fanSpread =
-      satelliteCount >= 5 ? 2 : satelliteCount === 4 ? 1.8 : 1.6;
+    // Bom Funcionário sits close to Bom Negócio and Bom Ordenado and has a
+    // long label ("Benefícios para a Empresa"), so its fan opens wider.
+    const fanSpread = cluster?.id === "bom-funcionario"
+      ? 2.7
+      : satelliteCount >= 5 ? 2 : satelliteCount === 4 ? 1.8 : 1.6;
     const satelliteAngle = clusterAngle + fanPosition * fanSpread;
     const standardSatelliteRadius =
       128 + Math.max(0, satelliteCount - 2) * 10 + (nodeIndex % 2) * 11;
     const satelliteRadius =
       cluster?.id === "bom-funcionario"
-        ? 106 + (nodeIndex % 2) * 10
+        ? 116 + (nodeIndex % 2) * 34
         : cluster?.id === "interligacoes"
           ? 72
           : standardSatelliteRadius;

@@ -82,24 +82,30 @@ button { color: inherit; font: inherit; }
 .motion-control:hover, .motion-control:focus-visible { color: #d7fbff; border-color: rgba(66, 231, 242, 0.52); outline: none; }
 .certificate-control { padding: 7px 10px; border: 1px solid rgba(98, 220, 155, .38); border-radius: 999px; color: #9be8bd; background: rgba(28, 119, 73, .16); cursor: pointer; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }.certificate-control:hover, .certificate-control:focus-visible { border-color: #62dc9b; background: rgba(53, 185, 104, .18); outline: none; }.certificate-control:disabled { border-color: rgba(109, 145, 153, .2); color: #66818a; background: transparent; cursor: not-allowed; }
 .progress-reset-control { padding: 7px 10px; border: 1px solid rgba(245, 200, 78, .3); border-radius: 999px; color: #d9be70; background: rgba(103, 77, 17, .13); cursor: pointer; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; pointer-events: auto; }.progress-reset-control:hover, .progress-reset-control:focus-visible { border-color: #f5c84e; color: #fff0b5; background: rgba(126, 91, 14, .23); outline: none; }
+.control-icon { display: none; }
 .motion-control-dot { width: 6px; height: 6px; border-radius: 50%; background: #506b77; }
 .motion-control[aria-pressed="true"] .motion-control-dot { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 .experience-status { gap: 8px; color: #668592; font: 9px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 .status-pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 11px var(--cyan); animation: breathe 3.2s ease-in-out infinite; }
 .status-separator { color: #31505c; }
 
+/* The network lives on a stage: the free area between the interface panels.
+   The camera fits the network to the stage, so panels never cover Nodes. */
 .network-shell {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
+  position: absolute;
+  top: var(--stage-top, 112px);
+  right: var(--stage-right, clamp(22px, 3vw, 48px));
+  bottom: var(--stage-bottom, 134px);
+  left: var(--stage-left, calc(clamp(20px, 3vw, 46px) + 180px));
   pointer-events: none;
-  transition: transform 850ms var(--ease-organic), opacity 700ms ease;
+  transition: right 850ms var(--ease-organic), opacity 700ms ease, transform 850ms var(--ease-organic);
 }
-.has-expanded-network .network-shell { position: relative; z-index: 9; }
-.has-focus .network-shell { transform: translateX(-13%) scale(0.88); }
+.has-expanded-network .network-shell { z-index: 9; }
+.has-focus .network-shell { --stage-right: calc(min(410px, 100vw - 40px) + clamp(16px, 2vw, 30px) + 24px); }
 .knowledge-network {
-  width: min(1480px, 100vw);
-  height: min(840px, 96vh);
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   transform: translate(var(--look-x, 0), var(--look-y, 0));
   pointer-events: none;
@@ -240,7 +246,7 @@ button { color: inherit; font: inherit; }
     bottom: 18px;
   }
 
-  .network-shell { padding-bottom: 120px; }
+  .network-shell { --stage-top: 104px; --stage-bottom: 126px; }
   .interconnections-card { bottom: 18px; }
   .experience-guidance { bottom: 25px; }
 }
@@ -252,8 +258,9 @@ button { color: inherit; font: inherit; }
 .icon-button:hover, .icon-button:focus-visible { border-color: rgba(89, 231, 242, 0.6); color: white; outline: none; }
 .content-panel h2 { margin: 21px 0 8px; font-size: 33px; font-weight: 460; letter-spacing: -0.04em; }
 .markdown-content { color: #c5d8de; font-size: 13px; line-height: 1.68; }
-.markdown-content h1 { margin: 26px 0 12px; color: #f3fdff; font-size: 21px; font-weight: 540; }
-.markdown-content h2 { margin: 24px 0 8px; color: #dff9fc; font-size: 16px; font-weight: 520; letter-spacing: -0.015em; }
+.markdown-content .md-h1 { margin: 28px 0 12px; color: #f3fdff; font-size: 18px; font-weight: 560; }
+.markdown-content .md-h3 { margin: 18px 0 6px; color: #cdeff4; font-size: 14px; font-weight: 560; }
+.markdown-content .md-h2 { margin: 24px 0 8px; color: #dff9fc; font-size: 16px; font-weight: 520; letter-spacing: -0.015em; }
 .markdown-content li { margin: 5px 0; }
 .markdown-content strong { color: #ecfcff; }
 .markdown-table-wrap { margin: 22px 0; overflow-x: auto; border: 1px solid rgba(104, 198, 217, .24); border-radius: 10px; background: rgba(4, 24, 37, .48); }.markdown-table-wrap table { width: 100%; min-width: 510px; border-collapse: collapse; color: #cbe0e5; font-size: 12px; line-height: 1.45; }.markdown-table-wrap th, .markdown-table-wrap td { width: 50%; padding: 10px 12px; border: 1px solid rgba(104, 198, 217, .16); vertical-align: top; text-align: left; }.markdown-table-wrap th { color: #e5fcff; background: rgba(43, 127, 149, .2); font-weight: 620; }.markdown-table-wrap td:first-child { color: #c6f0dc; }.markdown-table-wrap td:last-child { color: #f0c8c1; }.markdown-table-wrap::-webkit-scrollbar { height: 7px; }.markdown-table-wrap::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(104, 198, 217, .44); }
@@ -349,28 +356,31 @@ button { color: inherit; font: inherit; }
   .experience-header { padding: 17px 20px; }
   .brand-logo { width: 92px; }
   .experience-status, .guidance-detail { display: none; }
-  .knowledge-network { width: min(100vw, 620px); height: auto; max-width: 100%; transform: none; }
-  .has-focus .network-shell { opacity: .2; transform: scale(.94); }
-  .navigation-legend { top: 92px; left: 12px; width: 148px; }
-  .legend-navigation-item { min-height: 31px; padding: 4px 6px; font-size: 10px; }
-  .legend-hint { margin-top: 20px; }
   .journey-controls { top: 66px; right: 14px; }
   .journey-controls button { padding: 7px 9px; font-size: 8px; }
-  .experience-guidance { right: 18px; bottom: 188px; }
-  .organic-navigation { right: 12px; bottom: 12px; left: 12px; width: auto; height: 161px; min-height: 161px; padding: 11px; overflow: hidden; }
-  .organic-heading { margin-bottom: 12px; }
-  .organic-stage { display: grid; min-height: 91px; gap: 7px; padding: 8px 7px 7px; }
-  .organic-stage-topline { align-items: flex-start; justify-content: space-between; }
-  .organic-stage-number { display: inline; color: #6f8e9a; font: 8px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em; }
-  .organic-stage-icon { width: 26px; height: 26px; border-radius: 9px; }
-  .organic-stage-icon svg { width: 18px; height: 18px; }
-  .organic-stage-copy strong { font-size: 10px; }
-  .organic-stage-copy small { display: inline; color: #7695a0; font-size: 8px; letter-spacing: .03em; }
-  .organic-stages { width: max-content; transform: scale(.82); transform-origin: left top; }
-  .organic-navigation p { display: block; margin-top: -8px; }
-  .interconnections-card { right: 12px; bottom: 181px; left: auto; width: 184px; min-height: 54px; padding: 9px; }
-  .interconnections-card-copy small { display: none; }
   .content-panel { top: 12px; right: 12px; bottom: 12px; width: calc(100vw - 24px); }
+  /* Compact stage: header, journey and pillar row on top, stages at the
+     bottom, and the network fills everything in between. */
+  .network-shell { --stage-top: 158px; --stage-right: 0px; --stage-bottom: 108px; --stage-left: 0px; }
+  .has-focus .network-shell { --stage-right: 0px; opacity: .2; }
+  .knowledge-network { overflow: hidden; transform: none; }
+  .navigation-legend { top: 106px; right: 0; left: 0; display: flex; width: auto; gap: 6px; padding: 0 12px 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .navigation-legend::-webkit-scrollbar { display: none; }
+  .legend-navigation-item { flex: 0 0 auto; min-height: 40px; padding: 4px 10px 4px 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; font-size: 11px; scroll-snap-align: start; }
+  .legend-navigation-copy small { font-size: 9px; }
+  .legend-hint { display: none; }
+  .experience-guidance { right: 12px; bottom: 82px; left: 12px; justify-content: center; text-align: center; }
+  .organic-navigation { right: 12px; bottom: 12px; left: 12px; width: auto; height: auto; min-height: 0; padding: 6px; }
+  .organic-heading, .organic-navigation p, .organic-arrow { display: none; }
+  .organic-stages { gap: 6px; }
+  .organic-stage { min-height: 50px; justify-content: center; flex-direction: column; gap: 3px; padding: 5px 4px; }
+  .organic-stage-copy strong { font-size: 10px; text-align: center; }
+  .interconnections-card { display: none; }
+  .header-tools { gap: 6px; }
+  .motion-control, .certificate-control, .progress-reset-control { padding: 6px 8px; font-size: 8px; letter-spacing: .03em; white-space: nowrap; }
+  .control-state, .progress-reset-control .control-label { display: none; }
+  .progress-reset-control .control-icon { display: inline; font-size: 13px; line-height: 1; }
+  .progress-reset-control { min-width: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

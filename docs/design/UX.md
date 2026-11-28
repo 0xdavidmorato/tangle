@@ -45,6 +45,21 @@ entre os seis pilares e não competir visualmente com eles.
 - A cor e o brilho são hierárquicos: o contexto é sereno, as relações possuem
   pulso próprio e o foco é a fonte de contraste mais intensa.
 
+## Palco e câmara
+
+A rede ocupa um palco: o espaço livre entre os painéis da interface. Nenhum
+painel fica por cima de um Node. Quando um conteúdo abre, o palco recua para o
+lado do painel e a rede completa continua visível.
+
+Em ecrãs grandes, a câmara mostra sempre a rede completa. Em ecrãs pequenos,
+enquadra os pilares e, quando um pilar é aberto, aproxima-se desse pilar
+mantendo o núcleo TANGLE visível como referência. A transição é suave e
+desaparece quando o movimento está pausado.
+
+No telemóvel, os pilares surgem numa fila horizontal no topo e as quatro
+etapas da navegação orgânica numa linha na base. A rede ocupa o espaço entre
+ambas.
+
 ## Foco
 
 Ao selecionar um Node:

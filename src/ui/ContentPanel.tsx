@@ -47,6 +47,7 @@ export function ContentPanel({
 }: ContentPanelProps) {
   const [showQuiz, setShowQuiz] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const firstTitleLine = markdown.split("\n").findIndex((line) => line.startsWith("# ")) + 1;
 
   useEffect(() => setShowQuiz(false), [node.id]);
   useEffect(() => closeButtonRef.current?.focus(), [node.id]);
@@ -81,7 +82,14 @@ export function ContentPanel({
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
-              h1: () => null,
+              // The panel title is the h2; the first Markdown h1 repeats the
+              // concept name and is hidden. Other headings move one level down.
+              h1: ({ node, children }) => node?.position?.start.line === firstTitleLine
+                ? null
+                : <h3 className="md-h1">{children}</h3>,
+              h2: ({ children }) => <h3 className="md-h2">{children}</h3>,
+              h3: ({ children }) => <h4 className="md-h3">{children}</h4>,
+              h4: ({ children }) => <h5 className="md-h3">{children}</h5>,
               pre: ({ node, children }) => {
                 const code = node?.children[0];
                 const classes = code?.type === "element" ? code.properties.className : undefined;

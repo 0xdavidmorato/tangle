@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 import type {
   AssessmentProgressSummary,
   NodeAssessmentProgress,
@@ -11,7 +13,11 @@ import type {
   PresentationNode,
 } from "../presentation";
 import {
+  createCameraFrame,
   createClusterLinks,
+  fitFrameToAspect,
+  interpolateFrame,
+  type CameraFrame,
   createCurvedPath,
   createRadialClusterLayout,
   createRadialLayout,
@@ -30,6 +36,68 @@ interface KnowledgeNetworkProps {
   readonly onCoreFocus: () => void;
   readonly onClusterFocus: (clusterId: string) => void;
   readonly onFocus: (nodeId: string, trigger: SVGGElement) => void;
+  readonly compact?: boolean;
+  readonly motionEnabled?: boolean;
+}
+
+const CAMERA_DURATION = 750;
+
+function easeInOut(progress: number) {
+  return progress < 0.5 ? 2 * progress * progress : 1 - (-2 * progress + 2) ** 2 / 2;
+}
+
+function sameFrame(first: CameraFrame, second: CameraFrame) {
+  return Math.abs(first.x - second.x) < 0.01 && Math.abs(first.y - second.y) < 0.01
+    && Math.abs(first.width - second.width) < 0.01 && Math.abs(first.height - second.height) < 0.01;
+}
+
+/**
+ * Frames the network inside the stage the SVG occupies. The target frame comes
+ * from the Presentation camera; moving towards it is purely visual.
+ */
+function useCamera(target: CameraFrame, motionEnabled: boolean) {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [aspect, setAspect] = useState<number | null>(null);
+  const goal = aspect ? fitFrameToAspect(target, aspect) : target;
+  const [frame, setFrame] = useState<CameraFrame>(goal);
+  const frameRef = useRef(frame);
+  frameRef.current = frame;
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry!.contentRect;
+      if (width > 0 && height > 0) setAspect(width / height);
+    });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const from = frameRef.current;
+    if (sameFrame(from, goal)) return;
+    if (!motionEnabled) {
+      setFrame(goal);
+      return;
+    }
+    let animation = 0;
+    const started = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - started) / CAMERA_DURATION);
+      setFrame(interpolateFrame(from, goal, easeInOut(progress)));
+      if (progress < 1) animation = requestAnimationFrame(step);
+    };
+    animation = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animation);
+    // The goal is compared by value; a new object with the same frame is not a change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [goal.x, goal.y, goal.width, goal.height, motionEnabled]);
+
+  const viewBox = [frame.x, frame.y, frame.width, frame.height]
+    .map((value) => Number(value.toFixed(2)))
+    .join(" ");
+  return { svgRef, viewBox };
 }
 
 const palette = ["cyan", "gold", "orange", "violet", "green", "rose", "coral"];
@@ -89,11 +157,24 @@ export function KnowledgeNetwork({
   onCoreFocus,
   onClusterFocus,
   onFocus,
+  compact = false,
+  motionEnabled = true,
 }: KnowledgeNetworkProps) {
   const positionedNodes = createRadialLayout(nodes, clusters);
   const positionedClusters = createRadialClusterLayout(clusters);
   const clusterPositions = new Map(
     positionedClusters.map((cluster) => [cluster.id, cluster]),
+  );
+  const { svgRef, viewBox } = useCamera(
+    createCameraFrame({
+      level,
+      activeClusterId,
+      compact,
+      nodes: positionedNodes,
+      clusters: positionedClusters,
+      excludedClusterIds: [interconnectionsClusterId],
+    }),
+    motionEnabled,
   );
   const clusterLinks = createClusterLinks(
     { nodes, connections },
@@ -117,8 +198,9 @@ export function KnowledgeNetwork({
   return (
     <div className="network-shell">
       <svg
+        ref={svgRef}
         className="knowledge-network"
-        viewBox="-65 -25 1170 700"
+        viewBox={viewBox}
         role="group"
         aria-labelledby="network-title network-description"
       >
