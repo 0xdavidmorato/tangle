@@ -26,6 +26,7 @@ import {
   NODE_LABEL_SIZE,
   networkCenter,
 } from "../presentation";
+import { CoreGlobe } from "./CoreGlobe";
 import { NodeIcon } from "./NodeIcon";
 
 interface KnowledgeNetworkProps {
@@ -123,36 +124,6 @@ function outwardBend(source: LayoutPoint, target: LayoutPoint) {
   return outward >= 0 ? magnitude : -magnitude;
 }
 
-interface CoreWordProps {
-  readonly value: string;
-  readonly startDelay: number;
-  readonly className: string;
-}
-
-function CoreWord({ value, startDelay, className }: CoreWordProps) {
-  return (
-    <g className={`core-word ${className}`} aria-hidden="true">
-      <text className="core-title">
-        <textPath href="#core-word-arc" startOffset="50%" textAnchor="middle">
-          {Array.from(value).map((letter, index) => (
-            <tspan key={`${letter}-${index}`} opacity="0">
-              <animate
-                attributeName="opacity"
-                values="0;1;1;0"
-                keyTimes="0;0.06;0.82;1"
-                dur="15s"
-                begin={`${(startDelay + index * 0.085).toFixed(3)}s`}
-                repeatCount="indefinite"
-              />
-              {letter}
-            </tspan>
-          ))}
-        </textPath>
-      </text>
-    </g>
-  );
-}
-
 export function KnowledgeNetwork({
   nodes,
   clusters,
@@ -234,22 +205,6 @@ export function KnowledgeNetwork({
             <stop offset="48%" stopColor="#0d405c" stopOpacity="0.08" />
             <stop offset="100%" stopColor="#020814" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="core-word-tangle-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#d9ffff" />
-            <stop offset="52%" stopColor="#58eff7" />
-            <stop offset="100%" stopColor="#9effff" />
-          </linearGradient>
-          <linearGradient id="core-word-emaranhado-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#fff0a8" />
-            <stop offset="55%" stopColor="#ffc75c" />
-            <stop offset="100%" stopColor="#ffe2a0" />
-          </linearGradient>
-          <linearGradient id="core-word-teia-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ffd3ef" />
-            <stop offset="52%" stopColor="#ee78cf" />
-            <stop offset="100%" stopColor="#d7b5ff" />
-          </linearGradient>
-          <path id="core-word-arc" d="M 471 339 Q 520 308 569 339" />
         </defs>
 
         <ellipse
@@ -448,8 +403,8 @@ export function KnowledgeNetwork({
             })}
         </g> : null}
 
-        {/* The group floats as one; the alternating words are decorative and
-            sit beside the button so they never change its accessible text. */}
+        {/* The group floats as one; the globe and the wordmark are decorative
+            and sit beside the button so they never change its accessible text. */}
         <g className="tangle-core-group">
           <g
             className="tangle-core"
@@ -475,11 +430,10 @@ export function KnowledgeNetwork({
               filter="url(#core-glow)"
             />
           </g>
-          <g className="core-words" aria-hidden="true">
-            <CoreWord value="TANGLE" startDelay={0} className="core-word-tangle" />
-            <CoreWord value="EMARANHADO" startDelay={4.35} className="core-word-emaranhado" />
-            <CoreWord value="TEIA" startDelay={9.45} className="core-word-teia" />
-          </g>
+          <CoreGlobe cx={networkCenter.x} cy={networkCenter.y} radius={44} motionEnabled={motionEnabled} />
+          <text x={networkCenter.x} y={networkCenter.y + 80} textAnchor="middle" className="core-wordmark" aria-hidden="true">
+            TANGLE
+          </text>
         </g>
 
         {level > 0 ? <g className="cluster-hubs">

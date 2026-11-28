@@ -34,3 +34,5 @@ export {
   interpolateFrame,
 } from "./Camera";
 export type { CameraFrame, CameraInput } from "./Camera";
+export { createGlobe, projectGlobe } from "./CoreGlobe";
+export type { Globe, GlobePoint, ProjectedPoint } from "./CoreGlobe";

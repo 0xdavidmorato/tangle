@@ -151,21 +151,17 @@ button { color: inherit; font: inherit; }
 
 .tangle-core-group { transform-origin: 520px 330px; animation: core-float 6s ease-in-out infinite; }
 .tangle-core { cursor: pointer; }
-.core-words { pointer-events: none; }
 .tangle-core:focus { outline: none; }
 .tangle-core:hover .core-orb, .tangle-core:focus .core-orb { fill: #0b3a4d; filter: drop-shadow(0 0 17px #5df5ff); }
 .core-orb { fill: #082736; stroke: #54edf4; stroke-width: 1.1; transform-box: fill-box; transform-origin: center; animation: heart-beat 3.2s ease-in-out infinite; }
 .core-pulse-ring { fill: none; stroke: #55edf5; stroke-width: 0.75; transform-box: fill-box; transform-origin: center; animation: core-radiation 3.2s ease-out infinite; }
+.core-globe { pointer-events: none; }
+.core-globe-edge { fill: none; stroke: #5df5ff; stroke-linecap: round; }
+.core-globe-edge.is-back { stroke-width: 0.6; opacity: 0.22; }
+.core-globe-edge.is-front { stroke-width: 0.9; opacity: 0.7; filter: drop-shadow(0 0 2px rgba(93, 245, 255, 0.8)); }
+.core-globe-point { fill: #c9fdff; filter: drop-shadow(0 0 2.5px #5df5ff); }
+.core-wordmark { fill: #dffcff; font-size: 17px; font-weight: 700; letter-spacing: 0.32em; paint-order: stroke; stroke: #03101b; stroke-width: 4px; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(93, 245, 255, 0.55)); pointer-events: none; }
 .core-pulse-ring.ring-two { animation-delay: 0.3s; }
-.core-word { transform-box: fill-box; transform-origin: center; pointer-events: none; }
-.core-word-tangle { opacity: 1; animation: core-word-tangle 15s var(--ease-organic) infinite; }
-.core-word-emaranhado, .core-word-teia { opacity: 0; }
-.core-word-emaranhado { animation: core-word-emaranhado 15s var(--ease-organic) infinite; }
-.core-word-teia { animation: core-word-teia 15s var(--ease-organic) infinite; }
-.core-title { font-size: 16px; font-weight: 720; letter-spacing: 0.17em; paint-order: stroke fill; stroke: #041823; stroke-width: 2.5px; stroke-linejoin: round; filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor); }
-.core-word-tangle .core-title { fill: url(#core-word-tangle-gradient); color: #5df5ff; }
-.core-word-emaranhado .core-title { fill: url(#core-word-emaranhado-gradient); color: #ffc95e; font-size: 10.5px; letter-spacing: 0.045em; stroke-width: 2px; }
-.core-word-teia .core-title { fill: url(#core-word-teia-gradient); color: #f083d3; font-size: 16px; letter-spacing: 0.15em; }
 
 .network-node { cursor: pointer; outline: none; transition: opacity 450ms ease, filter 450ms ease; }
 .network-node .node-orb, .network-node .node-aura, .network-node .node-icon { transition: r 450ms var(--ease-organic), opacity 450ms ease, fill 450ms ease; }
@@ -318,29 +314,13 @@ button { color: inherit; font: inherit; }
 @keyframes core-float { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 @keyframes heart-beat { 0%,36%,100% { transform: scale(1); } 8% { transform: scale(1.09); } 14% { transform: scale(.98); } 22% { transform: scale(1.055); } }
 @keyframes core-radiation { 0% { opacity: .5; transform: scale(.78); } 42%,100% { opacity: 0; transform: scale(1.5); } }
-@keyframes core-word-tangle {
-  0%, 25% { opacity: 1; transform: rotate(0deg) scale(1); }
-  31% { opacity: 0; transform: rotate(-136deg) translate(-18px, -12px) scale(.52); }
-  94% { opacity: 0; transform: rotate(136deg) translate(18px, 12px) scale(.52); }
-  100% { opacity: 1; transform: rotate(0deg) scale(1); }
-}
-@keyframes core-word-emaranhado {
-  0%, 29% { opacity: 0; transform: rotate(136deg) translate(18px, -12px) scale(.52); }
-  35%, 58% { opacity: 1; transform: rotate(0deg) translate(0, 0) scale(1); }
-  65%, 100% { opacity: 0; transform: rotate(-136deg) translate(-18px, 12px) scale(.52); }
-}
-@keyframes core-word-teia {
-  0%, 63% { opacity: 0; transform: rotate(136deg) translate(18px, 12px) scale(.52); }
-  70%, 92% { opacity: 1; transform: rotate(0deg) translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: rotate(-136deg) translate(-18px, -12px) scale(.52); }
-}
 @keyframes aura-pulse { 0%,100% { opacity: .045; } 50% { opacity: .14; } }
 @keyframes cluster-breathe { 0%,100% { opacity: .025; transform: scale(.86); } 50% { opacity: .075; transform: scale(1.22); } }
 @keyframes journey-orbit { to { stroke-dashoffset: -40; } }
 @keyframes panel-enter { from { opacity: 0; transform: translateX(28px) scale(.98); } }
 @keyframes organic-node-pulse { 0%,100% { opacity: .42; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.12); } }
 
-.experience.motion-off .status-pulse, .experience.motion-off .network-atmosphere, .experience.motion-off .ambient-particles circle, .experience.motion-off .cluster-halo, .experience.motion-off .core-filament.is-echo, .experience.motion-off .domain-link.is-primary, .experience.motion-off .focus-link, .experience.motion-off .energy-trail, .experience.motion-off .tangle-core-group, .experience.motion-off .core-orb, .experience.motion-off .core-pulse-ring, .experience.motion-off .core-word-tangle, .experience.motion-off .core-word-emaranhado, .experience.motion-off .core-word-teia, .experience.motion-off .node-aura, .experience.motion-off .journey-ring, .experience.motion-off .cluster-hub-aura, .experience.motion-off .organic-heading-mark i { animation-play-state: paused !important; }
+.experience.motion-off .status-pulse, .experience.motion-off .network-atmosphere, .experience.motion-off .ambient-particles circle, .experience.motion-off .cluster-halo, .experience.motion-off .core-filament.is-echo, .experience.motion-off .domain-link.is-primary, .experience.motion-off .focus-link, .experience.motion-off .energy-trail, .experience.motion-off .tangle-core-group, .experience.motion-off .core-orb, .experience.motion-off .core-pulse-ring, .experience.motion-off .node-aura, .experience.motion-off .journey-ring, .experience.motion-off .cluster-hub-aura, .experience.motion-off .organic-heading-mark i { animation-play-state: paused !important; }
 .experience.motion-off .energy-trail, .experience.motion-off .core-pulse-ring { display: none; }
 
 @media (max-width: 850px) {

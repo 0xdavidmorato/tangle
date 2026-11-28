@@ -282,3 +282,24 @@ test("fitting a frame to the stage keeps its content and centre", () => {
   }
   assert.deepEqual(fitFrameToAspect(frame, 0), frame);
 });
+
+const { createGlobe, projectGlobe } = require("../.test-dist/presentation/CoreGlobe.js");
+
+test("the core globe is a connected web of points on a sphere", () => {
+  const globe = createGlobe(48, 3);
+  assert.equal(globe.points.length, 48);
+  for (const point of globe.points) {
+    assert.ok(Math.abs(Math.hypot(point.x, point.y, point.z) - 1) < 1e-9);
+  }
+  const keys = globe.edges.map(([first, second]) => `${first}-${second}`);
+  assert.equal(new Set(keys).size, keys.length);
+  assert.ok(globe.edges.every(([first, second]) => first < second));
+  const linked = new Set(globe.edges.flat());
+  assert.equal(linked.size, globe.points.length);
+
+  for (const rotation of [0, 1, 2.5]) {
+    const projected = projectGlobe(globe, rotation, 44);
+    assert.ok(projected.every((point) => Math.hypot(point.x, point.y) <= 44 + 1e-9));
+    assert.ok(projected.some((point) => point.depth > 0.5) && projected.some((point) => point.depth < -0.5));
+  }
+});

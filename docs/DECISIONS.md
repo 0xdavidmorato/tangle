@@ -1466,3 +1466,31 @@ A rede completa continua acessível pela vista geral e pela legenda; ao abrir
 um pilar, os restantes ficam em contexto à volta do núcleo. Os leques de Bom
 Funcionário, Bom Ordenado e Boas Práticas são reajustados para os nomes
 maiores.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+O núcleo alternava as palavras TANGLE, Emaranhado e Teia, letra a letra. O
+autor considerou a animação pouco adequada e pediu algo como um globo 3D a
+girar.
+
+## Decisão
+
+- O núcleo passa a mostrar um globo 3D de 48 pontos ligados aos vizinhos mais
+  próximos, que gira lentamente (uma volta a cada 30 segundos). Os elementos da
+  frente brilham mais do que os de trás.
+- A geometria (`createGlobe`, `projectGlobe`) é pura e testada na
+  Presentation; o componente `CoreGlobe` desenha o primeiro frame no servidor
+  e, com movimento ativo, atualiza o SVG diretamente a cada frame, sem
+  renderizar o React.
+- A palavra TANGLE fica fixa e legível por baixo do globo. As palavras
+  alternadas e as respetivas animações são removidas.
+- Sem bibliotecas 3D: SVG simples, leve no telemóvel.
+
+## Consequência
+
+Com o movimento pausado ou com movimento reduzido no sistema, o globo fica
+parado. O globo e a palavra são decorativos e ficam fora do botão do núcleo.

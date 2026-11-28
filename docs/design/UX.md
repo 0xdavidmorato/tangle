@@ -175,6 +175,10 @@ alterar Engine ou Graph.
 O movimento de profundidade responde suavemente à posição do olhar. Essa
 resposta é exclusivamente visual e nunca altera foco, Journey ou conteúdo.
 
+O núcleo é um globo 3D formado por pontos ligados entre si, uma pequena rede
+que gira lentamente e representa "tudo está ligado". Os pontos e as ligações
+da frente brilham mais do que os de trás, dando profundidade. A palavra TANGLE
+fica fixa por baixo do globo. Com o movimento pausado, o globo fica parado.
 O núcleo pulsa num ritmo orgânico e emite ondas. Luzes percorrem os filamentos
 até aos Nodes e circulam pelas Connections, comunicando que a rede está ativa.
 

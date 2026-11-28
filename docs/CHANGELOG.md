@@ -290,3 +290,9 @@ v0.39
 - A câmara aproxima-se do pilar aberto também no computador.
 - A navegação orgânica e o cartão de Interligações saem: a legenda já oferece
   os mesmos atalhos e a rede ganha espaço.
+
+v0.40
+
+- O núcleo passa a ser um globo 3D de pontos ligados que gira lentamente, com
+  a palavra TANGLE fixa por baixo; saem as palavras alternadas Emaranhado e
+  Teia.
