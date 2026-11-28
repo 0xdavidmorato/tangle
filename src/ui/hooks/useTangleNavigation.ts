@@ -107,25 +107,6 @@ export function useTangleNavigation(graph: Graph) {
     show(2, clusterId, "concepts");
   }
 
-  function revealConcepts() {
-    const nextCluster = activeClusterId
-      ?? state.clusters.find((cluster) => cluster.id !== INTERCONNECTIONS)?.id;
-    if (nextCluster) revealCluster(nextCluster);
-  }
-
-  function deepenExploration() {
-    const isOpen = (node: { functionalState: string }) => node.functionalState !== "locked";
-    const preferredNode = state.journey?.currentNodeId
-      ? state.nodes.find((node) => node.id === state.journey?.currentNodeId)
-      : undefined;
-    const clusterNode = activeClusterId
-      ? state.nodes.find((node) => node.clusterId === activeClusterId && isOpen(node))
-      : undefined;
-    const fallbackNode = state.nodes.find((node) => node.clusterId !== INTERCONNECTIONS && isOpen(node));
-    const nextNode = preferredNode && isOpen(preferredNode) ? preferredNode : clusterNode ?? fallbackNode;
-    if (nextNode) focusNode(nextNode.id);
-  }
-
   function closeFocusedNode() {
     const wasInterconnections = focusedNode?.clusterId === INTERCONNECTIONS;
     dispatch("blur");
@@ -170,9 +151,7 @@ export function useTangleNavigation(graph: Graph) {
     revealCore,
     revealClusters,
     revealCluster,
-    revealConcepts,
     exploreInterconnections,
-    deepenExploration,
     focusNode,
     closeFocusedNode,
     completeFocusedNode,

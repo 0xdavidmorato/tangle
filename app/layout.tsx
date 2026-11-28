@@ -2,6 +2,9 @@
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "@fontsource/atkinson-hyperlegible-next/400.css";
+import "@fontsource/atkinson-hyperlegible-next/600.css";
+import "@fontsource/atkinson-hyperlegible-next/700.css";
 import "./globals.css";
 import authorship from "../authorship.json";
 

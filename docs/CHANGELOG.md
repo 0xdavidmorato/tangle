@@ -282,3 +282,11 @@ v0.38
   lembrado" (presença no mercado, vestuário com identidade e conteúdos que
   ajudam o setor), com ligações e quizzes.
 - O certificado passa a exigir 27 quizzes aprovados.
+
+v0.39
+
+- Legibilidade: fonte Atkinson Hyperlegible Next, nomes dos conceitos maiores
+  e ao lado de cada nó, e textos da interface com 10 a 13 px.
+- A câmara aproxima-se do pilar aberto também no computador.
+- A navegação orgânica e o cartão de Interligações saem: a legenda já oferece
+  os mesmos atalhos e a rede ganha espaço.

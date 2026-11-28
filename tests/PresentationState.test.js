@@ -11,6 +11,7 @@ const {
 const {
   createRadialLayout,
   createRadialClusterLayout,
+  getLabelBox,
   networkCenter,
 } = require("../.test-dist/presentation/RadialLayout.js");
 
@@ -198,69 +199,46 @@ test("focus relations describe each connection from the focused node", () => {
   assert.equal(roles["interligacoes.introducao"], "mutual");
 });
 
-test("node labels never cover another node of the same pillar", () => {
+test("labels of the open pillar never cover Nodes, hubs or each other", () => {
   const engine = new TangleEngine(tangleGraph);
   const state = createPresentationState(engine);
-  const layout = createRadialLayout(state.nodes, state.clusters);
-  const orbRadius = 26; // node orb (15) plus its aura (11)
-  const labelBox = (node) => {
-    const width = node.name.length * 5.6;
-    const top = node.labelPlacement === "above" ? node.y - 38 : node.y + 30;
-    return { left: node.x - width / 2, right: node.x + width / 2, top, bottom: top + 12 };
-  };
-
-  for (const node of layout) {
-    const box = labelBox(node);
-    for (const other of layout) {
-      if (other === node || other.clusterId !== node.clusterId) continue;
-      const nearestX = Math.max(box.left, Math.min(other.x, box.right));
-      const nearestY = Math.max(box.top, Math.min(other.y, box.bottom));
-      assert.ok(
-        Math.hypot(other.x - nearestX, other.y - nearestY) >= orbRadius,
-        `label of ${node.id} covers ${other.id}`,
-      );
-    }
-  }
-
+  const layout = createRadialLayout(state.nodes, state.clusters)
+    .filter((node) => node.clusterId !== "interligacoes");
   const hubs = createRadialClusterLayout(state.clusters);
-  for (const node of layout) {
-    const hub = hubs.find((candidate) => candidate.id === node.clusterId);
-    const box = labelBox(node);
-    const nearestX = Math.max(box.left, Math.min(hub.x, box.right));
-    const nearestY = Math.max(box.top, Math.min(hub.y, box.bottom));
-    assert.ok(
-      node.clusterId === "interligacoes" || Math.hypot(hub.x - nearestX, hub.y - nearestY) >= 44,
-      `label of ${node.id} covers its pillar hub`,
-    );
+  const orbRadius = 26; // node orb (15) plus its aura (11)
+  const hubRadius = 44;
+  const distanceTo = (box, point) => Math.hypot(
+    point.x - Math.max(box.left, Math.min(point.x, box.right)),
+    point.y - Math.max(box.top, Math.min(point.y, box.bottom)),
+  );
+  const problems = [];
+
+  // Only the open pillar shows its labels, so each pillar is checked alone
+  // against every Node still drawn on screen.
+  for (const cluster of state.clusters.filter((candidate) => candidate.id !== "interligacoes")) {
+    const visible = layout.filter((node) => node.clusterId === cluster.id);
+    const hub = hubs.find((candidate) => candidate.id === cluster.id);
+    for (const node of visible) {
+      const box = getLabelBox(node);
+      if (box.left < -60 || box.right > 1100 || box.top < -20 || box.bottom > 680) problems.push(`${node.id} label leaves the frame`);
+      if (distanceTo(box, hub) < hubRadius) problems.push(`${node.id} label covers its hub`);
+      for (const other of layout) {
+        if (other !== node && distanceTo(box, other) < orbRadius) problems.push(`${node.id} label covers ${other.id}`);
+      }
+      for (const other of visible) {
+        if (other.id <= node.id) continue;
+        const second = getLabelBox(other);
+        if (box.left < second.right + 6 && second.left < box.right + 6
+          && box.top < second.bottom + 2 && second.top < box.bottom + 2) {
+          problems.push(`${node.id} label touches ${other.id} label`);
+        }
+      }
+    }
   }
 
-  const problems = [];
-  const drawn = layout.filter((node) => node.clusterId !== "interligacoes");
-  for (const node of drawn) {
-    const box = labelBox(node);
-    for (const other of drawn) {
-      if (other === node || other.clusterId === node.clusterId) continue;
-      const nearestX = Math.max(box.left, Math.min(other.x, box.right));
-      const nearestY = Math.max(box.top, Math.min(other.y, box.bottom));
-      if (Math.hypot(other.x - nearestX, other.y - nearestY) < orbRadius) {
-        problems.push(`label of ${node.id} covers ${other.id}`);
-      }
-    }
-  }
-  for (const node of drawn) {
-    for (const other of drawn) {
-      if (other.id <= node.id) continue;
-      const first = labelBox(node);
-      const second = labelBox(other);
-      const gap = 6;
-      if (first.left < second.right + gap && second.left < first.right + gap
-        && first.top < second.bottom + 2 && second.top < first.bottom + 2) {
-        problems.push(`${node.id} / ${other.id}`);
-      }
-    }
-  }
-  assert.deepEqual(problems, [], "labels must not touch other labels or Nodes");
+  assert.deepEqual(problems, []);
 });
+
 
 const {
   createCameraFrame,
@@ -268,7 +246,7 @@ const {
   fullNetworkFrame,
 } = require("../.test-dist/presentation/Camera.js");
 
-test("the camera shows the whole network on large screens and frames the open pillar on small ones", () => {
+test("the camera frames the pillars, or the open pillar with the core, on every screen", () => {
   const state = createPresentationState(new TangleEngine(tangleGraph));
   const nodes = createRadialLayout(state.nodes, state.clusters);
   const clusters = createRadialClusterLayout(state.clusters);
@@ -277,10 +255,8 @@ test("the camera shows the whole network on large screens and frames the open pi
     point.x >= frame.x && point.x <= frame.x + frame.width
     && point.y >= frame.y && point.y <= frame.y + frame.height;
 
-  assert.deepEqual(
-    createCameraFrame({ ...input, level: 2, activeClusterId: "bom-negocio", compact: false }),
-    fullNetworkFrame,
-  );
+  const desktop = createCameraFrame({ ...input, level: 2, activeClusterId: "bom-negocio", compact: false });
+  assert.ok(desktop.width < fullNetworkFrame.width, "an open pillar is framed on every screen");
 
   const overview = createCameraFrame({ ...input, level: 1, activeClusterId: null, compact: true });
   assert.ok(clusters.filter((cluster) => cluster.id !== "interligacoes").every((cluster) => contains(overview, cluster)));

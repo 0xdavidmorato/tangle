@@ -14,15 +14,53 @@ export interface RadialNode extends PresentationNode, LayoutPoint {
   readonly clusterIndex: number;
   readonly nodeIndex: number;
   readonly colorIndex: number;
-  /** Labels sit on the outer side of the Node, away from its pillar hub. */
-  readonly labelPlacement: "above" | "below";
+  /** Labels sit beside the Node, on the side facing away from its pillar hub. */
+  readonly labelPlacement: LabelPlacement;
+}
+
+export type LabelPlacement = "above" | "below" | "left" | "right";
+
+/** Font size of content Node labels, in network units. */
+export const NODE_LABEL_SIZE = 13;
+const NODE_ORB_RADIUS = 15;
+const LABEL_GAP = 7;
+/** Average glyph width, as a share of the font size, for label boxes. */
+const GLYPH_WIDTH = 0.56;
+
+export interface LabelBox {
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly bottom: number;
+  /** Where the renderer anchors the text, relative to the Node centre. */
+  readonly anchor: { readonly x: number; readonly y: number; readonly textAnchor: "start" | "middle" | "end" };
+}
+
+function placementFor(dx: number, dy: number): LabelPlacement {
+  if (Math.abs(dx) >= Math.abs(dy) * 0.8) return dx >= 0 ? "right" : "left";
+  return dy < 0 ? "above" : "below";
 }
 
 /**
- * Pillars that open upwards (their outward direction points mostly up) show
- * labels above their Nodes, so labels never fall back onto the hub.
+ * The box a Node label occupies. The renderer and the layout tests share it,
+ * so the tests check exactly what is drawn.
  */
-const UPWARD_PILLAR = -0.7;
+export function getLabelBox(node: LayoutPoint & { readonly name: string; readonly labelPlacement: LabelPlacement }): LabelBox {
+  const width = node.name.length * NODE_LABEL_SIZE * GLYPH_WIDTH;
+  const height = NODE_LABEL_SIZE * 1.15;
+  const offset = NODE_ORB_RADIUS + LABEL_GAP;
+  const baseline = NODE_LABEL_SIZE * 0.36;
+  switch (node.labelPlacement) {
+    case "right":
+      return { left: node.x + offset, right: node.x + offset + width, top: node.y - height / 2, bottom: node.y + height / 2, anchor: { x: offset, y: baseline, textAnchor: "start" } };
+    case "left":
+      return { left: node.x - offset - width, right: node.x - offset, top: node.y - height / 2, bottom: node.y + height / 2, anchor: { x: -offset, y: baseline, textAnchor: "end" } };
+    case "above":
+      return { left: node.x - width / 2, right: node.x + width / 2, top: node.y - offset - height, bottom: node.y - offset, anchor: { x: 0, y: -offset - height * 0.25, textAnchor: "middle" } };
+    default:
+      return { left: node.x - width / 2, right: node.x + width / 2, top: node.y + offset, bottom: node.y + offset + height, anchor: { x: 0, y: offset + height * 0.8, textAnchor: "middle" } };
+  }
+}
 
 export interface RadialCluster extends LayoutPoint {
   readonly id: string;
@@ -69,9 +107,9 @@ interface FanOverride {
  */
 const fanOverrides: Readonly<Record<string, FanOverride>> = {
   // Close to Bom Negócio and Bom Ordenado, with long labels.
-  "bom-funcionario": { spread: 2.7, radius: 116, stagger: 34 },
+  "bom-funcionario": { spread: 2.95, radius: 116, stagger: 34 },
   // Opens downwards at the bottom edge, so it spreads sideways.
-  "bom-ordenado": { spread: 3.05, radius: 88, stagger: 18 },
+  "bom-ordenado": { spread: 3.05, radius: 112, stagger: -20 },
   // Opens upwards at the top edge: the middle Node stays close (label above)
   // and the others spread wide to each side.
   "boas-pessoas": { spread: 3, radius: 130, stagger: -50 },
@@ -79,7 +117,7 @@ const fanOverrides: Readonly<Record<string, FanOverride>> = {
   "boa-empresa": { spread: 1.95, radius: 154, stagger: 14 },
   "bom-negocio": { spread: 2, radius: 160, stagger: 10 },
   // Five Nodes on the left edge: a narrow, deeply staggered fan.
-  "boas-praticas": { spread: 1.45, radius: 162, stagger: 56 },
+  "boas-praticas": { spread: 1.45, radius: 146, stagger: 42 },
   "interligacoes": { radius: 72, stagger: 0 },
 };
 
@@ -138,7 +176,7 @@ export function createRadialLayout(
       ...base,
       x,
       y,
-      labelPlacement: Math.sin(clusterAngle) < UPWARD_PILLAR && y < hub.y ? "above" : "below",
+      labelPlacement: placementFor(x - hub.x, y - hub.y),
     };
   });
 }

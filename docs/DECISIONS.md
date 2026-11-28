@@ -1433,3 +1433,36 @@ suas pessoas no mercado.
 ## Consequência
 
 O certificado passa a exigir 27 quizzes aprovados.
+
+---------------------------------------------------------------------
+
+# Data: 2026-11-28
+
+## Contexto
+
+Num portátil com pouca altura útil (cerca de 645 px), a rede encolhia até os
+nomes dos nós ficarem com 5 a 6 px. A rede partilhava o ecrã com a navegação
+orgânica e o cartão de Interligações, que repetiam atalhos da legenda, e a
+câmara mostrava sempre a rede completa.
+
+## Decisão
+
+- A navegação orgânica e o cartão de Interligações são retirados: "Visão
+  geral", "Um tema" e "Relações" já existem na legenda (núcleo, pilares e
+  Interligações). Os percursos guiado e livre passam para cima da legenda.
+- A interface passa a usar a fonte Atkinson Hyperlegible Next, alojada com
+  `@fontsource`, e os textos auxiliares deixam de usar 8 a 9 px.
+- A câmara enquadra o nível atual em todos os ecrãs: os pilares na vista
+  geral; o pilar aberto e o núcleo quando um pilar está aberto. O que fica
+  fora do palco esbate-se nas margens.
+- Os nomes dos conceitos ficam ao lado do nó, do lado de fora do pilar, com
+  13 unidades (cerca de 17 px num portátil). Só os do pilar aberto e os
+  ligados ao foco são mostrados. A geometria dos nomes (`getLabelBox`) é
+  partilhada pelo desenho e pelos testes.
+
+## Consequência
+
+A rede completa continua acessível pela vista geral e pela legenda; ao abrir
+um pilar, os restantes ficam em contexto à volta do núcleo. Os leques de Bom
+Funcionário, Bom Ordenado e Boas Práticas são reajustados para os nomes
+maiores.
