@@ -1,4 +1,12 @@
-# Características
+# O perfil que conta
+
+Uma empresa contrata duas pessoas no mesmo mês. Têm a mesma formação, a mesma experiência e currículos quase iguais.
+
+Seis meses depois, a equipa inteira pede para trabalhar com a primeira. Ela avisa quando algo corre mal, ajuda quem está atrasado, pergunta quando não sabe e cumpre o que promete.
+
+A segunda faz o seu trabalho, mas ninguém sabe bem em que ponto está, os erros só aparecem quando o cliente reclama e os colegas evitam depender dela.
+
+O currículo era o mesmo. O perfil não.
 
 ## O que caracteriza um bom funcionário?
 

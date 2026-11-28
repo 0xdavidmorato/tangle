@@ -296,3 +296,8 @@ v0.40
 - O núcleo passa a ser um globo 3D de pontos ligados que gira lentamente, com
   a palavra TANGLE fixa por baixo; saem as palavras alternadas Emaranhado e
   Teia.
+
+v0.40.1
+
+- "O perfil que conta" ganha o cenário de abertura que lhe faltava; todos os
+  conteúdos seguem agora a mesma estrutura editorial.
